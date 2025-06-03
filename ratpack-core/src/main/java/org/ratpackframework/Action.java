@@ -23,6 +23,6 @@ package org.ratpackframework;
  */
 public interface Action<T> {
 
-  void execute(T event);
+  void execute(T thing);
 
 }
