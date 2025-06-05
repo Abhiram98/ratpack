@@ -53,12 +53,12 @@ public class BlockingExecTimingInterceptor implements ExecInterceptor {
     }
   }
 
-  private String buildBlockingTimerTag(String requestUri, String requestMethod) {
-    String tagName = requestUri.equals("/") ? "root" : requestUri.replaceFirst("/", "").replace("/", ".");
+  private String buildBlockingTimerTag(String requestPath, String requestMethod) {
+    String tagName = requestPath.equals("/") ? "root" : requestPath.replaceFirst("/", "").replace("/", ".");
 
     if (config.getRequestMetricGroups() != null) {
       for (Map.Entry<String, String> metricGrouping : config.getRequestMetricGroups().entrySet()) {
-        if (requestUri.matches(metricGrouping.getValue())) {
+        if (requestPath.matches(metricGrouping.getValue())) {
           tagName = metricGrouping.getKey();
           break;
         }
