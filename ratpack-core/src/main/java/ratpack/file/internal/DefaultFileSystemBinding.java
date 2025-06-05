@@ -23,19 +23,19 @@ import java.nio.file.Paths;
 
 public class DefaultFileSystemBinding implements FileSystemBinding {
 
-  private final File file;
+  private final File binding;
 
   public DefaultFileSystemBinding(File file) {
-    this.file = file;
+    this.binding = file;
   }
 
   public File getFile() {
-    return file;
+    return binding;
   }
 
   public File file(String path) {
     if (inRoot(path)) {
-      return new File(file, path);
+      return new File(binding, path);
     } else {
       return null;
     }
@@ -55,7 +55,7 @@ public class DefaultFileSystemBinding implements FileSystemBinding {
   }
 
   private boolean inRoot(String path) {
-    String root = file.getAbsolutePath();
+    String root = binding.getAbsolutePath();
     return Paths.get(root, path).toAbsolutePath().normalize().startsWith(root);
   }
 }
