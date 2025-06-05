@@ -17,7 +17,7 @@
 package ratpack.handling;
 
 import com.google.common.collect.ImmutableList;
-import ratpack.handling.internal.ServiceExtractor;
+import ratpack.handling.internal.Extractions;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -107,7 +107,7 @@ public abstract class ServiceUsingHandler implements Handler {
   public final void handle(Context context) {
     Object[] args = new Object[serviceTypes.size() + 1];
     args[0] = context;
-    ServiceExtractor.extract(serviceTypes, context, args, 1);
+    Extractions.extract(serviceTypes, context, args, 1);
     try {
       handleMethod.invoke(this, args);
     } catch (IllegalAccessException e) {
