@@ -25,19 +25,19 @@ import ratpack.handling.Context;
 
 public class DefaultForeground implements Foreground {
 
-  private final ContextStorage contextStorage;
+  private final ContextStorage contextFactoryThreadLocal;
   private final ListeningScheduledExecutorService listeningScheduledExecutorService;
   private final EventLoopGroup eventLoopGroup;
 
   public DefaultForeground(ContextStorage contextStorage, ListeningScheduledExecutorService listeningScheduledExecutorService, EventLoopGroup eventLoopGroup) {
-    this.contextStorage = contextStorage;
+    this.contextFactoryThreadLocal = contextStorage;
     this.listeningScheduledExecutorService = listeningScheduledExecutorService;
     this.eventLoopGroup = eventLoopGroup;
   }
 
   @Override
   public ExecContext getContext() throws NoBoundContextException {
-    Context context = contextStorage.get();
+    Context context = contextFactoryThreadLocal.get();
     if (context == null) {
       throw new NoBoundContextException("No context is bound to the current thread (are you calling this from the background?)");
     } else {
