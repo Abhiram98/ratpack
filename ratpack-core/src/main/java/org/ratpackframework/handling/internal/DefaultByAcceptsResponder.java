@@ -66,7 +66,7 @@ public class DefaultByAcceptsResponder implements ByAcceptsResponder {
     return type("application/xml", runnable);
   }
 
-  public void build() {
+  public void respond() {
     if (first == null) {
       context.clientError(406);
       return;

@@ -72,9 +72,9 @@ import org.ratpackframework.util.Buildable;
  * }
  * </pre>
  * <p>
- * You <b>must</b> call the {@link #build()} method to finalise the responder. Otherwise, nothing will happen.
+ * You <b>must</b> call the {@link #respond()} method to finalise the responder. Otherwise, nothing will happen.
  * <p>
- * If there is no action registered with the responder before {@link #build()} is called, or the client does not accept any
+ * If there is no action registered with the responder before {@link #respond()} is called, or the client does not accept any
  * of the given types, a {@code 406} will be issued to the {@link Context#clientError(int)}
  * that the responder is associated with.
  * <p>
@@ -127,6 +127,6 @@ public interface ByAcceptsResponder extends Buildable {
   /**
    * Finalizes this responder, invoking the appropriate registered runnable.
    */
-  void build();
+  void respond();
 
 }
