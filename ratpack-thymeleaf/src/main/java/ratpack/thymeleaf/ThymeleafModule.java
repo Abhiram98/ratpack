@@ -107,7 +107,7 @@ public class ThymeleafModule extends AbstractModule {
   private String templatesMode;
   private String templatesPrefix;
   private String templatesSuffix;
-  private Boolean templatesCacheable;
+  private Boolean templatesCacheSize;
   private Long cacheTTLMs;
 
   public String getTemplatesMode() {
@@ -135,11 +135,11 @@ public class ThymeleafModule extends AbstractModule {
   }
 
   public Boolean isTemplatesCacheable() {
-    return templatesCacheable;
+    return templatesCacheSize;
   }
 
   public void setTemplatesCacheable(Boolean templatesCacheable) {
-    this.templatesCacheable = templatesCacheable;
+    this.templatesCacheSize = templatesCacheable;
   }
 
   public Long getCacheTTLMs() {
@@ -164,7 +164,7 @@ public class ThymeleafModule extends AbstractModule {
     String mode = templatesMode == null ? launchConfig.getOther("thymeleaf.templatesMode", DEFAULT_TEMPLATE_MODE) : templatesMode;
     String prefix = templatesPrefix == null ? launchConfig.getOther("thymeleaf.templatesPrefix", DEFAULT_TEMPLATE_PREFIX) : templatesPrefix;
     String suffix = templatesSuffix == null ? launchConfig.getOther("thymeleaf.templatesSuffix", DEFAULT_TEMPLATE_SUFFIX) : templatesSuffix;
-    Boolean cacheable = templatesCacheable == null ? Boolean.valueOf(launchConfig.getOther("thymeleaf.templatesCacheable", "true")) : templatesCacheable;
+    Boolean cacheable = templatesCacheSize == null ? Boolean.valueOf(launchConfig.getOther("thymeleaf.templatesCacheable", "true")) : templatesCacheSize;
     Long cacheTTL = cacheTTLMs == null ? Long.valueOf(launchConfig.getOther("thymeleaf.cacheTTLMs", "0")) : cacheTTLMs;
 
     templateResolver.setTemplateMode(mode);
