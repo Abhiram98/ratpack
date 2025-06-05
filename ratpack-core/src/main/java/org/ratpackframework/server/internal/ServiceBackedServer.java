@@ -22,15 +22,15 @@ import org.ratpackframework.server.RatpackServerSettings;
 public class ServiceBackedServer implements RatpackServer {
 
   private final RatpackService ratpackService;
-  private final RatpackServerSettings settings;
+  private final RatpackServerSettings launchConfig;
 
   public ServiceBackedServer(RatpackService ratpackService, RatpackServerSettings settings) {
     this.ratpackService = ratpackService;
-    this.settings = settings;
+    this.launchConfig = settings;
   }
 
   public RatpackServerSettings getSettings() {
-    return settings;
+    return launchConfig;
   }
 
   public boolean isRunning() {
