@@ -145,7 +145,7 @@ public class DefaultContext implements Context {
     return new DefaultByMethodResponder();
   }
 
-  public ByAcceptsResponder getAccepts() {
+  public ByContentResponder getAccepts() {
     return new DefaultByAcceptsResponder();
   }
 

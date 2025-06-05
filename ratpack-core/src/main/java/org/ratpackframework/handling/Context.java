@@ -153,7 +153,7 @@ public interface Context extends Registry<Object> {
    *
    * @return A buildable responder useful for performing content negotiation.
    */
-  ByAcceptsResponder getAccepts();
+  ByContentResponder getAccepts();
 
 
   // Shorthands for common service lookups
