@@ -40,7 +40,7 @@ public class DefaultHttpExchange implements HttpExchange {
   private final HttpRequest request;
   private final HttpResponse response;
   private final ChannelHandlerContext channelHandlerContext;
-  private final Action<ErroredHttpExchange> errorHandler;
+  private final Action<ErroredHttpExchange> next;
   private File targetFile;
 
   private Set<Cookie> incomingCookies;
@@ -54,7 +54,7 @@ public class DefaultHttpExchange implements HttpExchange {
     this.request = request;
     this.response = response;
     this.channelHandlerContext = channelHandlerContext;
-    this.errorHandler = errorHandler;
+    this.next = errorHandler;
   }
 
   @Override
@@ -120,7 +120,7 @@ public class DefaultHttpExchange implements HttpExchange {
 
   @Override
   public void error(Exception e) {
-    errorHandler.execute(new ErroredHttpExchange(this, e));
+    next.execute(new ErroredHttpExchange(this, e));
   }
 
   @Override
