@@ -50,7 +50,7 @@ public interface Response {
    *
    * Sets the content type header to "$contentType;charset=utf-8" and finalizes the response.
    */
-  void send(String contentType, String str);
+  void send(String contentType, String body);
 
   void send(String text);
 
