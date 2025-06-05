@@ -92,8 +92,8 @@ public interface ConfigData extends ReloadInformant, Service {
     return new DefaultConfigDataSpec(ServerEnvironment.env());
   }
 
-  static ConfigData of(Action<? super ConfigDataSpec> config) throws Exception {
-    return config.with(of()).build();
+  static ConfigData of(Action<? super ConfigDataSpec> definition) throws Exception {
+    return definition.with(of()).build();
   }
 
   /**
