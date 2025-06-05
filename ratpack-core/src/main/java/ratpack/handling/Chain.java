@@ -282,10 +282,10 @@ public interface Chain {
    * </pre>
    *
    * @param hostName the name of the HTTP Header to match on
-   * @param handler the handler to delegate to
+   * @param action the handler to delegate to
    * @return this
    */
-  Chain host(String hostName, Handler handler);
+  Chain host(String hostName, Handler action);
 
   /**
    * Adds a handler that delegates to the given handler if
