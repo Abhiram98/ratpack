@@ -22,7 +22,7 @@ import org.ratpackframework.util.internal.CollectionUtils;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class DefaultPathContext implements PathContext {
+public class DefaultPathBinding implements PathContext {
 
   private final String binding;
   private final String bindingTerminated;
@@ -32,7 +32,7 @@ public class DefaultPathContext implements PathContext {
   private final Map<String, String> allTokens;
   private final PathContext parent;
 
-  public DefaultPathContext(String path, String binding, Map<String, String> tokens, PathContext parent) {
+  public DefaultPathBinding(String path, String binding, Map<String, String> tokens, PathContext parent) {
     this.binding = binding;
     this.tokens = tokens;
     this.parent = parent;

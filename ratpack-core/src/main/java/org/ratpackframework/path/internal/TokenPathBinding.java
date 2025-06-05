@@ -74,7 +74,7 @@ public class TokenPathBinding implements PathBinding {
         params.put(name, matchResult.group(i++));
       }
 
-      return new DefaultPathContext(path, boundPath, params, pathContext);
+      return new DefaultPathBinding(path, boundPath, params, pathContext);
     } else {
       return null;
     }
