@@ -91,7 +91,7 @@ public class DefaultContext implements Context {
     private final DefaultRequest request;
 
     private final DirectChannelAccess directChannelAccess;
-    private final EventRegistry<RequestOutcome> onCloseRegistry;
+    private final EventRegistry<RequestOutcome> responseTransmitter;
     private Execution execution;
 
     private final Deque<ChainIndex> indexes = new ArrayDeque<>();
@@ -107,7 +107,7 @@ public class DefaultContext implements Context {
       this.applicationConstants = applicationConstants;
       this.request = request;
       this.directChannelAccess = directChannelAccess;
-      this.onCloseRegistry = onCloseRegistry;
+      this.responseTransmitter = onCloseRegistry;
     }
   }
 
@@ -338,7 +338,7 @@ public class DefaultContext implements Context {
 
   @Override
   public void onClose(Action<? super RequestOutcome> callback) {
-    requestConstants.onCloseRegistry.register(callback);
+    requestConstants.responseTransmitter.register(callback);
   }
 
   @Override
