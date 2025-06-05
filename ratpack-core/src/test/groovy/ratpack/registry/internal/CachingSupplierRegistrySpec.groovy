@@ -164,7 +164,7 @@ class CachingSupplierRegistrySpec extends Specification {
     def c = "C"
     def d = "D"
     Function<TypeToken<?>, List<? extends Supplier<?>>> supplierFunc = Mock()
-    def registry = new CachingSupplierRegistry(supplierFunc)
+    def registry = new CachingBackedRegistry(supplierFunc)
     when:
     def result = registry.all(string, Predicates.alwaysTrue()) as List
     def result2 = registry.all(string, Predicates.alwaysTrue()) as List
@@ -202,7 +202,7 @@ class CachingSupplierRegistrySpec extends Specification {
     def c = "C"
     def d = "D"
     Function<TypeToken<?>, List<? extends Supplier<?>>> supplierFunc = Mock()
-    def registry = new CachingSupplierRegistry(supplierFunc)
+    def registry = new CachingBackedRegistry(supplierFunc)
     when:
     def result = registry.getAll(string) as List
     def result2 = registry.getAll(string) as List

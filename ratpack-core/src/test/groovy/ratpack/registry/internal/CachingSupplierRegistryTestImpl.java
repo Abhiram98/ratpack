@@ -30,7 +30,7 @@ import java.util.List;
 /**
  * Subclass of CachingSupplierRegistry for testing CachingSupplierRegistry
  */
-public class CachingSupplierRegistryTestImpl extends CachingSupplierRegistry {
+public class CachingSupplierRegistryTestImpl extends CachingBackedRegistry {
   final List<Pair<TypeToken<?>, ? extends Supplier<?>>> supplierEntries;
 
   public CachingSupplierRegistryTestImpl() {

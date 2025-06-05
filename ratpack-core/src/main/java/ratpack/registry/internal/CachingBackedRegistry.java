@@ -47,10 +47,10 @@ import static ratpack.util.ExceptionUtils.uncheck;
  *
  *  This implementation caches lookups by type and by the combination of type and predicate (when the predicate is cacheable)
  */
-public class CachingSupplierRegistry implements Registry {
+public class CachingBackedRegistry implements Registry {
   private final Function<TypeToken<?>, List<? extends Supplier<?>>> suppliersForTypeFunction;
 
-  public CachingSupplierRegistry(Function<TypeToken<?>, List<? extends Supplier<?>>> suppliersForTypeFunction) {
+  public CachingBackedRegistry(Function<TypeToken<?>, List<? extends Supplier<?>>> suppliersForTypeFunction) {
     this.suppliersForTypeFunction = suppliersForTypeFunction;
   }
 

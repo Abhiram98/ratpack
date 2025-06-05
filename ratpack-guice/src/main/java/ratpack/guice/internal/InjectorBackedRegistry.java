@@ -22,11 +22,11 @@ import com.google.common.collect.Lists;
 import com.google.common.reflect.TypeToken;
 import com.google.inject.Injector;
 import com.google.inject.Provider;
-import ratpack.registry.internal.CachingSupplierRegistry;
+import ratpack.registry.internal.CachingBackedRegistry;
 
 import java.util.List;
 
-public class InjectorBackedRegistry extends CachingSupplierRegistry {
+public class InjectorBackedRegistry extends CachingBackedRegistry {
   final Injector injector;
 
   public InjectorBackedRegistry(final Injector injector) {

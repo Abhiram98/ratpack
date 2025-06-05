@@ -22,12 +22,12 @@ import com.google.common.collect.FluentIterable;
 import com.google.common.reflect.TypeToken;
 import org.springframework.beans.factory.BeanFactoryUtils;
 import org.springframework.beans.factory.ListableBeanFactory;
-import ratpack.registry.internal.CachingSupplierRegistry;
+import ratpack.registry.internal.CachingBackedRegistry;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class SpringBackedRegistry extends CachingSupplierRegistry {
+public class SpringBackedRegistry extends CachingBackedRegistry {
   private final ListableBeanFactory beanFactory;
 
   public SpringBackedRegistry(final ListableBeanFactory beanFactory) {
