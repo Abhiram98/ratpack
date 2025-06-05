@@ -63,7 +63,7 @@ public class DefaultPathBinding implements PathBinding {
     return binding;
   }
 
-  public String join(String path) {
+  public String childPath(String path) {
     return CollectionUtils.join("/", this.binding, path);
   }
 

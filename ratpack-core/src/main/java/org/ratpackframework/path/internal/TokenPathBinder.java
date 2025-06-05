@@ -54,7 +54,7 @@ public class TokenPathBinder implements PathBinder {
     String regexString = regex.pattern();
 
     if (pathBinding != null) {
-      regexString = pathBinding.join(regexString);
+      regexString = pathBinding.childPath(regexString);
     }
 
     regexString = "(" + regexString + ")";

@@ -24,7 +24,7 @@ public interface PathBinding {
 
   String getPastBinding();
 
-  String join(String path);
+  String childPath(String path);
 
   Map<String, String> getTokens();
 
