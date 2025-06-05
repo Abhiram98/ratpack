@@ -18,9 +18,9 @@ package ratpack.path.internal;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import ratpack.path.PathBinderBuilder;
 import ratpack.path.PathBinding;
 import ratpack.path.PathBinder;
-import ratpack.path.PathBuilder;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -31,37 +31,37 @@ import java.util.regex.Pattern;
 public class TokenPathBinder implements PathBinder {
 
   private interface TokenProcessor {
-    void process(Matcher matcher, PathBuilder builder);
+    void process(Matcher matcher, PathBinderBuilder builder);
   }
 
   private enum TokenType implements TokenProcessor {
     OPTIONAL_TOKEN_WITH_PATTERN("/?:(\\w*)\\?:(.+)") {
-      public void process(Matcher matcher, PathBuilder builder) {
+      public void process(Matcher matcher, PathBinderBuilder builder) {
         builder.optionalTokenWithPattern(matcher.group(1), matcher.group(2));
       }
     },
     LITERAL_WITH_PATTERN("/?::(.+)") {
-      public void process(Matcher matcher, PathBuilder builder) {
+      public void process(Matcher matcher, PathBinderBuilder builder) {
         builder.literalPattern(matcher.group(1));
       }
     },
     TOKEN_WITH_PATTERN("/?:(\\w*):(.+)") {
-      public void process(Matcher matcher, PathBuilder builder) {
+      public void process(Matcher matcher, PathBinderBuilder builder) {
         builder.tokenWithPattern(matcher.group(1), matcher.group(2));
       }
     },
     TOKEN("/?:(\\w*)") {
-      public void process(Matcher matcher, PathBuilder builder) {
+      public void process(Matcher matcher, PathBinderBuilder builder) {
         builder.token(matcher.group(1));
       }
     },
     OPTIONAL_TOKEN("/?:(\\w*)\\?") {
-      public void process(Matcher matcher, PathBuilder builder) {
+      public void process(Matcher matcher, PathBinderBuilder builder) {
         builder.optionalToken(matcher.group(1));
       }
     };
 
-    boolean match(String component, PathBuilder builder) {
+    boolean match(String component, PathBinderBuilder builder) {
       Matcher matcher = pattern.matcher(component);
       if (matcher.matches()) {
         process(matcher, builder);
@@ -88,7 +88,7 @@ public class TokenPathBinder implements PathBinder {
   }
 
   public static PathBinder build(String path, boolean exact) {
-    PathBuilder pathBuilder = new DefaultPathBuilder();
+    PathBinderBuilder pathBuilder = new DefaultPathBuilder();
 
     Matcher matchResult = PLACEHOLDER.matcher(path);
 
