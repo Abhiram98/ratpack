@@ -24,12 +24,12 @@ public class DefaultRequestOutcome implements RequestOutcome {
 
   private final Request request;
   private final SentResponse response;
-  private final long closedAt;
+  private final long sentAt;
 
   public DefaultRequestOutcome(Request request, SentResponse response, long closedAt) {
     this.request = request;
     this.response = response;
-    this.closedAt = closedAt;
+    this.sentAt = closedAt;
   }
 
   @Override
@@ -44,6 +44,6 @@ public class DefaultRequestOutcome implements RequestOutcome {
 
   @Override
   public long getClosedAt() {
-    return closedAt;
+    return sentAt;
   }
 }
