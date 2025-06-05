@@ -90,6 +90,6 @@ public interface ModuleRegistry extends MutableRegistry<Module> {
 
   void init(Action<Injector> action);
 
-  void init(Class<? extends Runnable> runnableClass);
+  void init(Class<? extends Runnable> clazz);
 
 }
