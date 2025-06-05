@@ -73,7 +73,7 @@ package org.ratpackframework.handling;
  * <p>
  * Only the last added runnable for a method will be used. Adding a subsequent runnable for the same method will replace the previous.
  */
-public interface ByMethodChain {
+public interface ByMethodResponder {
 
   /**
    * Defines the action to to take if the request has a HTTP method of GET.
@@ -81,7 +81,7 @@ public interface ByMethodChain {
    * @param runnable The action to take
    * @return this
    */
-  ByMethodChain get(Runnable runnable);
+  ByMethodResponder get(Runnable runnable);
 
   /**
    * Defines the action to to take if the request has a HTTP method of POST.
@@ -89,7 +89,7 @@ public interface ByMethodChain {
    * @param runnable The action to take
    * @return this
    */
-  ByMethodChain post(Runnable runnable);
+  ByMethodResponder post(Runnable runnable);
 
   /**
    * Defines the action to to take if the request has a HTTP method of PUT.
@@ -97,7 +97,7 @@ public interface ByMethodChain {
    * @param runnable The action to take
    * @return this
    */
-  ByMethodChain put(Runnable runnable);
+  ByMethodResponder put(Runnable runnable);
 
   /**
    * Defines the action to to take if the request has a HTTP method of DELETE.
@@ -105,7 +105,7 @@ public interface ByMethodChain {
    * @param runnable The action to take
    * @return this
    */
-  ByMethodChain delete(Runnable runnable);
+  ByMethodResponder delete(Runnable runnable);
 
   /**
    * Defines the action to to take if the request has a HTTP method of {@code methodName}.
@@ -116,7 +116,7 @@ public interface ByMethodChain {
    * @param runnable The action to take
    * @return this
    */
-  ByMethodChain named(String methodName, Runnable runnable);
+  ByMethodResponder named(String methodName, Runnable runnable);
 
   /**
    * Finalise the chain and processes the exchange.

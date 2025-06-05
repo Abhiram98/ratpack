@@ -167,7 +167,7 @@ public interface Exchange extends ServiceRegistry {
    *
    * @return A buildable processing chain for conditional processing based on the HTTP request method.
    */
-  ByMethodChain getMethods();
+  ByMethodResponder getMethods();
 
   /**
    * A buildable responder useful for performing content negotiation.
