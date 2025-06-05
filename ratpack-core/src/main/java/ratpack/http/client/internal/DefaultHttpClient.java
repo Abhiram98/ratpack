@@ -46,7 +46,7 @@ public class DefaultHttpClient implements HttpClient {
   public static final Logger LOGGER = LoggerFactory.getLogger(DefaultHttpClient.class);
 
   private ChannelPoolMap<URI, ChannelPool> channelPoolMap;
-  private int maxContentLengthBytes;
+  private int maxContentLength;
   private PooledHttpConfig config;
   private ByteBufAllocator byteBufAllocator;
   private Bootstrap baseBoostrap;
@@ -59,7 +59,7 @@ public class DefaultHttpClient implements HttpClient {
   public DefaultHttpClient(PooledHttpConfig config, ByteBufAllocator byteBufAllocator, int maxContentLengthBytes, ExecController execController) {
     this.config = config;
     this.byteBufAllocator = byteBufAllocator;
-    this.maxContentLengthBytes = maxContentLengthBytes;
+    this.maxContentLength = maxContentLengthBytes;
     this.execController = execController;
 
     baseBoostrap = new Bootstrap();
@@ -100,7 +100,7 @@ public class DefaultHttpClient implements HttpClient {
 
   @Override
   public Promise<ReceivedResponse> request(URI uri, final Action<? super RequestSpec> requestConfigurer) {
-    return Promise.async(downstream -> new ContentAggregatingRequestAction(requestConfigurer, channelPoolMap, config, uri, this.byteBufAllocator, this.maxContentLengthBytes, Execution.current(), 0).connect(downstream));
+    return Promise.async(downstream -> new ContentAggregatingRequestAction(requestConfigurer, channelPoolMap, config, uri, this.byteBufAllocator, this.maxContentLength, Execution.current(), 0).connect(downstream));
   }
 
   @Override
