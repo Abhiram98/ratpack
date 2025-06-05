@@ -89,7 +89,7 @@ public interface Chain extends org.ratpackframework.handling.Chain {
    * @param handler the handler to delegate to
    * @return this {@code Chain}
    */
-  Chain path(String path, @DelegatesTo(value = Context.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler);
+  Chain handler(String path, @DelegatesTo(value = Context.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler);
 
   /**
    * {@inheritDoc}
