@@ -26,30 +26,30 @@ import java.util.Set;
 
 public class HttpMessageBackedHeaders implements Headers {
 
-  private final HttpMessage httpMessage;
+  private final HttpMessage headers;
 
   public HttpMessageBackedHeaders(HttpMessage httpMessage) {
-    this.httpMessage = httpMessage;
+    this.headers = httpMessage;
   }
 
   public String get(String name) {
-    return httpMessage.headers().get(name);
+    return headers.headers().get(name);
   }
 
   public Date getDate(String name) {
-    return HttpHeaders.getDateHeader(httpMessage, name, null);
+    return HttpHeaders.getDateHeader(headers, name, null);
   }
 
   public List<String> getAll(String name) {
-    return httpMessage.headers().getAll(name);
+    return headers.headers().getAll(name);
   }
 
   public boolean contains(String name) {
-    return httpMessage.headers().contains(name);
+    return headers.headers().contains(name);
   }
 
   public Set<String> getNames() {
-    return httpMessage.headers().names();
+    return headers.headers().names();
   }
 
 }
