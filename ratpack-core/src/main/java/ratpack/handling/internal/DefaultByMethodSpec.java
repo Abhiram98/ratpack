@@ -30,10 +30,10 @@ public class DefaultByMethodSpec implements ByMethodSpec {
   public static final String METHOD_PATCH = "PATCH";
   public static final String METHOD_DELETE = "DELETE";
 
-  private final Map<String, Handler> handlers;
+  private final Map<String, Handler> blocks;
 
   public DefaultByMethodSpec(Map<String, Handler> handlers) {
-    this.handlers = handlers;
+    this.blocks = handlers;
   }
 
   public ByMethodSpec get(Block handler) {
@@ -81,7 +81,7 @@ public class DefaultByMethodSpec implements ByMethodSpec {
   }
 
   public ByMethodSpec named(String methodName, Handler handler) {
-    handlers.put(methodName.toUpperCase(), handler);
+    blocks.put(methodName.toUpperCase(), handler);
     return this;
   }
 
