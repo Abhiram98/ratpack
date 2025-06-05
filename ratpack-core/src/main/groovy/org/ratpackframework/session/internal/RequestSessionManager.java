@@ -29,7 +29,7 @@ public class RequestSessionManager {
 
   private static final String COOKIE_NAME = "JSESSIONID";
 
-  private final HttpServerRequest request;
+  private final HttpServerRequest exchange;
   private final SessionConfig sessionConfig;
 
   private String cookieSessionId;
@@ -37,13 +37,13 @@ public class RequestSessionManager {
   private boolean alreadySetCookie;
 
   public RequestSessionManager(HttpServerRequest request, SessionConfig sessionConfig) {
-    this.request = request;
+    this.exchange = request;
     this.sessionConfig = sessionConfig;
   }
 
   private String getCookieSessionId() {
     if (cookieSessionId == null) {
-      String cookieHeader = request.headers().get("cookie");
+      String cookieHeader = exchange.headers().get("cookie");
       if (cookieHeader != null) {
         CookieTokenizer tokenizer = new CookieTokenizer();
         int num = tokenizer.tokenize(cookieHeader);
@@ -109,7 +109,7 @@ public class RequestSessionManager {
   }
 
   private String assignId() {
-    String id = sessionConfig.getIdGenerator().generateSessionId(request);
+    String id = sessionConfig.getIdGenerator().generateSessionId(exchange);
     int expiryMins = sessionConfig.getCookieExpiryMins();
     if (expiryMins > 0) {
       Calendar expires = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
@@ -141,7 +141,7 @@ public class RequestSessionManager {
       setCookieValue.append(";").append("expires=").append(expiresString);
     }
 
-    request.response.putHeader("Set-Cookie", setCookieValue.toString());
+    exchange.response.putHeader("Set-Cookie", setCookieValue.toString());
   }
 
 }
