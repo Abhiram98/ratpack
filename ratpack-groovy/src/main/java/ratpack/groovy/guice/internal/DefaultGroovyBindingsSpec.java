@@ -31,10 +31,10 @@ import javax.inject.Provider;
 
 public class DefaultGroovyBindingsSpec implements GroovyBindingsSpec {
 
-  private final BindingsSpec bindingsSpec;
+  private final BindingsSpec delegate;
 
   public DefaultGroovyBindingsSpec(BindingsSpec bindingsSpec) {
-    this.bindingsSpec = bindingsSpec;
+    this.delegate = bindingsSpec;
   }
 
   @Override
@@ -55,56 +55,56 @@ public class DefaultGroovyBindingsSpec implements GroovyBindingsSpec {
 
   @Override
   public LaunchConfig getLaunchConfig() {
-    return bindingsSpec.getLaunchConfig();
+    return delegate.getLaunchConfig();
   }
 
   @Override
   public void bind(Class<?> type) {
-    bindingsSpec.bind(type);
+    delegate.bind(type);
   }
 
   @Override
   public <T> void bind(Class<T> publicType, Class<? extends T> implType) {
-    bindingsSpec.bind(publicType, implType);
+    delegate.bind(publicType, implType);
   }
 
   @Override
   public <T> void bind(Class<? super T> publicType, T instance) {
-    bindingsSpec.bind(publicType, instance);
+    delegate.bind(publicType, instance);
   }
 
   @Override
   public <T> void bind(T instance) {
-    bindingsSpec.bind(instance);
+    delegate.bind(instance);
   }
 
   @Override
   public <T> void provider(Class<T> publicType, Class<? extends Provider<? extends T>> providerType) {
-    bindingsSpec.provider(publicType, providerType);
+    delegate.provider(publicType, providerType);
   }
 
   @Override
   public void init(Action<Injector> action) {
-    bindingsSpec.init(action);
+    delegate.init(action);
   }
 
   @Override
   public void init(Class<? extends Runnable> clazz) {
-    bindingsSpec.init(clazz);
+    delegate.init(clazz);
   }
 
   @Override
   public <T extends Module> T config(Class<T> moduleClass) {
-    return bindingsSpec.config(moduleClass);
+    return delegate.config(moduleClass);
   }
 
   @Override
   public void add(Module... modules) {
-    bindingsSpec.add(modules);
+    delegate.add(modules);
   }
 
   @Override
   public void add(Iterable<? extends Module> modules) {
-    bindingsSpec.add(modules);
+    delegate.add(modules);
   }
 }
