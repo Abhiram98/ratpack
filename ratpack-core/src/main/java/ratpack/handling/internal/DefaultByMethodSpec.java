@@ -27,11 +27,11 @@ import java.util.Map;
 public class DefaultByMethodSpec implements ByMethodSpec {
 
   private final Map<HttpMethod, Handler> handlers;
-  private final Registry context;
+  private final Registry registry;
 
   public DefaultByMethodSpec(Map<HttpMethod, Handler> handlers, Registry context) {
     this.handlers = handlers;
-    this.context = context;
+    this.registry = context;
   }
 
   @Override
@@ -146,7 +146,7 @@ public class DefaultByMethodSpec implements ByMethodSpec {
   }
 
   private Handler handler(Class<? extends Handler> clazz) {
-    return context.get(clazz);
+    return registry.get(clazz);
   }
 
   private Handler handler(Block block) {
