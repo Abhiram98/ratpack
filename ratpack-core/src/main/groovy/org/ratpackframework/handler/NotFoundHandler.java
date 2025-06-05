@@ -21,8 +21,8 @@ public class NotFoundHandler implements Handler<RoutedRequest> {
   }
 
   @Override
-  public void handle(RoutedRequest routedRequest) {
-    HttpExchange exchange = routedRequest.getExchange();
+  public void handle(RoutedRequest routedHttpExchange) {
+    HttpExchange exchange = routedHttpExchange.getExchange();
     HttpRequest request = exchange.getRequest();
     exchange.getResponse().setStatus(HttpResponseStatus.NOT_FOUND);
     Map<String, Object> model = new HashMap<>(3);
