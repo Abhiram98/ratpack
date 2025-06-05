@@ -34,7 +34,7 @@ public interface ExecBuilder {
 
   ExecBuilder onComplete(Action<? super Execution> onComplete);
 
-  ExecBuilder register(Action<? super RegistrySpec> registry);
+  ExecBuilder register(Action<? super RegistrySpec> action);
 
   ExecBuilder eventLoop(EventLoop eventLoop);
 
