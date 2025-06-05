@@ -40,8 +40,8 @@ class ManualCodeSnippetTests extends CodeSnippetTestCase {
     "language-groovy gradle"          : new GradleFixture(),
     "language-groovy tested"          : new GroovyScriptFixture(),
     "language-java"                   : new JavaClassFixture(),
-    "language-java hello-world"       : new HelloWorldAppSnippetFixture(new JavaSnippetExecuter()),
-    "language-groovy hello-world"     : new HelloWorldAppSnippetFixture(new GroovySnippetExecuter(true)) {
+    "language-java hello-world"       : new HelloWorldAppSnippetExecuter(new JavaSnippetExecuter()),
+    "language-groovy hello-world"     : new HelloWorldAppSnippetExecuter(new GroovySnippetExecuter(true)) {
       @Override
       void around(NoArgAction action) throws Exception {
         def handlers = RatpackDslClosures.capture({ new HandlersOnly(it) }, action).handlers
