@@ -131,10 +131,10 @@ public class HealthCheckHandler implements Handler {
 
   /**
    * Health check of the given name will be executed. If not registered HTTP 404 error is reported.
-   * @param healthCheckName health check name
+   * @param pathTokenName health check name
    */
-  public HealthCheckHandler(String healthCheckName) {
-    this(healthCheckName, DEFAULT_CONCURRENCY_LEVEL);
+  public HealthCheckHandler(String pathTokenName) {
+    this(pathTokenName, DEFAULT_CONCURRENCY_LEVEL);
   }
 
   /**
