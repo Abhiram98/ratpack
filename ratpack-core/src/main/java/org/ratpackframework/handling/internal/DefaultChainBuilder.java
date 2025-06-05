@@ -16,12 +16,12 @@
 
 package org.ratpackframework.handling.internal;
 
-import org.ratpackframework.handling.ChainBuilder;
+import org.ratpackframework.handling.Chain;
 import org.ratpackframework.handling.Handler;
 
 import java.util.List;
 
-public class DefaultChainBuilder implements ChainBuilder {
+public class DefaultChainBuilder implements Chain {
 
   private final List<Handler> handlers;
 
