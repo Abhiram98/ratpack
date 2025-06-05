@@ -37,12 +37,12 @@ import static io.netty.handler.codec.http.HttpHeaders.isKeepAlive;
 public class DefaultFileHttpTransmitter implements FileHttpTransmitter {
 
   private final FullHttpRequest request;
-  private final HttpResponse response;
+  private final HttpResponse httpHeaders;
   private final Channel channel;
 
   public DefaultFileHttpTransmitter(FullHttpRequest request, HttpResponse response, Channel channel) {
     this.request = request;
-    this.response = response;
+    this.httpHeaders = response;
     this.channel = channel;
   }
 
@@ -73,16 +73,16 @@ public class DefaultFileHttpTransmitter implements FileHttpTransmitter {
   }
 
   private void transmit(BasicFileAttributes basicFileAttributes, final Object message) {
-    response.headers().set(HttpHeaders.Names.CONTENT_LENGTH, basicFileAttributes.size());
+    httpHeaders.headers().set(HttpHeaders.Names.CONTENT_LENGTH, basicFileAttributes.size());
 
     if (isKeepAlive(request)) {
-      response.headers().set(CONNECTION, HttpHeaders.Values.KEEP_ALIVE);
+      httpHeaders.headers().set(CONNECTION, HttpHeaders.Values.KEEP_ALIVE);
     }
 
     request.content().release();
 
-    HttpResponse minimalResponse = new DefaultHttpResponse(response.getProtocolVersion(), response.getStatus());
-    minimalResponse.headers().set(response.headers());
+    HttpResponse minimalResponse = new DefaultHttpResponse(httpHeaders.getProtocolVersion(), httpHeaders.getStatus());
+    minimalResponse.headers().set(httpHeaders.headers());
     ChannelFuture writeFuture = channel.writeAndFlush(minimalResponse);
 
     writeFuture.addListener(new ChannelFutureListener() {
@@ -104,7 +104,7 @@ public class DefaultFileHttpTransmitter implements FileHttpTransmitter {
     });
 
     ChannelFuture lastContentFuture = channel.writeAndFlush(LastHttpContent.EMPTY_LAST_CONTENT);
-    if (!isKeepAlive(response)) {
+    if (!isKeepAlive(httpHeaders)) {
       lastContentFuture.addListener(ChannelFutureListener.CLOSE);
     }
   }
