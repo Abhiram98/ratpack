@@ -18,13 +18,13 @@ package ratpack.render;
 
 import ratpack.api.NonBlocking;
 import ratpack.api.Nullable;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 /**
  * A renderer is responsible for rendering an object to the response.
  * <p>
  * Renderers are typically not used directly.
- * Instead, handlers simply call the {@link Context#render(Object)} method which is responsible for
+ * Instead, handlers simply call the {@link GroovyContext#render(Object)} method which is responsible for
  * finding a suitable renderer for the object.
  *
  * @param <T> The type of object that this renderer knows how to render.
@@ -44,12 +44,12 @@ public interface Renderer<T> {
    * <p>
    * Calling this method will finalize the processing, sending the response to the client.
    * <p>
-   * Any errors that occur during rendering will be sent to {@link Context#error(Exception)}.
+   * Any errors that occur during rendering will be sent to {@link GroovyContext#error(Exception)}.
    *
    * @param context The context for the operation
    * @param object The object to render
    */
   @NonBlocking
-  void render(Context context, T object);
+  void render(GroovyContext context, T object);
 
 }

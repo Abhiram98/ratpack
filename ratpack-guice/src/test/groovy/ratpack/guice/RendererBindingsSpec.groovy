@@ -19,7 +19,7 @@ package ratpack.guice
 import com.google.inject.AbstractModule
 import ratpack.error.internal.PrintingServerErrorHandler
 import ratpack.error.ServerErrorHandler
-import ratpack.handling.Context
+import ratpack.handling.GroovyContext
 import ratpack.render.NoSuchRendererException
 import ratpack.render.RendererSupport
 import ratpack.test.internal.RatpackGroovyDslSpec
@@ -28,14 +28,14 @@ class RendererBindingsSpec extends RatpackGroovyDslSpec {
 
   static class IntRenderer extends RendererSupport<Integer> {
     @Override
-    void render(Context context, Integer object) {
+    void render(GroovyContext context, Integer object) {
       context.response.send("text/integer", object.toString())
     }
   }
 
   static class StringRenderer extends RendererSupport<String> {
     @Override
-    void render(Context context, String object) {
+    void render(GroovyContext context, String object) {
       context.response.send("text/string", object.toString())
     }
   }

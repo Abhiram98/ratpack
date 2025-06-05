@@ -24,7 +24,7 @@ import io.netty.buffer.ByteBuf;
 import ratpack.groovy.script.internal.ScriptEngine;
 import ratpack.guice.ModuleRegistry;
 import ratpack.guice.internal.GuiceBackedHandlerFactory;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.launch.LaunchConfig;
 import ratpack.reload.internal.ReloadableFileBackedFactory;
@@ -92,7 +92,7 @@ public class ScriptBackedApp implements Handler {
     }).run();
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     Handler handler = reloadHandler.create();
     if (handler == null) {
       context.getResponse().send("script file does not exist:" + script.getAbsolutePath());

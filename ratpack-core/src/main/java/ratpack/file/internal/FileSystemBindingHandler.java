@@ -18,7 +18,7 @@ package ratpack.file.internal;
 
 import com.google.common.collect.ImmutableList;
 import ratpack.file.FileSystemBinding;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 import java.io.File;
@@ -38,7 +38,7 @@ public class FileSystemBindingHandler implements Handler {
     this.absoluteBinding = new DefaultFileSystemBinding(file.getAbsoluteFile());
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     if (absolute) {
       context.insert(delegate, FileSystemBinding.class, absoluteBinding);
     } else {

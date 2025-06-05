@@ -16,13 +16,13 @@
 
 package ratpack.parse;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 public interface Parser<T, P extends Parse<T>> {
 
   String getContentType();
 
-  T parse(Context context, P parse);
+  T parse(GroovyContext context, P parse);
 
   Class<P> getParseType();
 

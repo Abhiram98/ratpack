@@ -16,7 +16,7 @@
 
 package ratpack.server;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 import java.net.URI;
 
@@ -31,5 +31,5 @@ public interface PublicAddress {
    * @param context The context that the public address is being determined for.
    * @return the public address for the context.
    */
-  URI getAddress(Context context);
+  URI getAddress(GroovyContext context);
 }

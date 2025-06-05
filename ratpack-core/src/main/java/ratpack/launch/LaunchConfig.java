@@ -18,6 +18,7 @@ package ratpack.launch;
 
 import io.netty.buffer.ByteBufAllocator;
 import ratpack.api.Nullable;
+import ratpack.handling.GroovyContext;
 
 import javax.net.ssl.SSLContext;
 import java.io.File;
@@ -105,7 +106,7 @@ public interface LaunchConfig {
   /**
    * The executor service to use to perform blocking IO operations.
    *
-   * @see ratpack.handling.Context#getBlocking()
+   * @see GroovyContext#getBlocking()
    * @return The executor service to use to perform blocking IO operations.
    */
   public ExecutorService getBlockingExecutorService();

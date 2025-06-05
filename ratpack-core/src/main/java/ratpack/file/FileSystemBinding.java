@@ -16,6 +16,8 @@
 
 package ratpack.file;
 
+import ratpack.handling.GroovyContext;
+
 import java.io.File;
 
 /**
@@ -51,7 +53,7 @@ public interface FileSystemBinding {
    *
    * Absolute paths are resolved relative to the bind point, not the filesystem root.
    * <p>
-   * Prefer using {@link ratpack.handling.Context#file(String)}.
+   * Prefer using {@link GroovyContext#file(String)}.
    *
    * @param path The relative path from this binding to the desired binding
    * @return The binding
@@ -61,7 +63,7 @@ public interface FileSystemBinding {
   /**
    * Construct a new binding at the given file.
    *
-   * Prefer using {@link ratpack.handling.Context#file(String)}.
+   * Prefer using {@link GroovyContext#file(String)}.
    *
    * @param file The file of the desired binding
    * @return The binding

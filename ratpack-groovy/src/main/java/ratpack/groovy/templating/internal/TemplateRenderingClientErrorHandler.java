@@ -19,7 +19,7 @@ package ratpack.groovy.templating.internal;
 import io.netty.buffer.ByteBuf;
 import io.netty.handler.codec.http.HttpResponseStatus;
 import ratpack.error.ClientErrorHandler;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.http.Response;
 import ratpack.util.Action;
 
@@ -29,7 +29,7 @@ import java.util.Map;
 
 public class TemplateRenderingClientErrorHandler implements ClientErrorHandler {
 
-  public void error(final Context context, final int statusCode) {
+  public void error(final GroovyContext context, final int statusCode) {
     GroovyTemplateRenderingEngine renderer = context.get(GroovyTemplateRenderingEngine.class);
     Map<String, Object> model = new HashMap<>();
 

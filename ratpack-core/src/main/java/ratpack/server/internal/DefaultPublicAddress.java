@@ -17,7 +17,7 @@
 package ratpack.server.internal;
 
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.server.BindAddress;
 import ratpack.server.PublicAddress;
 
@@ -34,7 +34,7 @@ public class DefaultPublicAddress implements PublicAddress {
     this.uriScheme = uriScheme;
   }
 
-  public URI getAddress(Context context) {
+  public URI getAddress(GroovyContext context) {
     URI currentUrl = null;
     if (publicAddress == null) {
       BindAddress bindAddress = context.getBindAddress();

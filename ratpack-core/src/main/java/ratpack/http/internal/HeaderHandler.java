@@ -16,7 +16,7 @@
 
 package ratpack.http.internal;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 public class HeaderHandler implements Handler {
@@ -31,7 +31,7 @@ public class HeaderHandler implements Handler {
     this.handler = handler;
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     if (context.getRequest().getHeaders().get(headerName).equals(headerValue)) {
       handler.handle(context);
     } else {

@@ -22,7 +22,7 @@ import io.netty.buffer.Unpooled;
 import io.netty.util.CharsetUtil;
 import ratpack.block.Blocking;
 import ratpack.file.internal.FileHttpTransmitter;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.handling.internal.DefaultContext;
 import ratpack.handling.internal.DelegatingHeaders;
@@ -83,7 +83,7 @@ public class DefaultInvocation implements Invocation {
     };
 
     Handler next = new Handler() {
-      public void handle(Context context) {
+      public void handle(GroovyContext context) {
         calledNext = true;
         latch.countDown();
       }
@@ -102,7 +102,7 @@ public class DefaultInvocation implements Invocation {
     };
 
     Response response = new DefaultResponse(status, responseHeaders, responseBody, fileHttpTransmitter, committer);
-    Context context = new DefaultContext(request, response, bindAddress, registry, mainExecutor, blockingExecutor, next) {
+    GroovyContext context = new DefaultContext(request, response, bindAddress, registry, mainExecutor, blockingExecutor, next) {
       @Override
       public void render(Object object) throws NoSuchRendererException {
         rendered = object;

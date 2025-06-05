@@ -17,7 +17,7 @@
 package ratpack.handling.internal;
 
 import com.google.common.collect.ImmutableList;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 public class RegisteringHandler implements Handler {
@@ -40,7 +40,7 @@ public class RegisteringHandler implements Handler {
   }
 
   @SuppressWarnings("unchecked")
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     if (type == null) {
       context.insert(handlers, object);
     } else {

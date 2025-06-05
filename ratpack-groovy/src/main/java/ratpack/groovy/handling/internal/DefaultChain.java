@@ -22,7 +22,7 @@ import groovy.lang.DelegatesTo;
 import ratpack.api.Nullable;
 import ratpack.groovy.internal.Util;
 import ratpack.groovy.handling.Chain;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.handling.internal.ChainBuilder;
 import ratpack.launch.LaunchConfig;
@@ -184,7 +184,7 @@ public class DefaultChain extends ratpack.handling.internal.DefaultChain impleme
     return (Chain) super.header(headerName, headerValue, handler);
   }
 
-  public Chain header(String headerName, String headerValue, @DelegatesTo(value = Context.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler) {
+  public Chain header(String headerName, String headerValue, @DelegatesTo(value = GroovyContext.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler) {
     return header(headerName, headerValue, asHandler(handler));
   }
 

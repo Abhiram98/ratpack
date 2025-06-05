@@ -21,7 +21,7 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.ListeningExecutorService;
 import ratpack.block.Blocking;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.util.Action;
 
 import java.util.concurrent.Callable;
@@ -32,9 +32,9 @@ public class  DefaultBlocking implements Blocking {
 
   private final ExecutorService mainExecutor;
   private final ListeningExecutorService blockingExecutor;
-  private final Context context;
+  private final GroovyContext context;
 
-  public DefaultBlocking(ExecutorService mainExecutor, ListeningExecutorService blockingExecutor, Context context) {
+  public DefaultBlocking(ExecutorService mainExecutor, ListeningExecutorService blockingExecutor, GroovyContext context) {
     this.mainExecutor = mainExecutor;
     this.blockingExecutor = blockingExecutor;
     this.context = context;

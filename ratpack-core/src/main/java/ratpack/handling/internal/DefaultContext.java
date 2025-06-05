@@ -50,7 +50,7 @@ import java.util.concurrent.ExecutorService;
 import static io.netty.handler.codec.http.HttpHeaders.Names.IF_MODIFIED_SINCE;
 import static io.netty.handler.codec.http.HttpResponseStatus.NOT_MODIFIED;
 
-public class DefaultContext implements Context {
+public class DefaultContext implements GroovyContext {
 
   private final Request request;
   private final Response response;
@@ -263,7 +263,7 @@ public class DefaultContext implements Context {
     return new DefaultByContentHandler();
   }
 
-  protected void doNext(final Context parentContext, final Registry registry, final List<Handler> handlers, final int index, final Handler exhausted) {
+  protected void doNext(final GroovyContext parentContext, final Registry registry, final List<Handler> handlers, final int index, final Handler exhausted) {
     assert registry != null;
     if (index == handlers.size()) {
       try {
@@ -279,7 +279,7 @@ public class DefaultContext implements Context {
     } else {
       Handler handler = handlers.get(index);
       Handler nextHandler = new Handler() {
-        public void handle(Context exchange) {
+        public void handle(GroovyContext exchange) {
           ((DefaultContext) exchange).doNext(parentContext, registry, handlers, index + 1, exhausted);
         }
       };

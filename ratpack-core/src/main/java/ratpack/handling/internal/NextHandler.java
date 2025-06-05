@@ -16,14 +16,14 @@
 
 package ratpack.handling.internal;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 public class NextHandler implements Handler {
 
   public static final Handler INSTANCE = new NextHandler();
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     context.next();
   }
 }

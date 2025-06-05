@@ -16,7 +16,7 @@
 
 package ratpack.handling.internal;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 public class ClientErrorForwardingHandler implements Handler {
@@ -27,7 +27,7 @@ public class ClientErrorForwardingHandler implements Handler {
     this.statusCode = statusCode;
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     context.clientError(statusCode);
   }
 

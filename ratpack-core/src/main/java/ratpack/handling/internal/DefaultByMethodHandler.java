@@ -17,7 +17,7 @@
 package ratpack.handling.internal;
 
 import ratpack.handling.ByMethodHandler;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 import java.util.ArrayList;
@@ -61,7 +61,7 @@ public class DefaultByMethodHandler implements ByMethodHandler {
       this.runnable = runnable;
     }
 
-    public void handle(Context context) {
+    public void handle(GroovyContext context) {
       if (context.getRequest().getMethod().name(method)) {
         runnable.run();
       } else {
@@ -70,7 +70,7 @@ public class DefaultByMethodHandler implements ByMethodHandler {
     }
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     List<Handler> handlers = new ArrayList<>(runnables.size() + 1);
     for (Map.Entry<String, Runnable> entry : runnables.entrySet()) {
       handlers.add(new ByMethodHandler(entry.getKey(), entry.getValue()));

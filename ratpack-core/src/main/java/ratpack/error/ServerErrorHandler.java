@@ -17,15 +17,15 @@
 package ratpack.error;
 
 import ratpack.api.NonBlocking;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 /**
  * An object that can deal with errors that occur during the processing of an exchange.
  *
  * Typically retrieved from the exchange service.
  *
- * @see ratpack.handling.Context#error(Exception)
- * @see ratpack.handling.Context#withErrorHandling(Runnable)
+ * @see GroovyContext#error(Exception)
+ * @see GroovyContext#withErrorHandling(Runnable)
  */
 public interface ServerErrorHandler {
 
@@ -36,6 +36,6 @@ public interface ServerErrorHandler {
    * @param exception The exception that occurred
    */
   @NonBlocking
-  void error(Context context, Exception exception);
+  void error(GroovyContext context, Exception exception);
 
 }

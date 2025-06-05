@@ -17,7 +17,7 @@
 package ratpack.handling.internal;
 
 import io.netty.handler.codec.http.HttpHeaders;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.http.Request;
 import ratpack.handling.Redirector;
 import ratpack.server.PublicAddress;
@@ -29,14 +29,14 @@ public class DefaultRedirector implements Redirector {
 
   private static final Pattern ABSOLUTE_PATTERN = Pattern.compile("^https?://.*");
 
-  public void redirect(Context context, String location, int code) {
+  public void redirect(GroovyContext context, String location, int code) {
     context.getResponse().status(code);
     String normalizedLocation = generateRedirectLocation(context, context.getRequest(), location);
     context.getResponse().getHeaders().set(HttpHeaders.Names.LOCATION, normalizedLocation);
     context.getResponse().send();
   }
 
-  private String generateRedirectLocation(Context context, Request request, String path) {
+  private String generateRedirectLocation(GroovyContext context, Request request, String path) {
     //Rules
     //1. Given absolute URL use it
     //2. Given Starting Slash prepend public facing domain:port if provided if not use base URL of request

@@ -18,7 +18,7 @@ package ratpack.handling.internal;
 
 import io.netty.handler.codec.http.HttpHeaders;
 import ratpack.handling.ByContentHandler;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.http.internal.MimeParse;
 
 import java.util.*;
@@ -61,7 +61,7 @@ public class DefaultByContentHandler implements ByContentHandler {
     return type("application/xml", runnable);
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     if (first == null) {
       context.clientError(406);
       return;

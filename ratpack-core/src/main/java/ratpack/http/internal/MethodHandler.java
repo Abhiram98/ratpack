@@ -16,7 +16,7 @@
 
 package ratpack.http.internal;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 public class MethodHandler implements Handler {
@@ -32,7 +32,7 @@ public class MethodHandler implements Handler {
     this.method = method.toUpperCase();
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     if (context.getRequest().getMethod().name(method)) {
       context.next();
     } else {

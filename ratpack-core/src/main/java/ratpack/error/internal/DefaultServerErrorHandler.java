@@ -17,11 +17,11 @@
 package ratpack.error.internal;
 
 import ratpack.error.ServerErrorHandler;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 public class DefaultServerErrorHandler implements ServerErrorHandler {
 
-  public void error(Context context, Exception exception) {
+  public void error(GroovyContext context, Exception exception) {
     System.err.println("UNHANDLED EXCEPTION: " + context.getRequest().getUri());
     exception.printStackTrace(System.err);
     context.getResponse().status(500).send();

@@ -18,18 +18,18 @@ package ratpack.groovy.handling.internal;
 
 import groovy.lang.Closure;
 import ratpack.groovy.internal.ClosureInvoker;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 public class ClosureBackedHandler implements Handler {
 
-  private final ClosureInvoker<?, Context> invoker;
+  private final ClosureInvoker<?, GroovyContext> invoker;
 
   public ClosureBackedHandler(Closure<?> closure) {
-    this.invoker = new ClosureInvoker<Object, Context>(closure);
+    this.invoker = new ClosureInvoker<Object, GroovyContext>(closure);
   }
 
-  public void handle(Context context) {
-    invoker.invoke(context, new GroovyContext(context), Closure.DELEGATE_FIRST);
+  public void handle(GroovyContext context) {
+    invoker.invoke(context, new ratpack.groovy.handling.internal.GroovyContext(context), Closure.DELEGATE_FIRST);
   }
 }

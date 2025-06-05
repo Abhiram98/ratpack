@@ -17,7 +17,7 @@
 package ratpack.guice
 
 import com.google.inject.AbstractModule
-import ratpack.handling.Context
+import ratpack.handling.GroovyContext
 import ratpack.handling.Handler
 import ratpack.test.internal.RatpackGroovyDslSpec
 
@@ -39,7 +39,7 @@ class InjectedHandlersSpec extends RatpackGroovyDslSpec {
     }
 
     @Override
-    void handle(Context exchange) {
+    void handle(GroovyContext exchange) {
       exchange.response.send(injectable.name)
     }
   }

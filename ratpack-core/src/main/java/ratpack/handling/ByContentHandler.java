@@ -19,7 +19,7 @@ package ratpack.handling;
 /**
  * A buildable strategy for responding based on the HTTP "Accepts" request header.
  * <p>
- * A by-accepts-responder is created by {@link Context#getByContent()}.
+ * A by-accepts-responder is created by {@link GroovyContext#getByContent()}.
  * It is used to respond differently based on what content the client is willing to accept.
  * This is useful when a given handler can provide content of more than one type (i.e. content negotiation).
  * <p>
@@ -67,8 +67,8 @@ package ratpack.handling;
  *   }
  * }
  * </pre>
- * If there is no type registered before {@link #handle(Context)} is called, or the client does not accept any
- * of the given types, a {@code 406} will be issued to the {@link Context#clientError(int)}
+ * If there is no type registered before {@link #handle(GroovyContext)} is called, or the client does not accept any
+ * of the given types, a {@code 406} will be issued to the {@link GroovyContext#clientError(int)}
  * that the responder is associated with.
  * <p>
  * Only the last added runnable for a type will be used.

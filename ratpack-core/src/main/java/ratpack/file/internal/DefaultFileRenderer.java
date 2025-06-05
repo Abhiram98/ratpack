@@ -20,7 +20,7 @@ import io.netty.handler.codec.http.HttpHeaders;
 import ratpack.block.Blocking;
 import ratpack.file.FileRenderer;
 import ratpack.file.MimeTypes;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.render.RendererSupport;
 import ratpack.util.Action;
 
@@ -37,7 +37,7 @@ import static io.netty.handler.codec.http.HttpResponseStatus.NOT_MODIFIED;
 public class DefaultFileRenderer extends RendererSupport<File> implements FileRenderer {
 
   @Override
-  public void render(final Context context, final File targetFile) {
+  public void render(final GroovyContext context, final File targetFile) {
     readAttributes(context.getBlocking(), targetFile, new Action<BasicFileAttributes>() {
       @Override
       public void execute(BasicFileAttributes attributes) {
@@ -50,7 +50,7 @@ public class DefaultFileRenderer extends RendererSupport<File> implements FileRe
     });
   }
 
-  public static void sendFile(final Context context, final File file, final BasicFileAttributes attributes) {
+  public static void sendFile(final GroovyContext context, final File file, final BasicFileAttributes attributes) {
     if (!context.getRequest().getMethod().isGet()) {
       context.clientError(405);
       return;

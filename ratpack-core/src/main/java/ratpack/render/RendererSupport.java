@@ -16,7 +16,7 @@
 
 package ratpack.render;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.util.internal.Types;
 
 public abstract class RendererSupport<T> implements Renderer<T> {
@@ -35,6 +35,6 @@ public abstract class RendererSupport<T> implements Renderer<T> {
   /**
    * {@inheritDoc}
    */
-  abstract public void render(Context context, T object);
+  abstract public void render(GroovyContext context, T object);
 
 }

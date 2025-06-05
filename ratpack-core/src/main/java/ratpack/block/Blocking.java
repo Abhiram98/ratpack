@@ -17,6 +17,7 @@
 package ratpack.block;
 
 import ratpack.api.NonBlocking;
+import ratpack.handling.GroovyContext;
 import ratpack.util.Action;
 
 import java.util.concurrent.Callable;
@@ -24,7 +25,7 @@ import java.util.concurrent.Callable;
 /**
  * Allows blocking operations to be executed off of a main request handling thread.
  * <p>
- * Instances of {@code Blocking} can be obtained via {@link ratpack.handling.Context#getBlocking()}.
+ * Instances of {@code Blocking} can be obtained via {@link GroovyContext#getBlocking()}.
  * <p>
  * Ratpack apps typically do not use a large thread pool for handling requests. By default there is one thread per core.
  * This means that blocking IO operations cannot be done on the thread invokes a handler. Blocking IO operations must be
@@ -73,7 +74,7 @@ import java.util.concurrent.Callable;
  * <h4>Error Handling</h4>
  * <p>
  * Unless otherwise specified, any exceptions that are raised during the blocking operation callable are forwarded
- * to the {@link ratpack.handling.Context#error(Exception)} method of the current context.
+ * to the {@link GroovyContext#error(Exception)} method of the current context.
  * Similarly, errors that occur during the result handler are forwarded.
  * </p>
  * <p>

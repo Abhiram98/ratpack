@@ -16,10 +16,10 @@
 
 package ratpack.test.handling
 
-import DefaultTemplate
+
 import ratpack.groovy.templating.Template
 import ratpack.groovy.templating.internal.DefaultTemplate
-import ratpack.handling.Context
+import ratpack.handling.GroovyContext
 import ratpack.handling.Handler
 import spock.lang.Specification
 
@@ -43,7 +43,7 @@ class InvocationBuilderExampleSpec extends Specification {
   }
 
   static class MyHandler implements Handler {
-    void handle(Context context) {
+    void handle(GroovyContext context) {
       context.with {
         def labelProvider = get(LabelProvider)
         response.headers.set("set-header", "set")
@@ -103,7 +103,7 @@ class InvocationBuilderExampleSpec extends Specification {
 
   static class RenderingHandler implements Handler {
     @Override
-    void handle(Context context) {
+    void handle(GroovyContext context) {
       context.render DefaultTemplate.groovyTemplate("index.html", a: "a")
     }
   }

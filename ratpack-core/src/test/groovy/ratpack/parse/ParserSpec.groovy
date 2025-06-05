@@ -16,7 +16,8 @@
 
 package ratpack.parse
 
-import ratpack.handling.Context
+
+import ratpack.handling.GroovyContext
 import ratpack.test.internal.RatpackGroovyDslSpec
 
 import static ratpack.parse.NoOptionParse.toType
@@ -30,7 +31,7 @@ class ParserSpec extends RatpackGroovyDslSpec {
     }
 
     @Override
-    Integer parse(Context context, NoOptionParse<Integer> parse) {
+    Integer parse(GroovyContext context, NoOptionParse<Integer> parse) {
       context.request.text.toInteger()
     }
   }

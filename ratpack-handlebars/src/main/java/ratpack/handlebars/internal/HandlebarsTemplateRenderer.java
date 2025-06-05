@@ -19,7 +19,7 @@ package ratpack.handlebars.internal;
 import com.github.jknack.handlebars.Handlebars;
 import ratpack.file.MimeTypes;
 import ratpack.handlebars.Template;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.render.RendererSupport;
 
 import javax.inject.Inject;
@@ -35,7 +35,7 @@ public class HandlebarsTemplateRenderer extends RendererSupport<Template<?>> {
   }
 
   @Override
-  public void render(Context context, Template<?> template) {
+  public void render(GroovyContext context, Template<?> template) {
     String contentType = template.getContentType();
     contentType = contentType == null ? context.get(MimeTypes.class).getContentType(template.getName()) : contentType;
     try {

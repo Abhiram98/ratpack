@@ -17,11 +17,11 @@
 package ratpack.error.internal;
 
 import ratpack.error.ClientErrorHandler;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 public class DefaultClientErrorHandler implements ClientErrorHandler {
 
-  public void error(Context context, int statusCode) {
+  public void error(GroovyContext context, int statusCode) {
     // TODO is it worth validating th status code?
     context.getResponse().status(statusCode).send();
   }

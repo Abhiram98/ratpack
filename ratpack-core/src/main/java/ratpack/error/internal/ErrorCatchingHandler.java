@@ -16,7 +16,7 @@
 
 package ratpack.error.internal;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.handling.internal.HandlerException;
 
@@ -28,7 +28,7 @@ public class ErrorCatchingHandler implements Handler {
     this.handler = handler;
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     try {
       handler.handle(context);
     } catch (Exception exception) {

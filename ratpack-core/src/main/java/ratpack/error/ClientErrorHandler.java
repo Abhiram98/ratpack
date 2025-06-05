@@ -16,7 +16,7 @@
 
 package ratpack.error;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 /**
  * The client error handler deals with errors that are due to the client doing something wrong.
@@ -35,6 +35,6 @@ public interface ClientErrorHandler {
    * @param context The context
    * @param statusCode The 4xx status code that explains the problem
    */
-  void error(Context context, int statusCode);
+  void error(GroovyContext context, int statusCode);
 
 }

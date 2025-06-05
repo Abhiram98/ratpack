@@ -16,14 +16,14 @@
 
 package ratpack.render.internal;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.render.CharSequenceRenderer;
 import ratpack.render.RendererSupport;
 
 public class DefaultCharSequenceRenderer extends RendererSupport<CharSequence> implements CharSequenceRenderer {
 
   @Override
-  public void render(Context context, CharSequence charSequence) {
+  public void render(GroovyContext context, CharSequence charSequence) {
     context.getResponse().send(charSequence.toString());
   }
 

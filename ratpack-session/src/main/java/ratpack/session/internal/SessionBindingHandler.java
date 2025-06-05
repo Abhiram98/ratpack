@@ -17,7 +17,7 @@
 package ratpack.session.internal;
 
 import com.google.common.collect.ImmutableList;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.session.Session;
 import ratpack.session.SessionManager;
@@ -33,7 +33,7 @@ public class SessionBindingHandler implements Handler {
     this.delegate = ImmutableList.of(delegate);
   }
 
-  public void handle(final Context context) {
+  public void handle(final GroovyContext context) {
     context.insert(delegate, Session.class, new Factory<Session>() {
       public Session create() {
         SessionManager sessionManager = context.get(SessionManager.class);

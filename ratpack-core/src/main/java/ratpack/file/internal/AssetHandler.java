@@ -17,7 +17,7 @@
 package ratpack.file.internal;
 
 import com.google.common.collect.ImmutableList;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.http.Request;
 import ratpack.path.PathBinding;
@@ -39,7 +39,7 @@ public class AssetHandler implements Handler {
     this.indexFiles = indexFiles;
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     Request request = context.getRequest();
 
     String path = request.getPath();
@@ -65,7 +65,7 @@ public class AssetHandler implements Handler {
     }
   }
 
-  private void servePath(final Context context, final File file) {
+  private void servePath(final GroovyContext context, final File file) {
     readAttributes(context.getBlocking(), file, new Action<BasicFileAttributes>() {
       public void execute(BasicFileAttributes attributes) {
         if (attributes == null) {
@@ -81,7 +81,7 @@ public class AssetHandler implements Handler {
     });
   }
 
-  private void maybeSendFile(final Context context, final File file, final int i) {
+  private void maybeSendFile(final GroovyContext context, final File file, final int i) {
     if (i == indexFiles.size()) {
       context.clientError(403);
     } else {

@@ -17,7 +17,7 @@
 package ratpack.error.internal;
 
 import ratpack.error.ServerErrorHandler;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -26,7 +26,7 @@ import java.io.Writer;
 
 public class PrintingServerErrorHandler implements ServerErrorHandler {
 
-  public void error(Context context, Exception exception) {
+  public void error(GroovyContext context, Exception exception) {
     Writer writer = new StringWriter();
     try {
       writer.write(exception.toString());

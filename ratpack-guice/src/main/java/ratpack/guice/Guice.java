@@ -22,6 +22,7 @@ import ratpack.guice.internal.DefaultGuiceBackedHandlerFactory;
 import ratpack.guice.internal.InjectorBackedRegistry;
 import ratpack.guice.internal.JustInTimeInjectorRegistry;
 import ratpack.handling.Chain;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.launch.LaunchConfig;
 import ratpack.registry.Registry;
@@ -136,7 +137,7 @@ import static ratpack.handling.Handlers.chain;
  * </p>
  * <h5>Accessing dependencies via context registry lookup</h5>
  * <p>
- * The {@link ratpack.handling.Context} object that is given to a handler's {@link Handler#handle(ratpack.handling.Context)}
+ * The {@link GroovyContext} object that is given to a handler's {@link Handler#handle(GroovyContext)}
  * method is also a registry implementation. In a Guice backed app, Guice bound objects can be retrieved via the {@link Registry#get(Class)} method of
  * the context. You can retrieve any bound object via its publicly bound type.
  * </p>

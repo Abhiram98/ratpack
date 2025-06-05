@@ -16,7 +16,8 @@
 
 package ratpack.server.internal
 
-import ratpack.handling.Context
+
+import ratpack.handling.GroovyContext
 import ratpack.server.BindAddress
 import spock.lang.Specification
 import spock.lang.Unroll
@@ -37,7 +38,7 @@ class DefaultPublicAddressSpec extends Specification {
         return host2
       }
     }
-    def context = Mock(Context) {
+    def context = Mock(GroovyContext) {
       getBindAddress() >> bindAddress
     }
     def url = publicURL ? new URI(publicURL) : null

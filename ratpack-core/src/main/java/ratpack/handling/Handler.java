@@ -19,7 +19,7 @@ package ratpack.handling;
 import ratpack.api.NonBlocking;
 
 /**
- * A handler participates in the processing of a request/response pair, operating in a {@link Context}.
+ * A handler participates in the processing of a request/response pair, operating in a {@link GroovyContext}.
  * <p>
  * Handlers are the heart and soul of Ratpack applications.
  * The entire request processing logic is defined by chains of handlers.
@@ -29,13 +29,13 @@ import ratpack.api.NonBlocking;
  * <h3>Non blocking/Asynchronous</h3>
  * <p>
  * Handlers are asynchronous, in that they are free to pass control to a different thread.
- * This means that there is no guarantee that the handler is “finished” when its {@link #handle(Context)} method returns.
+ * This means that there is no guarantee that the handler is “finished” when its {@link #handle(GroovyContext)} method returns.
  * An implication is that handlers <b>must</b> ensure to do <i>something</i> with the response.
  * Where <i>something</i> is either send a response or delegate to another handler.
  * <h3>Handler chains</h3>
  * <p>
  * Handlers are always implicitly connected in a chain like structure.
- * The {@link Context} that the handler operates on provides the {@link Context#next()} method that passes control to the next handler in the chain.
+ * The {@link GroovyContext} that the handler operates on provides the {@link GroovyContext#next()} method that passes control to the next handler in the chain.
  * The last handler in the chain is always the “404” handler in that it returns an empty body 404 response to the client.
  * <p>
  * Handler chains are built using the {@link Chain} type, typically during application bootstrapping.
@@ -48,9 +48,9 @@ import ratpack.api.NonBlocking;
  * <p>
  * <ol>
  * <li>Send a response back to the client, terminating processing</li>
- * <li>Pass control to the next handler in the pipeline via {@link Context#next()}</li>
- * <li>Insert handlers into the pipeline via {@link Context#insert(java.util.List)} (or related methods) before passing on control</li>
- * <li>Forward the exchange to another handler (that it has a reference to) by directly calling its {@link #handle(Context)} method</li>
+ * <li>Pass control to the next handler in the pipeline via {@link GroovyContext#next()}</li>
+ * <li>Insert handlers into the pipeline via {@link GroovyContext#insert(java.util.List)} (or related methods) before passing on control</li>
+ * <li>Forward the exchange to another handler (that it has a reference to) by directly calling its {@link #handle(GroovyContext)} method</li>
  * </ol>
  * <p>
  * A handler can either generate a response, decorate the response (e.g. add a response header) or direct the exchange to different handlers.
@@ -140,6 +140,6 @@ public interface Handler {
    * @param context The context to handle
    */
   @NonBlocking
-  void handle(Context context);
+  void handle(GroovyContext context);
 
 }

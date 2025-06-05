@@ -19,7 +19,7 @@ package ratpack.groovy.templating.internal;
 import io.netty.buffer.ByteBuf;
 import ratpack.file.MimeTypes;
 import ratpack.groovy.templating.Template;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.render.RendererSupport;
 import ratpack.util.Action;
 
@@ -34,7 +34,7 @@ public class TemplateRenderer extends RendererSupport<Template> {
     this.engine = engine;
   }
 
-  public void render(final Context context, final Template template) {
+  public void render(final GroovyContext context, final Template template) {
     engine.renderTemplate(context.getResponse().getBody(), template.getId(), template.getModel(), context.resultAction(new Action<ByteBuf>() {
       public void execute(ByteBuf byteBuf) {
         String type = template.getType();

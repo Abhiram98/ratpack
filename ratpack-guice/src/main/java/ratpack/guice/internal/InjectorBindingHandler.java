@@ -19,7 +19,7 @@ package ratpack.guice.internal;
 import com.google.common.collect.ImmutableList;
 import com.google.inject.Injector;
 import ratpack.guice.Guice;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 import java.util.List;
@@ -34,7 +34,7 @@ public class InjectorBindingHandler implements Handler {
     this.delegate = ImmutableList.of(delegate);
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     context.insert(delegate, Guice.registry(injector));
   }
 }

@@ -73,7 +73,7 @@ import java.util.List;
  * </ul>
  */
 @SuppressWarnings("UnusedDeclaration")
-public interface Context extends Registry {
+public interface GroovyContext extends Registry {
 
   /**
    * The HTTP request.
@@ -216,7 +216,7 @@ public interface Context extends Registry {
    * Executes the given runnable in a try/catch, where exceptions are given to {@link #error(Exception)}.
    * <p>
    * This can be used by handlers when they are jumping off thread.
-   * Exceptions raised on the thread that called the handler's {@linkplain Handler#handle(Context) handle} will always be caught.
+   * Exceptions raised on the thread that called the handler's {@linkplain Handler#handle(GroovyContext) handle} will always be caught.
    * If the handler “moves” to another thread, it should call this method no the new thread to ensure that any thrown exceptions
    * are caught and forwarded appropriately.
    *

@@ -18,7 +18,7 @@ package ratpack.groovy.templating.internal;
 
 import io.netty.buffer.ByteBuf;
 import ratpack.error.ServerErrorHandler;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.http.Response;
 import ratpack.util.Action;
 
@@ -26,7 +26,7 @@ import java.util.Map;
 
 public class TemplateRenderingServerErrorHandler implements ServerErrorHandler {
 
-  public void error(final Context context, final Exception exception) {
+  public void error(final GroovyContext context, final Exception exception) {
     GroovyTemplateRenderingEngine renderer = context.get(GroovyTemplateRenderingEngine.class);
     Map<String, ?> model = ExceptionToTemplateModel.transform(context.getRequest(), exception);
     renderer.renderError(context.getResponse().getBody(), model, context.resultAction(new Action<ByteBuf>() {

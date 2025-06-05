@@ -18,7 +18,7 @@ package ratpack.session.internal;
 
 import io.netty.handler.codec.http.Cookie;
 import io.netty.handler.codec.http.DefaultCookie;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.session.Session;
 import ratpack.session.SessionManager;
 
@@ -26,13 +26,13 @@ public class RequestSessionManager {
 
   private static final String COOKIE_NAME = "JSESSIONID";
 
-  private final Context context;
+  private final GroovyContext context;
   private final SessionManager sessionManager;
 
   private String cookieSessionId;
   private String assignedCookieId;
 
-  public RequestSessionManager(Context context, SessionManager sessionManager) {
+  public RequestSessionManager(GroovyContext context, SessionManager sessionManager) {
     this.context = context;
     this.sessionManager = sessionManager;
   }

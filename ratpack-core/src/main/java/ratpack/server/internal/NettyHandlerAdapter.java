@@ -31,7 +31,7 @@ import ratpack.file.FileRenderer;
 import ratpack.file.FileSystemBinding;
 import ratpack.file.MimeTypes;
 import ratpack.file.internal.*;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.handling.Redirector;
 import ratpack.handling.internal.ClientErrorForwardingHandler;
@@ -122,7 +122,7 @@ public class NettyHandlerAdapter extends SimpleChannelInboundHandler<FullHttpReq
     InetSocketAddress socketAddress = (InetSocketAddress) channel.localAddress();
     BindAddress bindAddress = new InetSocketAddressBackedBindAddress(socketAddress);
 
-    Context context = new DefaultContext(request, response, bindAddress, registry, ctx.executor(), blockingExecutorService, return404);
+    GroovyContext context = new DefaultContext(request, response, bindAddress, registry, ctx.executor(), blockingExecutorService, return404);
     handler.handle(context);
   }
 

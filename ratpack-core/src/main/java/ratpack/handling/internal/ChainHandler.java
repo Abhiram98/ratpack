@@ -17,7 +17,7 @@
 package ratpack.handling.internal;
 
 import com.google.common.collect.ImmutableList;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 
 public class ChainHandler implements Handler {
@@ -28,7 +28,7 @@ public class ChainHandler implements Handler {
     this.chain = chain;
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     context.insert(chain);
   }
 

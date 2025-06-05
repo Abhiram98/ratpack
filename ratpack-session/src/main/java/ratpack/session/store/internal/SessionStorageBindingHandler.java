@@ -17,7 +17,7 @@
 package ratpack.session.store.internal;
 
 import com.google.common.collect.ImmutableList;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.session.Session;
 import ratpack.session.store.SessionStorage;
@@ -34,7 +34,7 @@ public class SessionStorageBindingHandler implements Handler {
     this.handler = ImmutableList.of(handler);
   }
 
-  public void handle(final Context context) {
+  public void handle(final GroovyContext context) {
     context.insert(handler, SessionStorage.class, new Factory<SessionStorage>() {
       public SessionStorage create() {
         Session session = context.get(Session.class);

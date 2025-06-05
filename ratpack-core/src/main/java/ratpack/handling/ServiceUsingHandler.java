@@ -27,11 +27,11 @@ import java.util.List;
 /**
  * Convenience handler super class that provides syntactic sugar for accessing contextual objects.
  * <p>
- * Subclasses must implement exactly one method named {@code "handle"} that accepts a {@link Context} as the first parameter,
+ * Subclasses must implement exactly one method named {@code "handle"} that accepts a {@link GroovyContext} as the first parameter,
  * and at least one other parameter of any type.
  * <p>
- * Each parameter after the first {@link Context} parameter is expected to be a contextual object.
- * It's value will be the result of calling {@link Context#get(Class)} with the parameter type.
+ * Each parameter after the first {@link GroovyContext} parameter is expected to be a contextual object.
+ * It's value will be the result of calling {@link GroovyContext#get(Class)} with the parameter type.
  * <p>
  * The following two handlers are functionally equivalent:
  * <pre class="tested">
@@ -81,7 +81,7 @@ public abstract class ServiceUsingHandler implements Handler {
         continue;
       }
 
-      if (!parameterTypes[0].equals(Context.class)) {
+      if (!parameterTypes[0].equals(GroovyContext.class)) {
         continue;
       }
 
@@ -103,7 +103,7 @@ public abstract class ServiceUsingHandler implements Handler {
    *
    * @param context The context to handle
    */
-  public final void handle(Context context) {
+  public final void handle(GroovyContext context) {
     Object[] args = new Object[serviceTypes.size() + 1];
     args[0] = context;
     ServiceExtractor.extract(serviceTypes, context, args, 1);

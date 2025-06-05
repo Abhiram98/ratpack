@@ -17,7 +17,7 @@
 package ratpack.path.internal;
 
 import com.google.common.collect.ImmutableList;
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 import ratpack.handling.Handler;
 import ratpack.path.PathBinder;
 import ratpack.path.PathBinding;
@@ -34,7 +34,7 @@ public class PathHandler implements Handler {
     this.chain = chain;
   }
 
-  public void handle(Context context) {
+  public void handle(GroovyContext context) {
     PathBinding childBinding = binding.bind(context.getRequest().getPath(), context.maybeGet(PathBinding.class));
     if (childBinding != null) {
       context.insert(chain, PathBinding.class, childBinding);

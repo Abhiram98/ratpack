@@ -32,9 +32,9 @@ public interface Redirector {
    * Issue a redirect to the client.
    *
    * @param context The context to issue the redirect for
-   * @param location The user given location value (i.e. the {@code location} arg to {@link Context#redirect(int, String)})
+   * @param location The user given location value (i.e. the {@code location} arg to {@link GroovyContext#redirect(int, String)})
    * @param code The http code to issue with the redirect
    */
   @NonBlocking
-  void redirect(Context context, String location, int code);
+  void redirect(GroovyContext context, String location, int code);
 }

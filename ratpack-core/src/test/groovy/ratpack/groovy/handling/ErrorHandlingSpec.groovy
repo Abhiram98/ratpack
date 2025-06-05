@@ -17,7 +17,7 @@
 package ratpack.groovy.handling
 
 import ratpack.error.ServerErrorHandler
-import ratpack.handling.Context
+import ratpack.handling.GroovyContext
 import ratpack.handling.Handler
 import ratpack.test.internal.RatpackGroovyDslSpec
 
@@ -46,7 +46,7 @@ class ErrorHandlingSpec extends RatpackGroovyDslSpec {
   def "can handle errors on forked threads"() {
     given:
     def errorHandler = new ServerErrorHandler() {
-      void error(Context exchange, Exception exception) {
+      void error(GroovyContext exchange, Exception exception) {
         exchange.response.send("Caught: $exception.message")
       }
     }
@@ -72,13 +72,13 @@ class ErrorHandlingSpec extends RatpackGroovyDslSpec {
   def "can use service on forked threads"() {
     given:
     def errorHandler1 = new ServerErrorHandler() {
-      void error(Context exchange, Exception exception) {
+      void error(GroovyContext exchange, Exception exception) {
         exchange.response.send("1: $exception.message")
       }
     }
 
     def errorHandler2 = new ServerErrorHandler() {
-      void error(Context exchange, Exception exception) {
+      void error(GroovyContext exchange, Exception exception) {
         exchange.response.send("2: $exception.message")
       }
     }
@@ -93,7 +93,7 @@ class ErrorHandlingSpec extends RatpackGroovyDslSpec {
           withErrorHandling new Thread({
             insert(Arrays.asList(new Handler() {
               @Override
-              void handle(Context context) {
+              void handle(GroovyContext context) {
                 throw new Exception("down here")
               }
             }), ServerErrorHandler, errorHandler2)
@@ -109,12 +109,12 @@ class ErrorHandlingSpec extends RatpackGroovyDslSpec {
   def "can segment error handlers"() {
     given:
     def errorHandler1 = new ServerErrorHandler() {
-      void error(Context exchange, Exception exception) {
+      void error(GroovyContext exchange, Exception exception) {
         exchange.response.send("1: $exception.message")
       }
     }
     def errorHandler2 = new ServerErrorHandler() {
-      void error(Context exchange, Exception exception) {
+      void error(GroovyContext exchange, Exception exception) {
         exchange.response.send("2: $exception.message")
       }
     }
@@ -144,7 +144,7 @@ class ErrorHandlingSpec extends RatpackGroovyDslSpec {
   def "can use service handler"() {
     given:
     def errorHandler = new ServerErrorHandler() {
-      void error(Context exchange, Exception exception) {
+      void error(GroovyContext exchange, Exception exception) {
         exchange.response.send("Caught: $exception.message")
       }
     }

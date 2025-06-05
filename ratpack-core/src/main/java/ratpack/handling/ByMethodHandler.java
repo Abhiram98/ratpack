@@ -19,9 +19,9 @@ package ratpack.handling;
 /**
  * A buildable strategy for processing an exchange based on HTTP method.
  * <p>
- * A by-method-responder is exposed by {@link Context#getByMethod()}.
+ * A by-method-responder is exposed by {@link GroovyContext#getByMethod()}.
  * It is used to respond differently based on the HTTP method.
- * If there is no action registered with the responder before {@link #handle(Context)} is called, a {@code 405} will be issued to
+ * If there is no action registered with the responder before {@link #handle(GroovyContext)} is called, a {@code 405} will be issued to
  * the contextual {@link ratpack.error.ClientErrorHandler} (which by default will send back a HTTP 405 to the client).
  * <p>
  * This is useful when a given handler can respond to more than one HTTP method.

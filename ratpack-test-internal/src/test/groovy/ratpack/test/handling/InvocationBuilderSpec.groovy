@@ -17,7 +17,7 @@
 package ratpack.test.handling
 
 import io.netty.util.CharsetUtil
-import ratpack.handling.Context
+import ratpack.handling.GroovyContext
 import spock.lang.Specification
 import spock.lang.Subject
 import spock.lang.Unroll
@@ -31,7 +31,7 @@ class InvocationBuilderSpec extends Specification {
   @Delegate
   Invocation invocation
 
-  void invoke(@DelegatesTo(Context) Closure handler) {
+  void invoke(@DelegatesTo(GroovyContext) Closure handler) {
     invocation = builder.invoke(asHandler(handler))
   }
 

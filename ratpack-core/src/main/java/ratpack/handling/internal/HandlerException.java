@@ -16,20 +16,20 @@
 
 package ratpack.handling.internal;
 
-import ratpack.handling.Context;
+import ratpack.handling.GroovyContext;
 
 public class HandlerException extends RuntimeException {
 
   private static final long serialVersionUID = 0;
 
-  private final Context context;
+  private final GroovyContext context;
 
-  public HandlerException(Context context, Exception exception) {
+  public HandlerException(GroovyContext context, Exception exception) {
     super(exception);
     this.context = context;
   }
 
-  public Context getContext() {
+  public GroovyContext getContext() {
     return context;
   }
 
