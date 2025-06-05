@@ -34,7 +34,7 @@ import java.util.List;
 
 public class DefaultForeground implements Foreground {
 
-  private final ThreadLocal<Supplier<? extends ExecContext>> contextFactoryThreadLocal = new ThreadLocal<>();
+  private final ThreadLocal<Supplier<? extends ExecContext>> contextSupplierThreadLocal = new ThreadLocal<>();
   private final ThreadLocal<Runnable> onExecFinish = new ThreadLocal<>();
 
   private final ListeningScheduledExecutorService listeningScheduledExecutorService;
@@ -47,7 +47,7 @@ public class DefaultForeground implements Foreground {
 
   @Override
   public ExecContext getContext() throws NoBoundContextException {
-    Supplier<? extends ExecContext> contextFactory = contextFactoryThreadLocal.get();
+    Supplier<? extends ExecContext> contextFactory = contextSupplierThreadLocal.get();
     if (contextFactory == null) {
       throw new NoBoundContextException("No context is bound to the current thread (are you calling this from the background?)");
     } else {
@@ -69,7 +69,7 @@ public class DefaultForeground implements Foreground {
   public void exec(Supplier<? extends ExecContext> execContextSupplier, List<ExecInterceptor> interceptors, final ExecInterceptor.ExecType execType, final Action<? super ExecContext> action) {
 
     try {
-      contextFactoryThreadLocal.set(execContextSupplier);
+      contextSupplierThreadLocal.set(execContextSupplier);
       new InterceptedOperation(execType, interceptors) {
         @Override
         protected void performOperation() throws Exception {
@@ -89,7 +89,7 @@ public class DefaultForeground implements Foreground {
         getContext().error(e);
       }
     } finally {
-      contextFactoryThreadLocal.remove();
+      contextSupplierThreadLocal.remove();
     }
   }
 
