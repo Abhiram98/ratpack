@@ -226,8 +226,8 @@ public abstract class ChainAction implements Action<Chain>, Chain {
   }
 
   @Override
-  public Chain register(Object service, Action<? super Chain> action) throws Exception {
-    return getChain().register(service, action);
+  public Chain register(Object registry, Action<? super Chain> action) throws Exception {
+    return getChain().register(registry, action);
   }
 
   @Override

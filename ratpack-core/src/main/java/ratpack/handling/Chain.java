@@ -417,13 +417,13 @@ public interface Chain {
    * <p>
    * See {@link Handlers#register(Object, Handler)} for more details on the handler created
    *
-   * @param service the object to add to the service for the handlers
+   * @param registry the object to add to the service for the handlers
    * @param action the handlers to register the service with
    * @throws Exception any thrown by {@code action}
    * @return this
    * @see Chain#register(Class, Object, Handler)
    */
-  Chain register(Object service, Action<? super Chain> action) throws Exception;
+  Chain register(Object registry, Action<? super Chain> action) throws Exception;
 
   /**
    * Adds a handler that inserts the given handlers with the given service addition.
