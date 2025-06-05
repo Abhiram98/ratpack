@@ -130,7 +130,7 @@ public class HealthCheckHandler implements Handler {
   private static final TypeToken<HealthCheck> HEALTH_CHECK_TYPE_TOKEN = TypeToken.of(HealthCheck.class);
 
   private final String name;
-  private final int concurrencyLevel;
+  private final int throttle;
 
   /**
    * Uses the default values of {@link #DEFAULT_NAME_TOKEN} and {@link #DEFAULT_CONCURRENCY_LEVEL}.
@@ -182,7 +182,7 @@ public class HealthCheckHandler implements Handler {
    */
   protected HealthCheckHandler(String pathTokenName, int concurrencyLevel) {
     this.name = pathTokenName;
-    this.concurrencyLevel = concurrencyLevel;
+    this.throttle = concurrencyLevel;
   }
 
   /**
@@ -192,7 +192,7 @@ public class HealthCheckHandler implements Handler {
    * @see #HealthCheckHandler(String, int)
    */
   public int getConcurrencyLevel() {
-    return concurrencyLevel;
+    return throttle;
   }
 
   /**
@@ -279,16 +279,16 @@ public class HealthCheckHandler implements Handler {
 
       promises.forEach((name, p) -> {
         boolean execParallel = false;
-        if (concurrencyLevel <= 0) {
+        if (throttle <= 0) {
           // execute all health checks in parallel
           execParallel = true;
-        } else if (concurrencyLevel == 1) {
+        } else if (throttle == 1) {
           // execute promise by promise, in sequence
           execParallel = false;
         } else {
           // collect promises into group of concurrencyLevel size or into group of last promises to execute
           toExecPromises.put(name, p);
-          if (toExecPromisesCountDown.decrementAndGet() > 0 && toExecPromises.size() < concurrencyLevel) {
+          if (toExecPromisesCountDown.decrementAndGet() > 0 && toExecPromises.size() < throttle) {
             return;
           }
           // execute promises in group in parallel
