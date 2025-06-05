@@ -16,14 +16,14 @@
 
 package ratpack.test.embed.internal;
 
-import ratpack.test.embed.EmbeddedBaseDir;
+import ratpack.test.embed.EphemeralBaseDir;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.*;
 import java.nio.file.attribute.BasicFileAttributes;
 
-public class PathEmbeddedBaseDir implements EmbeddedBaseDir {
+public class PathEmbeddedBaseDir implements EphemeralBaseDir {
 
   private final Path baseDir;
   private final Path toDelete;
