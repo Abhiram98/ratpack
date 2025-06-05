@@ -85,14 +85,14 @@ public class DefaultClientSessionService implements SessionService {
       }
 
       ByteBuf payloadBuffer = Unpooled.wrappedBuffer(buffers.length, buffers);
-      byte[] payloadBytes = new byte[payloadBuffer.readableBytes()];
-      payloadBuffer.getBytes(0, payloadBytes);
+      byte[] encrypted = new byte[payloadBuffer.readableBytes()];
+      payloadBuffer.getBytes(0, encrypted);
       if (crypto != null) {
-        payloadBytes = crypto.encrypt(payloadBuffer);
-        payloadBuffer = Unpooled.wrappedBuffer(payloadBytes);
+        encrypted = crypto.encrypt(payloadBuffer);
+        payloadBuffer = Unpooled.wrappedBuffer(encrypted);
       }
 
-      String payloadString = ENCODER.encodeToString(payloadBytes);
+      String payloadString = ENCODER.encodeToString(encrypted);
 
       byte[] digest = signer.sign(payloadBuffer);
       String digestString = ENCODER.encodeToString(digest);
