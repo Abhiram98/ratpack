@@ -26,16 +26,16 @@ import java.util.List;
 
 public class RoutingHandler implements Handler {
 
-  private final Action<? super Routing> action;
+  private final Action<? super Routing> builder;
 
   public RoutingHandler(Action<? super Routing> action) {
-    this.action = action;
+    this.builder = action;
   }
 
   public void handle(Exchange exchange) {
     List<Handler> handlers = new LinkedList<Handler>();
     Routing routing = new DefaultRouting(exchange, handlers);
-    action.execute(routing);
+    builder.execute(routing);
     exchange.next(handlers);
   }
 
