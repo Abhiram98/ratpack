@@ -77,8 +77,8 @@ public class InferringPublicAddress implements PublicAddress {
     }
   }
 
-  private URI getAbsoluteRequestUri(Context context) {
-    String rawUri = Strings.nullToEmpty(context.getRequest().getRawUri());
+  private URI getAbsoluteRequestUri(Context request) {
+    String rawUri = Strings.nullToEmpty(request.getRequest().getRawUri());
     if (rawUri.isEmpty() || rawUri.startsWith("/")) {
       return null;
     }
