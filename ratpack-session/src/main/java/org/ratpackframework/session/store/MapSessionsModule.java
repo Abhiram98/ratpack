@@ -33,11 +33,11 @@ import javax.inject.Singleton;
 public class MapSessionsModule extends AbstractModule implements HandlerDecoratingModule {
 
   private final int maxEntries;
-  private final int ttlMinutes;
+  private final int idleTimeoutMinutes;
 
   public MapSessionsModule(int maxEntries, int ttlMinutes) {
     this.maxEntries = maxEntries;
-    this.ttlMinutes = ttlMinutes;
+    this.idleTimeoutMinutes = ttlMinutes;
   }
 
   @Override
@@ -46,7 +46,7 @@ public class MapSessionsModule extends AbstractModule implements HandlerDecorati
   @Provides
   @Singleton
   MapSessionStore provideMapSessionStore(SessionManager sessionManager) {
-    DefaultMapSessionStore defaultMapSessionStore = new DefaultMapSessionStore(maxEntries, ttlMinutes);
+    DefaultMapSessionStore defaultMapSessionStore = new DefaultMapSessionStore(maxEntries, idleTimeoutMinutes);
     sessionManager.addSessionListener(defaultMapSessionStore);
     return defaultMapSessionStore;
   }
