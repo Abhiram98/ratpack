@@ -16,7 +16,7 @@
 
 package ratpack.handling;
 
-public interface RequestLogFormatter {
+public interface RequestLog {
 
   String format(RequestOutcome outcome);
 }

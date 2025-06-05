@@ -100,7 +100,7 @@ public interface RequestId {
 
   /**
    * Adds a handler that logs each request.
-   * The format of the log is defined an instance of {@link RequestLogFormatter} in the registry.
+   * The format of the log is defined an instance of {@link RequestLog} in the registry.
    * By default, the server provides an instance of {@link ratpack.handling.internal.DefaultRequestLogFormatter} which outputs the NCSA Common log format.
    *
    * @return a handler that logs each request
@@ -113,7 +113,7 @@ public interface RequestId {
 
       @Override
       public void handle(Context ctx) throws Exception {
-        ctx.onClose((RequestOutcome outcome) -> logger.info(ctx.get(RequestLogFormatter.class).format(outcome)));
+        ctx.onClose((RequestOutcome outcome) -> logger.info(ctx.get(RequestLog.class).format(outcome)));
         ctx.next();
       }
     };
