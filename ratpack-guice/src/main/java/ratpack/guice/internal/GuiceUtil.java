@@ -38,7 +38,7 @@ public abstract class GuiceUtil {
       if (type.isAssignableFrom(toTypeToken(bindingType))) {
         @SuppressWarnings("unchecked") Provider<? extends T> provider = (Provider<? extends T>) keyBindingEntry.getValue().getProvider();
         try {
-          if (!transformer.transform(provider)) {
+          if (!transformer.apply(provider)) {
             return;
           }
         } catch (Exception e) {
