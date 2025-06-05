@@ -93,7 +93,7 @@ public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFacto
 
     Injector injector = moduleTransformer.apply(masterModule);
 
-    List<Action<Injector>> init = moduleRegistry.init;
+    List<Action<Injector>> init = moduleRegistry.injectorActions;
     for (Action<Injector> initAction : init) {
       initAction.execute(injector);
     }
@@ -128,7 +128,7 @@ public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFacto
     private final LaunchConfig launchConfig;
 
     private final LinkedList<Action<Binder>> actions = new LinkedList<>();
-    private final LinkedList<Action<Injector>> init = new LinkedList<>();
+    private final LinkedList<Action<Injector>> injectorActions = new LinkedList<>();
 
     public DefaultBindingsSpec(LaunchConfig launchConfig) {
       this.launchConfig = launchConfig;
@@ -231,12 +231,12 @@ public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFacto
 
     @Override
     public void init(Action<Injector> action) {
-      init.add(action);
+      injectorActions.add(action);
     }
 
     @Override
     public void init(final Class<? extends Runnable> clazz) {
-      init.add(new Action<Injector>() {
+      injectorActions.add(new Action<Injector>() {
         @Override
         public void execute(Injector injector) throws Exception {
           injector.getInstance(clazz).run();
