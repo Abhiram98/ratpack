@@ -16,11 +16,9 @@
 
 package ratpack.session.internal;
 
-import ratpack.session.SessionIdCookieConfig;
-
 import java.time.Duration;
 
-public class DefaultSessionIdCookieConfig implements SessionIdCookieConfig {
+public class SessionIdCookieConfig implements ratpack.session.SessionIdCookieConfig {
 
   private Duration expires;
   private String domain;
@@ -68,25 +66,25 @@ public class DefaultSessionIdCookieConfig implements SessionIdCookieConfig {
   }
 
   @Override
-  public SessionIdCookieConfig expires(Duration expiresDuration) {
+  public ratpack.session.SessionIdCookieConfig expires(Duration expiresDuration) {
     this.expires = expiresDuration;
     return this;
   }
 
   @Override
-  public SessionIdCookieConfig domain(String domain) {
+  public ratpack.session.SessionIdCookieConfig domain(String domain) {
     this.domain = domain;
     return this;
   }
 
   @Override
-  public SessionIdCookieConfig path(String path) {
+  public ratpack.session.SessionIdCookieConfig path(String path) {
     this.path = path;
     return this;
   }
 
   @Override
-  public SessionIdCookieConfig name(String name) {
+  public ratpack.session.SessionIdCookieConfig name(String name) {
     this.name = name;
     return this;
   }

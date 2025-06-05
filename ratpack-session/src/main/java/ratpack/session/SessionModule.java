@@ -186,7 +186,7 @@ public class SessionModule extends ConfigurableModule<SessionIdCookieConfig> {
 
   @Override
   protected SessionIdCookieConfig createConfig(ServerConfig serverConfig) {
-    return new DefaultSessionIdCookieConfig();
+    return new ratpack.session.internal.SessionIdCookieConfig();
   }
 
   @Override
