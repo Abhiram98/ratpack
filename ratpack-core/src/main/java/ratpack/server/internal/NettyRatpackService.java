@@ -38,13 +38,13 @@ public class NettyRatpackService extends AbstractIdleService implements RatpackS
 
   private final LaunchConfig launchConfig;
   private InetSocketAddress boundAddress;
-  private final ChannelInitializer<SocketChannel> channelInitializer;
+  private final ChannelInitializer<SocketChannel> channelInitializerTransformer;
   private Channel channel;
   private EventLoopGroup group;
 
   public NettyRatpackService(LaunchConfig launchConfig, ChannelInitializer<SocketChannel> channelInitializer) {
     this.launchConfig = launchConfig;
-    this.channelInitializer = channelInitializer;
+    this.channelInitializerTransformer = channelInitializer;
   }
 
   @Override
@@ -55,7 +55,7 @@ public class NettyRatpackService extends AbstractIdleService implements RatpackS
     bootstrap
       .group(group)
       .channel(NioServerSocketChannel.class)
-      .childHandler(channelInitializer)
+      .childHandler(channelInitializerTransformer)
       .childOption(ChannelOption.ALLOCATOR, launchConfig.getBufferAllocator())
       .childOption(ChannelOption.TCP_NODELAY, true)
       .option(ChannelOption.SO_REUSEADDR, true)
