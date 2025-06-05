@@ -29,11 +29,11 @@ public class DefaultByContentSpec implements ByContentSpec {
   public static final String TYPE_JSON = "application/json";
   public static final String TYPE_XML = "application/xml";
 
-  private final Map<String, Handler> map;
+  private final Map<String, Handler> blocks;
   private Handler noMatchHandler = ctx -> ctx.clientError(406);
 
   public DefaultByContentSpec(Map<String, Handler> map) {
-    this.map = map;
+    this.blocks = map;
   }
 
   @Override
@@ -56,7 +56,7 @@ public class DefaultByContentSpec implements ByContentSpec {
       throw new IllegalArgumentException("mimeType cannot include wildcards");
     }
 
-    map.put(trimmed, handler);
+    blocks.put(trimmed, handler);
     return this;
   }
 
@@ -110,7 +110,7 @@ public class DefaultByContentSpec implements ByContentSpec {
   public ByContentSpec noMatch(String mimeType) {
     return noMatch(ctx -> {
       ctx.getResponse().contentType(mimeType);
-      ctx.insert(map.get(mimeType));
+      ctx.insert(blocks.get(mimeType));
     });
   }
 
