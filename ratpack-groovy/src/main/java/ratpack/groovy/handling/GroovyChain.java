@@ -272,7 +272,7 @@ public interface GroovyChain extends Chain {
    * {@inheritDoc}
    */
   @Override
-  GroovyChain register(Object object, Handler handler);
+  GroovyChain register(Object registry, Handler handler);
 
   /**
    * {@inheritDoc}

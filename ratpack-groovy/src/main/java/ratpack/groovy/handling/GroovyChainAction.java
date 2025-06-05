@@ -283,8 +283,8 @@ public abstract class GroovyChainAction implements Action<Chain>, GroovyChain {
   }
 
   @Override
-  public GroovyChain register(Object object, Handler handler) {
-    return getChain().register(object, handler);
+  public GroovyChain register(Object registry, Handler handler) {
+    return getChain().register(registry, handler);
   }
 
   @Override
