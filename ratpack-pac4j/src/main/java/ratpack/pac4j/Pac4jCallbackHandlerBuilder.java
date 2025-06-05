@@ -31,12 +31,12 @@ import java.util.function.BiFunction;
  */
 public class Pac4jCallbackHandlerBuilder {
 
-  private BiFunction<Context, RatpackWebContext, Client<Credentials, UserProfile>> findClientFunction;
+  private BiFunction<Context, RatpackWebContext, Client<Credentials, UserProfile>> lookupClient;
   private BiConsumer<Context, UserProfile> handleProfileFunction;
   private BiConsumer<Context, Throwable> handleErrorFunction;
 
   public Pac4jCallbackHandler build() {
-    return new Pac4jCallbackHandler(findClientFunction, handleProfileFunction, handleErrorFunction);
+    return new Pac4jCallbackHandler(lookupClient, handleProfileFunction, handleErrorFunction);
   }
 
   /**
@@ -54,7 +54,7 @@ public class Pac4jCallbackHandlerBuilder {
    */
   @SuppressWarnings("unused")
   public Pac4jCallbackHandlerBuilder findClient(BiFunction<Context, RatpackWebContext, Client<Credentials, UserProfile>> findClientFunction) {
-    this.findClientFunction = findClientFunction;
+    this.lookupClient = findClientFunction;
     return this;
   }
 
