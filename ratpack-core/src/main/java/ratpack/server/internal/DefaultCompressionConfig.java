@@ -22,7 +22,7 @@ import ratpack.server.CompressionConfig;
 public class DefaultCompressionConfig implements CompressionConfig {
 
   private final boolean compressResponses;
-  private final long compressionMinSize;
+  private final long minSize;
   private final ImmutableSet<String> compressionMimeTypeWhiteList;
   private final ImmutableSet<String> compressionMimeTypeBlackList;
 
@@ -33,7 +33,7 @@ public class DefaultCompressionConfig implements CompressionConfig {
     ImmutableSet<String> compressionMimeTypeBlackList
   ) {
     this.compressResponses = compressResponses;
-    this.compressionMinSize = compressionMinSize;
+    this.minSize = compressionMinSize;
     this.compressionMimeTypeWhiteList = compressionMimeTypeWhiteList;
     this.compressionMimeTypeBlackList = compressionMimeTypeBlackList;
   }
@@ -45,7 +45,7 @@ public class DefaultCompressionConfig implements CompressionConfig {
 
   @Override
   public long getCompressionMinSize() {
-    return compressionMinSize;
+    return minSize;
   }
 
   @Override
