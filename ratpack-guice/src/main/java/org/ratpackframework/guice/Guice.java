@@ -19,6 +19,7 @@ package org.ratpackframework.guice;
 import com.google.inject.Injector;
 import org.ratpackframework.guice.internal.DefaultGuiceBackedHandlerFactory;
 import org.ratpackframework.guice.internal.InjectingHandler;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.server.RatpackServerSettings;
 import org.ratpackframework.util.Action;
@@ -138,7 +139,7 @@ public abstract class Guice {
    * A new injector <b>is not</b> created for each exchange (as this would be unnecessary and expensive).
    * <p>
    * The injector also makes all of its objects available via service lookup.
-   * This means that you can retrieve objects that were bound by modules in handlers via {@link org.ratpackframework.handling.Exchange#get(Class)}.
+   * This means that you can retrieve objects that were bound by modules in handlers via {@link Context#get(Class)}.
    * Objects are only retrievable via their public type.
    *
    * @param serverSettings The settings of the server

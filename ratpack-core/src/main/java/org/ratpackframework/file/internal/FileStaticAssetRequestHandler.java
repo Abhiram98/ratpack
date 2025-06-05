@@ -19,9 +19,9 @@ package org.ratpackframework.file.internal;
 import io.netty.handler.codec.http.HttpHeaders;
 import org.ratpackframework.file.FileSystemBinding;
 import org.ratpackframework.file.MimeTypes;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.http.Request;
 import org.ratpackframework.http.Response;
-import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
 
 import java.io.File;
@@ -35,7 +35,7 @@ public class FileStaticAssetRequestHandler implements Handler {
 
   public static final Handler INSTANCE = new FileStaticAssetRequestHandler();
 
-  public void handle(Exchange exchange) {
+  public void handle(Context exchange) {
     Request request = exchange.getRequest();
     Response response = exchange.getResponse();
 

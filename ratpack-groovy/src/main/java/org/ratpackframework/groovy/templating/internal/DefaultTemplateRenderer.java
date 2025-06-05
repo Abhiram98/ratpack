@@ -18,7 +18,7 @@ package org.ratpackframework.groovy.templating.internal;
 
 import io.netty.buffer.ByteBuf;
 import org.ratpackframework.groovy.templating.TemplateRenderer;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.http.Response;
 import org.ratpackframework.util.internal.Result;
 import org.ratpackframework.util.internal.ResultAction;
@@ -30,10 +30,10 @@ import java.util.Map;
 public class DefaultTemplateRenderer implements TemplateRenderer {
 
   private final File templateDir;
-  private final Exchange exchange;
+  private final Context exchange;
   private final GroovyTemplateRenderingEngine engine;
 
-  public DefaultTemplateRenderer(File templateDir, Exchange exchange, GroovyTemplateRenderingEngine engine) {
+  public DefaultTemplateRenderer(File templateDir, Context exchange, GroovyTemplateRenderingEngine engine) {
     this.templateDir = templateDir;
     this.exchange = exchange;
     this.engine = engine;

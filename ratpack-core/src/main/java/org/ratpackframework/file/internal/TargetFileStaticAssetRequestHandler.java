@@ -18,7 +18,7 @@ package org.ratpackframework.file.internal;
 
 import com.google.common.collect.ImmutableList;
 import org.ratpackframework.file.FileSystemBinding;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.http.Request;
 import org.ratpackframework.path.PathBinding;
@@ -36,7 +36,7 @@ public class TargetFileStaticAssetRequestHandler implements Handler {
     this.delegate = ImmutableList.of(delegate);
   }
 
-  public void handle(Exchange exchange) {
+  public void handle(Context exchange) {
     FileSystemBinding fileSystemBinding = exchange.get(FileSystemBinding.class);
 
     Request request = exchange.getRequest();

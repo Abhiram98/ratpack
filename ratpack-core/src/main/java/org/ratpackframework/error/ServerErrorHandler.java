@@ -17,15 +17,15 @@
 package org.ratpackframework.error;
 
 import org.ratpackframework.api.NonBlocking;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 
 /**
  * An object that can deal with errors that occur during the processing of an exchange.
  *
  * Typically retrieved from the exchange service.
  *
- * @see Exchange#error(Exception)
- * @see Exchange#withErrorHandling(Runnable)
+ * @see Context#error(Exception)
+ * @see Context#withErrorHandling(Runnable)
  */
 public interface ServerErrorHandler {
 
@@ -36,6 +36,6 @@ public interface ServerErrorHandler {
    * @param exception The exception that occurred
    */
   @NonBlocking
-  void error(Exchange exchange, Exception exception);
+  void error(Context exchange, Exception exception);
 
 }

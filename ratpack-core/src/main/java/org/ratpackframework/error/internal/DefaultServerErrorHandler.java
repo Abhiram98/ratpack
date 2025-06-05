@@ -17,11 +17,11 @@
 package org.ratpackframework.error.internal;
 
 import org.ratpackframework.error.ServerErrorHandler;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 
 public class DefaultServerErrorHandler implements ServerErrorHandler {
 
-  public void error(Exchange exchange, Exception exception) {
+  public void error(Context exchange, Exception exception) {
     System.err.println("UNHANDLED EXCEPTION: " + exchange.getRequest().getUri());
     exception.printStackTrace(System.err);
     exchange.getResponse().status(500).send();

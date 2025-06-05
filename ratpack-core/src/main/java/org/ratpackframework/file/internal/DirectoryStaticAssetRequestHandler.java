@@ -18,7 +18,7 @@ package org.ratpackframework.file.internal;
 
 import com.google.common.collect.ImmutableList;
 import org.ratpackframework.file.FileSystemBinding;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.Handler;
 
 import java.io.File;
@@ -38,7 +38,7 @@ public class DirectoryStaticAssetRequestHandler implements Handler {
     this.indexFiles = indexFiles;
   }
 
-  public void handle(Exchange exchange) {
+  public void handle(Context exchange) {
     FileSystemBinding fileSystemBinding = exchange.get(FileSystemBinding.class);
     File targetFile = fileSystemBinding.getFile();
     if (targetFile.isDirectory()) {
