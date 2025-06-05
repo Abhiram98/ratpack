@@ -18,39 +18,38 @@ package ratpack.groovy.block.internal;
 
 import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
-import ratpack.groovy.block.Blocking;
 import ratpack.groovy.handling.GroovyContext;
 import ratpack.groovy.internal.Util;
 import ratpack.util.Action;
 
 import java.util.concurrent.Callable;
 
-public class GroovyBlocking implements Blocking {
+public class GroovyBlocking implements ratpack.groovy.block.GroovyBlocking {
 
   private final GroovyContext context;
-  private final ratpack.block.Blocking delegate;
+  private final ratpack.block.GroovyBlocking delegate;
 
-  public GroovyBlocking(GroovyContext context, ratpack.block.Blocking delegate) {
+  public GroovyBlocking(GroovyContext context, ratpack.block.GroovyBlocking delegate) {
     this.context = context;
     this.delegate = delegate;
   }
 
   @Override
-  public <T> ratpack.block.Blocking.SuccessOrError<T> exec(Callable<T> operation) {
+  public <T> ratpack.block.GroovyBlocking.SuccessOrError<T> exec(Callable<T> operation) {
     return delegate.exec(operation);
   }
 
   @Override
   public <T> SuccessOrError<T> block(Closure<T> closure) {
-    final ratpack.block.Blocking.SuccessOrError<T> successOrErrorDelegate = delegate.exec(Util.delegatingCallable(closure));
+    final ratpack.block.GroovyBlocking.SuccessOrError<T> successOrErrorDelegate = delegate.exec(Util.delegatingCallable(closure));
     return new SuccessOrErrorImpl<>(successOrErrorDelegate);
   }
 
   private class SuccessImpl<T> implements Success<T> {
 
-    private final ratpack.block.Blocking.Success<T> successDelegate;
+    private final ratpack.block.GroovyBlocking.Success<T> successDelegate;
 
-    private SuccessImpl(ratpack.block.Blocking.Success<T> successDelegate) {
+    private SuccessImpl(ratpack.block.GroovyBlocking.Success<T> successDelegate) {
       this.successDelegate = successDelegate;
     }
 
@@ -66,9 +65,9 @@ public class GroovyBlocking implements Blocking {
   }
 
   private class SuccessOrErrorImpl<T> extends SuccessImpl<T> implements SuccessOrError<T> {
-    private final ratpack.block.Blocking.SuccessOrError<T> successOrErrorDelegate;
+    private final ratpack.block.GroovyBlocking.SuccessOrError<T> successOrErrorDelegate;
 
-    public SuccessOrErrorImpl(ratpack.block.Blocking.SuccessOrError<T> successOrErrorDelegate) {
+    public SuccessOrErrorImpl(ratpack.block.GroovyBlocking.SuccessOrError<T> successOrErrorDelegate) {
       super(successOrErrorDelegate);
       this.successOrErrorDelegate = successOrErrorDelegate;
     }
@@ -79,7 +78,7 @@ public class GroovyBlocking implements Blocking {
     }
 
     @Override
-    public ratpack.block.Blocking.Success<T> onError(Action<? super Throwable> errorHandler) {
+    public ratpack.block.GroovyBlocking.Success<T> onError(Action<? super Throwable> errorHandler) {
       return successOrErrorDelegate.onError(errorHandler);
     }
   }

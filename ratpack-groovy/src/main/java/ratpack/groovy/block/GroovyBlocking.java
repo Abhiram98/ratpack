@@ -21,17 +21,17 @@ import groovy.lang.DelegatesTo;
 import ratpack.api.NonBlocking;
 import ratpack.groovy.handling.GroovyContext;
 
-public interface Blocking extends ratpack.block.Blocking {
+public interface GroovyBlocking extends ratpack.block.GroovyBlocking {
 
   <T> SuccessOrError<T> block(Closure<T> closure);
 
-  interface Success<T> extends ratpack.block.Blocking.Success<T> {
+  interface Success<T> extends ratpack.block.GroovyBlocking.Success<T> {
 
     @NonBlocking
     void then(@DelegatesTo(GroovyContext.class) Closure<?> closure);
   }
 
-  interface SuccessOrError<T> extends Success<T>, ratpack.block.Blocking.SuccessOrError<T> {
+  interface SuccessOrError<T> extends Success<T>, ratpack.block.GroovyBlocking.SuccessOrError<T> {
     Success<T> onError(@DelegatesTo(GroovyContext.class) Closure<?> closure);
   }
 

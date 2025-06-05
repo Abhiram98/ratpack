@@ -20,7 +20,7 @@ import com.google.common.util.concurrent.FutureCallback;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.ListeningExecutorService;
-import ratpack.block.Blocking;
+import ratpack.block.GroovyBlocking;
 import ratpack.handling.Context;
 import ratpack.util.Action;
 
@@ -28,7 +28,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 
-public class  DefaultBlocking implements Blocking {
+public class  DefaultBlocking implements GroovyBlocking {
 
   private final ExecutorService mainExecutor;
   private final ListeningExecutorService blockingExecutor;

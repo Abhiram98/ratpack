@@ -17,7 +17,7 @@
 package ratpack.handling;
 
 import ratpack.api.NonBlocking;
-import ratpack.block.Blocking;
+import ratpack.block.GroovyBlocking;
 import ratpack.http.Request;
 import ratpack.http.Response;
 import ratpack.parse.Parse;
@@ -289,10 +289,10 @@ public interface Context extends Registry {
   /**
    * Provides a mechanism for executing blocking IO operations.
    *
-   * @return A new instance of {@link Blocking}
-   * @see Blocking
+   * @return A new instance of {@link GroovyBlocking}
+   * @see GroovyBlocking
    */
-  Blocking getBlocking();
+  GroovyBlocking getBlocking();
 
   /**
    * Sends a temporary redirect response (i.e. statusCode 302) to the client using the specified redirect location URL.

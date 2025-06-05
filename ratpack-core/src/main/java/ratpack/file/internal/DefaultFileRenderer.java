@@ -17,7 +17,7 @@
 package ratpack.file.internal;
 
 import io.netty.handler.codec.http.HttpHeaders;
-import ratpack.block.Blocking;
+import ratpack.block.GroovyBlocking;
 import ratpack.file.FileRenderer;
 import ratpack.file.MimeTypes;
 import ratpack.handling.Context;
@@ -72,7 +72,7 @@ public class DefaultFileRenderer extends RendererSupport<File> implements FileRe
     });
   }
 
-  public static void readAttributes(Blocking blocking, final File file, Action<? super BasicFileAttributes> then) {
+  public static void readAttributes(GroovyBlocking blocking, final File file, Action<? super BasicFileAttributes> then) {
     blocking.exec(new Callable<BasicFileAttributes>() {
       public BasicFileAttributes call() throws Exception {
         Path path = Paths.get(file.toURI());

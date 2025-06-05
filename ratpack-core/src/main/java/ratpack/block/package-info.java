@@ -17,6 +17,6 @@
 /**
  * Mechanisms for executing operations that performing blocking (i.e. non-asynchronous) IO.
  * <p>
- * See {@link ratpack.block.Blocking}.
+ * See {@link ratpack.block.GroovyBlocking}.
  */
 package ratpack.block;

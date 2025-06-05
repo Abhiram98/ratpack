@@ -77,7 +77,7 @@ import java.util.concurrent.Callable;
  * Similarly, errors that occur during the result handler are forwarded.
  * </p>
  * <p>
- * To use a custom error handling strategy, use the {@link ratpack.block.Blocking.SuccessOrError#onError(ratpack.util.Action)} method
+ * To use a custom error handling strategy, use the {@link GroovyBlocking.SuccessOrError#onError(ratpack.util.Action)} method
  * of the return of {@link #exec(java.util.concurrent.Callable)}.
  * </p>
  * <p>
@@ -123,7 +123,7 @@ import java.util.concurrent.Callable;
  * }
  * </pre>
  */
-public interface Blocking {
+public interface GroovyBlocking {
 
   /**
    * Execute the given operation in a background thread pool, avoiding blocking on a request handling thread.
