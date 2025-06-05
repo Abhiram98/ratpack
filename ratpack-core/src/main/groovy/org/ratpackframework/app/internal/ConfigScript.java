@@ -42,7 +42,7 @@ public class ConfigScript extends Script implements Config {
   private int sessionTimeoutMins = 60;
   private int sessionCookieExpiresMins = 60 * 60 * 24 * 365; // 1 year
 
-  private Handler<Vertx> vertxInit = new NoOpHandler<>();
+  private Handler<Vertx> onStart = new NoOpHandler<>();
   private Handler<HttpServer> httpServerInit = new NoOpHandler<>();
 
   private Vertx vertx;
@@ -267,17 +267,17 @@ public class ConfigScript extends Script implements Config {
 
   @Override
   public Handler<Vertx> getVertxInit() {
-    return vertxInit;
+    return onStart;
   }
 
   @Override
   public void setVertxInit(Handler<Vertx> vertxInit) {
-    this.vertxInit = vertxInit;
+    this.onStart = vertxInit;
   }
 
   @Override
   public void vertxInit(Handler<Vertx> vertxInit) {
-    this.vertxInit = vertxInit;
+    this.onStart = vertxInit;
   }
 
   @Override
