@@ -43,7 +43,7 @@ import static ratpack.pac4j.internal.SessionConstants.USER_PROFILE;
 public class Pac4jAuthenticationHandler<C extends Credentials, U extends UserProfile> implements Handler {
   private final Client<C, U> client;
   private final Authorizer<U> authorizer;
-  private final String callbackPath;
+  private final String name;
 
   /**
    * Constructs a new instance.
@@ -55,7 +55,7 @@ public class Pac4jAuthenticationHandler<C extends Credentials, U extends UserPro
   public Pac4jAuthenticationHandler(Client<C, U> client, Authorizer<U> authorizer, String callbackPath) {
     this.client = client;
     this.authorizer = authorizer;
-    this.callbackPath = callbackPath;
+    this.name = callbackPath;
   }
 
   @Override
@@ -83,7 +83,7 @@ public class Pac4jAuthenticationHandler<C extends Credentials, U extends UserPro
     context.getRequest().get(SessionStorage.class).put(SAVED_URI, context.getRequest().getUri());
     if (client instanceof BaseClient) {
       PublicAddress publicAddress = context.get(PublicAddress.class);
-      String callbackUrl = publicAddress.getAddress(context).toString() + "/" + callbackPath;
+      String callbackUrl = publicAddress.getAddress(context).toString() + "/" + name;
       ((BaseClient) client).setCallbackUrl(callbackUrl);
     }
     final RatpackWebContext webContext = new RatpackWebContext(context);
