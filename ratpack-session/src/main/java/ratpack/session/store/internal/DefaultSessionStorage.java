@@ -25,83 +25,83 @@ import java.util.concurrent.ConcurrentMap;
 
 public class DefaultSessionStorage implements SessionStorage {
 
-  private final ConcurrentMap<String, Object> delegate;
+  private final ConcurrentMap<String, Object> store;
 
   public DefaultSessionStorage(ConcurrentMap<String, Object> delegate) {
-    this.delegate = delegate;
+    this.store = delegate;
   }
 
   public Object putIfAbsent(String key, Object value) {
-    return delegate.putIfAbsent(key, value);
+    return store.putIfAbsent(key, value);
   }
 
   public boolean remove(Object key, Object value) {
-    return delegate.remove(key, value);
+    return store.remove(key, value);
   }
 
   public boolean replace(String key, Object oldValue, Object newValue) {
-    return delegate.replace(key, oldValue, newValue);
+    return store.replace(key, oldValue, newValue);
   }
 
   public Object replace(String key, Object value) {
-    return delegate.replace(key, value);
+    return store.replace(key, value);
   }
 
   public int size() {
-    return delegate.size();
+    return store.size();
   }
 
   public boolean isEmpty() {
-    return delegate.isEmpty();
+    return store.isEmpty();
   }
 
   public boolean containsKey(Object key) {
-    return delegate.containsKey(key);
+    return store.containsKey(key);
   }
 
   public boolean containsValue(Object value) {
-    return delegate.containsValue(value);
+    return store.containsValue(value);
   }
 
   public Object get(Object key) {
-    return delegate.get(key);
+    return store.get(key);
   }
 
   public Object put(String key, Object value) {
-    return delegate.put(key, value);
+    return store.put(key, value);
   }
 
   public Object remove(Object key) {
-    return delegate.remove(key);
+    return store.remove(key);
   }
 
   public void putAll(Map<? extends String, ?> m) {
-    delegate.putAll(m);
+    store.putAll(m);
   }
 
   public void clear() {
-    delegate.clear();
+    store.clear();
   }
 
   public Set<String> keySet() {
-    return delegate.keySet();
+    return store.keySet();
   }
 
   public Collection<Object> values() {
-    return delegate.values();
+    return store.values();
   }
 
   public Set<Entry<String, Object>> entrySet() {
-    return delegate.entrySet();
+    return store.entrySet();
   }
 
   @Override
   public boolean equals(Object o) {
-    return delegate.equals(o);
+    return store.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return delegate.hashCode();
+    return store.hashCode();
   }
 }
