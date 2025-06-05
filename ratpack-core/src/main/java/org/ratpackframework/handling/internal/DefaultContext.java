@@ -190,7 +190,7 @@ public class DefaultContext implements Context {
     };
   }
 
-  public ByMethodResponder getByMethod() {
+  public ByMethodHandler getByMethod() {
     return new DefaultByMethodResponder();
   }
 
