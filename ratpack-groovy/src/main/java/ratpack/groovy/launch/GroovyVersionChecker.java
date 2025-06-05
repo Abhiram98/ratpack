@@ -31,7 +31,7 @@ public class GroovyVersionChecker {
   private GroovyVersionChecker() {
   }
 
-  public static void ensureRequiredVersionUsed(String version) throws RuntimeException {
+  public static void ensureRequiredVersionUsed(String groovyVersion) throws RuntimeException {
     try {
       String minimumVersion = retrieveMinimumGroovyVersion();
       if (minimumVersion == null) {
@@ -46,7 +46,7 @@ public class GroovyVersionChecker {
       int minimumMinor = groupAsInt(minimumVersionMatcher, 2);
       int minimumPatch = groupAsInt(minimumVersionMatcher, 3);
 
-      Matcher matcher = versionPattern.matcher(version);
+      Matcher matcher = versionPattern.matcher(groovyVersion);
       if (matcher.find()) {
         int major = groupAsInt(matcher, 1);
         int minor = groupAsInt(matcher, 2);
@@ -58,7 +58,7 @@ public class GroovyVersionChecker {
         }
       }
 
-      throw new RuntimeException("Ratpack requires Groovy " + minimumVersion + "+ to run but the version used is " + version);
+      throw new RuntimeException("Ratpack requires Groovy " + minimumVersion + "+ to run but the version used is " + groovyVersion);
     } catch (IOException e) {
       throw ExceptionUtils.uncheck(e);
     }
