@@ -18,14 +18,14 @@ package ratpack.util;
 
 public abstract class ExceptionUtils {
 
-  public static RuntimeException uncheck(Throwable e) {
-    if (e instanceof Error) {
-      throw (Error) e;
+  public static RuntimeException uncheck(Throwable throwable) {
+    if (throwable instanceof Error) {
+      throw (Error) throwable;
     }
-    if (e instanceof RuntimeException) {
-      return (RuntimeException) e;
+    if (throwable instanceof RuntimeException) {
+      return (RuntimeException) throwable;
     } else {
-      return new RuntimeException(e);
+      return new RuntimeException(throwable);
     }
   }
 
