@@ -69,7 +69,7 @@ import javax.inject.Provider;
  * @see Guice#handler(ratpack.launch.LaunchConfig, ratpack.func.Action, ratpack.func.Action)
  * @see HandlerDecoratingModule
  */
-public interface ModuleRegistry extends MutableRegistry<Module> {
+public interface BindingsSpec extends MutableRegistry<Module> {
 
   /**
    * The launch config for the application the module registry is for.

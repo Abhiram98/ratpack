@@ -28,9 +28,9 @@ import ratpack.groovy.guice.GroovyModuleRegistry;
 import ratpack.groovy.guice.internal.DefaultGroovyModuleRegistry;
 import ratpack.groovy.handling.GroovyChain;
 import ratpack.groovy.internal.ClosureUtil;
+import ratpack.guice.BindingsSpec;
 import ratpack.guice.Guice;
 import ratpack.guice.GuiceBackedHandlerFactory;
-import ratpack.guice.ModuleRegistry;
 import ratpack.guice.internal.DefaultGuiceBackedHandlerFactory;
 import ratpack.handling.Handler;
 import ratpack.launch.HandlerFactory;
@@ -179,7 +179,7 @@ public class ClosureBackedEmbeddedApplication extends LaunchConfigEmbeddedApplic
 
     configureDelegateFirst(launchConfigBuilder, launchConfigClosure);
 
-    final Action<? super ModuleRegistry> modulesAction = createModulesAction();
+    final Action<? super BindingsSpec> modulesAction = createModulesAction();
 
     return launchConfigBuilder.build(new HandlerFactory() {
       public Handler create(LaunchConfig launchConfig) throws Exception {
@@ -266,10 +266,10 @@ public class ClosureBackedEmbeddedApplication extends LaunchConfigEmbeddedApplic
    *
    * @return The module registry configuration action
    */
-  protected Action<? super ModuleRegistry> createModulesAction() {
-    return new Action<ModuleRegistry>() {
+  protected Action<? super BindingsSpec> createModulesAction() {
+    return new Action<BindingsSpec>() {
       @Override
-      public void execute(ModuleRegistry moduleRegistry) throws Exception {
+      public void execute(BindingsSpec moduleRegistry) throws Exception {
         for (Module module : modules) {
           moduleRegistry.register(module);
         }

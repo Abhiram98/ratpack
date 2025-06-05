@@ -26,7 +26,7 @@ import ratpack.func.Action;
 import ratpack.func.Factory;
 import ratpack.groovy.guice.GroovyModuleRegistry;
 import ratpack.groovy.internal.ClosureInvoker;
-import ratpack.guice.ModuleRegistry;
+import ratpack.guice.BindingsSpec;
 import ratpack.guice.internal.InjectorBackedRegistry;
 import ratpack.launch.LaunchConfig;
 import ratpack.registry.NotInRegistryException;
@@ -36,9 +36,9 @@ import java.util.List;
 
 public class DefaultGroovyModuleRegistry implements GroovyModuleRegistry {
 
-  private final ModuleRegistry moduleRegistry;
+  private final BindingsSpec moduleRegistry;
 
-  public DefaultGroovyModuleRegistry(ModuleRegistry moduleRegistry) {
+  public DefaultGroovyModuleRegistry(BindingsSpec moduleRegistry) {
     this.moduleRegistry = moduleRegistry;
   }
 

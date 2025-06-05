@@ -24,6 +24,6 @@ import ratpack.func.Transformer;
 
 public interface GuiceBackedHandlerFactory {
 
-  Handler create(Action<? super ModuleRegistry> modulesAction, Transformer<? super Module, ? extends Injector> moduleTransformer, Transformer<? super Injector, ? extends Handler> handler) throws Exception;
+  Handler create(Action<? super BindingsSpec> modulesAction, Transformer<? super Module, ? extends Injector> moduleTransformer, Transformer<? super Injector, ? extends Handler> handler) throws Exception;
 
 }

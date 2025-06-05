@@ -28,9 +28,9 @@ import ratpack.api.Nullable;
 import ratpack.func.Action;
 import ratpack.func.Factory;
 import ratpack.func.Transformer;
+import ratpack.guice.BindingsSpec;
 import ratpack.guice.GuiceBackedHandlerFactory;
 import ratpack.guice.HandlerDecoratingModule;
-import ratpack.guice.ModuleRegistry;
 import ratpack.handling.Handler;
 import ratpack.handling.Handlers;
 import ratpack.handling.internal.FactoryHandler;
@@ -54,7 +54,7 @@ public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFacto
     this.launchConfig = launchConfig;
   }
 
-  public Handler create(final Action<? super ModuleRegistry> modulesAction, final Transformer<? super Module, ? extends Injector> moduleTransformer, final Transformer<? super Injector, ? extends Handler> injectorTransformer) throws Exception {
+  public Handler create(final Action<? super BindingsSpec> modulesAction, final Transformer<? super Module, ? extends Injector> moduleTransformer, final Transformer<? super Injector, ? extends Handler> injectorTransformer) throws Exception {
     if (launchConfig.isReloadable()) {
       File classFile = ClassUtil.getClassFile(modulesAction);
       if (classFile != null) {
@@ -72,7 +72,7 @@ public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFacto
     return doCreate(modulesAction, moduleTransformer, injectorTransformer);
   }
 
-  private InjectorBindingHandler doCreate(Action<? super ModuleRegistry> modulesAction, Transformer<? super Module, ? extends Injector> moduleTransformer, Transformer<? super Injector, ? extends Handler> injectorTransformer) throws Exception {
+  private InjectorBindingHandler doCreate(Action<? super BindingsSpec> modulesAction, Transformer<? super Module, ? extends Injector> moduleTransformer, Transformer<? super Injector, ? extends Handler> injectorTransformer) throws Exception {
     DefaultModuleRegistry moduleRegistry = new DefaultModuleRegistry(launchConfig);
 
     registerDefaultModules(moduleRegistry);
@@ -119,11 +119,11 @@ public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFacto
     return handler;
   }
 
-  protected void registerDefaultModules(ModuleRegistry moduleRegistry) {
+  protected void registerDefaultModules(BindingsSpec moduleRegistry) {
     moduleRegistry.register(new DefaultRatpackModule(launchConfig));
   }
 
-  private static class DefaultModuleRegistry implements ModuleRegistry {
+  private static class DefaultModuleRegistry implements BindingsSpec {
 
     private final Map<TypeToken<? extends Module>, Module> modules = new LinkedHashMap<>();
     private final LaunchConfig launchConfig;

@@ -21,7 +21,7 @@ import com.google.inject.Module;
 import groovy.lang.Closure;
 import ratpack.groovy.Groovy;
 import ratpack.groovy.guice.internal.DefaultGroovyModuleRegistry;
-import ratpack.guice.ModuleRegistry;
+import ratpack.guice.BindingsSpec;
 import ratpack.guice.GuiceBackedHandlerFactory;
 import ratpack.handling.Handler;
 import ratpack.launch.LaunchConfig;
@@ -48,9 +48,9 @@ public class RatpackDslClosureToHandlerTransformer implements Transformer<Closur
     final Closure<?> modulesConfigurer = ratpack.modulesConfigurer;
     Closure<?> handlersConfigurer = ratpack.handlersConfigurer;
 
-    Action<ModuleRegistry> modulesAction = new Action<ModuleRegistry>() {
+    Action<BindingsSpec> modulesAction = new Action<BindingsSpec>() {
       @Override
-      public void execute(ModuleRegistry thing) throws Exception {
+      public void execute(BindingsSpec thing) throws Exception {
         ClosureUtil.delegatingAction(modulesConfigurer).execute(new DefaultGroovyModuleRegistry(thing));
       }
     };
