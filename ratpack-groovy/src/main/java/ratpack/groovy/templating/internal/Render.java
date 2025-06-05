@@ -19,7 +19,7 @@ package ratpack.groovy.templating.internal;
 import com.google.common.cache.LoadingCache;
 import com.google.common.util.concurrent.UncheckedExecutionException;
 import io.netty.buffer.ByteBuf;
-import ratpack.exec.ExecContext;
+import ratpack.exec.Execution;
 import ratpack.exec.Fulfiller;
 import ratpack.exec.Promise;
 import ratpack.func.Action;
@@ -34,14 +34,14 @@ import static ratpack.util.ExceptionUtils.uncheck;
 
 public class Render {
 
-  private final ExecContext execContext;
+  private final Execution execContext;
   private final ByteBuf byteBuf;
   private final LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache;
   private final TemplateSource templateSource;
   private final Map<String, ?> model;
   private final Function<String, TemplateSource> includeTransformer;
 
-  public Render(ExecContext execContext, ByteBuf byteBuf, LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache, TemplateSource templateSource, final Map<String, ?> model, Function<String, TemplateSource> includeTransformer) {
+  public Render(Execution execContext, ByteBuf byteBuf, LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache, TemplateSource templateSource, final Map<String, ?> model, Function<String, TemplateSource> includeTransformer) {
     this.execContext = execContext;
     this.byteBuf = byteBuf;
     this.compiledTemplateCache = compiledTemplateCache;
@@ -89,7 +89,7 @@ public class Render {
     });
   }
 
-  public static Promise<ByteBuf> render(ExecContext execContext, ByteBuf byteBuf, LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache, TemplateSource templateSource, Map<String, ?> model, Function<String, TemplateSource> includeTransformer) throws Exception {
+  public static Promise<ByteBuf> render(Execution execContext, ByteBuf byteBuf, LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache, TemplateSource templateSource, Map<String, ?> model, Function<String, TemplateSource> includeTransformer) throws Exception {
     return new Render(execContext, byteBuf, compiledTemplateCache, templateSource, model, includeTransformer).invoke();
   }
 }

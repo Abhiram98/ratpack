@@ -23,7 +23,7 @@ import ratpack.error.ClientErrorHandler;
 import ratpack.error.ServerErrorHandler;
 import ratpack.event.internal.DefaultEventController;
 import ratpack.event.internal.EventController;
-import ratpack.exec.ExecContext;
+import ratpack.exec.Execution;
 import ratpack.file.internal.FileHttpTransmitter;
 import ratpack.func.Action;
 import ratpack.handling.Context;
@@ -76,7 +76,7 @@ public class DefaultHandlingResult implements HandlingResult {
 
     FileHttpTransmitter fileHttpTransmitter = new FileHttpTransmitter() {
       @Override
-      public void transmit(ExecContext execContext, BasicFileAttributes basicFileAttributes, Path file) {
+      public void transmit(Execution execContext, BasicFileAttributes basicFileAttributes, Path file) {
         sentFile = file;
         latch.countDown();
       }
@@ -161,9 +161,9 @@ public class DefaultHandlingResult implements HandlingResult {
       @Override
       public void run() {
         try {
-          launchConfig.getExecController().exec(context.getSupplier(), new Action<ExecContext>() {
+          launchConfig.getExecController().exec(context.getSupplier(), new Action<Execution>() {
             @Override
-            public void execute(ExecContext thing) throws Exception {
+            public void execute(Execution thing) throws Exception {
               context.next();
             }
           });

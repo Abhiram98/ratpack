@@ -16,7 +16,7 @@
 
 package ratpack.exec.internal;
 
-import ratpack.exec.ExecContext;
+import ratpack.exec.Execution;
 import ratpack.exec.Fulfiller;
 import ratpack.exec.Promise;
 import ratpack.exec.SuccessPromise;
@@ -25,11 +25,11 @@ import ratpack.func.Action;
 import static ratpack.util.ExceptionUtils.toException;
 
 public class DefaultPromise<T> implements Promise<T> {
-  private final ExecContext context;
+  private final Execution context;
   private final Action<? super Fulfiller<T>> fulfillment;
   private final Action<? super Runnable> resumeHandler;
 
-  public DefaultPromise(ExecContext context, Action<? super Fulfiller<T>> fulfillment, Action<? super Runnable> resumeHandler) {
+  public DefaultPromise(Execution context, Action<? super Fulfiller<T>> fulfillment, Action<? super Runnable> resumeHandler) {
     this.context = context;
     this.fulfillment = fulfillment;
     this.resumeHandler = resumeHandler;

@@ -18,6 +18,6 @@ package ratpack.exec;
 
 public interface ExecErrorHandler {
 
-  void error(ExecContext execContext, Exception exception);
+  void error(Execution execContext, Exception exception);
 
 }

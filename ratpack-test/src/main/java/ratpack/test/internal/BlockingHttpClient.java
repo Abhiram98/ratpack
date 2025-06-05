@@ -17,8 +17,8 @@
 package ratpack.test.internal;
 
 import io.netty.buffer.UnpooledByteBufAllocator;
-import ratpack.exec.ExecContext;
 import ratpack.exec.ExecErrorHandler;
+import ratpack.exec.Execution;
 import ratpack.exec.Result;
 import ratpack.exec.internal.DefaultExecContext;
 import ratpack.func.Action;
@@ -45,9 +45,9 @@ public class BlockingHttpClient {
   public ReceivedResponse request(String httpUrl, Action<? super RequestSpec> action) throws Throwable {
     final RequestAction requestAction = new RequestAction(httpUrl, action);
 
-    ExecContext execContext = new DefaultExecContext(launchConfig, new ExecErrorHandler() {
+    Execution execContext = new DefaultExecContext(launchConfig, new ExecErrorHandler() {
       @Override
-      public void error(ExecContext execContext, Exception exception) {
+      public void error(Execution execContext, Exception exception) {
         requestAction.setResult(Result.<ReceivedResponse>failure(exception));
       }
     });
@@ -62,7 +62,7 @@ public class BlockingHttpClient {
     return requestAction.result.getValueOrThrow();
   }
 
-  private static class RequestAction implements Action<ExecContext> {
+  private static class RequestAction implements Action<Execution> {
     private final String httpUrl;
     private final Action<? super RequestSpec> action;
 
@@ -80,7 +80,7 @@ public class BlockingHttpClient {
     }
 
     @Override
-    public void execute(ExecContext execContext) throws Exception {
+    public void execute(Execution execContext) throws Exception {
       HttpClients.httpClient(execContext.getLaunchConfig()).request(httpUrl, action)
         .onError(new Action<Throwable>() {
           @Override

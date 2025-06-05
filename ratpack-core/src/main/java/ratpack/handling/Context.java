@@ -75,7 +75,7 @@ import java.util.concurrent.Callable;
  * <li>A {@link Redirector}</li>
  * </ul>
  */
-public interface Context extends ExecContext, Registry {
+public interface Context extends Execution, Registry {
 
   /**
    * Returns this.

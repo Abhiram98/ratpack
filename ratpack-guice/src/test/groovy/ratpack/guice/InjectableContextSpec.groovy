@@ -16,7 +16,8 @@
 
 package ratpack.guice
 
-import ratpack.exec.ExecContext
+
+import ratpack.exec.Execution
 import ratpack.handling.Context
 import ratpack.handling.InjectionHandler
 import ratpack.test.internal.RatpackGroovyDslSpec
@@ -26,10 +27,10 @@ import javax.inject.Inject
 class InjectableContextSpec extends RatpackGroovyDslSpec {
 
   static class ContextScopeService {
-    final ExecContext context
+    final Execution context
 
     @Inject
-    ContextScopeService(ExecContext context) {
+    ContextScopeService(Execution context) {
       this.context = context
     }
   }

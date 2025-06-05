@@ -16,13 +16,13 @@
 
 package ratpack.file.internal;
 
-import ratpack.exec.ExecContext;
+import ratpack.exec.Execution;
 
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 
 public interface FileHttpTransmitter {
 
-  void transmit(ExecContext execContext, BasicFileAttributes basicFileAttributes, Path file) throws Exception;
+  void transmit(Execution execContext, BasicFileAttributes basicFileAttributes, Path file) throws Exception;
 
 }

@@ -35,7 +35,7 @@ public class DefaultExecController implements ExecController {
 
   private static final ThreadLocal<ExecController> THREAD_BINDING = new ThreadLocal<>();
 
-  private final ThreadLocal<ExecContext.Supplier> contextSupplierThreadLocal = new ThreadLocal<>();
+  private final ThreadLocal<Execution.Supplier> contextSupplierThreadLocal = new ThreadLocal<>();
   private final ThreadLocal<List<Runnable>> onExecFinish = new ThreadLocal<List<Runnable>>() {
     @Override
     protected List<Runnable> initialValue() {
@@ -59,7 +59,7 @@ public class DefaultExecController implements ExecController {
     return Optional.fromNullable(THREAD_BINDING.get());
   }
 
-  public static ExecContext getThreadBoundContext() {
+  public static Execution getThreadBoundContext() {
     return getThreadBoundController().get().getContext();
   }
 
@@ -69,8 +69,8 @@ public class DefaultExecController implements ExecController {
   }
 
   @Override
-  public ExecContext getContext() throws NoBoundContextException {
-    ExecContext.Supplier contextSupplier = contextSupplierThreadLocal.get();
+  public Execution getContext() throws NoBoundContextException {
+    Execution.Supplier contextSupplier = contextSupplierThreadLocal.get();
     if (contextSupplier == null) {
       throw new NoBoundContextException("No context is bound to the current thread (are you calling this from a blocking operation?)");
     } else {
@@ -88,11 +88,11 @@ public class DefaultExecController implements ExecController {
     return eventLoopGroup;
   }
 
-  public void exec(ExecContext.Supplier execContextSupplier, Action<? super ExecContext> action) {
+  public void exec(Execution.Supplier execContextSupplier, Action<? super Execution> action) {
     exec(execContextSupplier, ExecInterceptor.ExecType.COMPUTE, action);
   }
 
-  private void exec(final ExecContext.Supplier execContextSupplier, final ExecInterceptor.ExecType execType, final Action<? super ExecContext> action) {
+  private void exec(final Execution.Supplier execContextSupplier, final ExecInterceptor.ExecType execType, final Action<? super Execution> action) {
     if (isManagedThread()) {
       doExec(execContextSupplier, execType, action);
     } else {
@@ -105,7 +105,7 @@ public class DefaultExecController implements ExecController {
     }
   }
 
-  private void doExec(ExecContext.Supplier execContextSupplier, final ExecInterceptor.ExecType execType, final Action<? super ExecContext> action) {
+  private void doExec(Execution.Supplier execContextSupplier, final ExecInterceptor.ExecType execType, final Action<? super Execution> action) {
     try {
       contextSupplierThreadLocal.set(execContextSupplier);
       new InterceptedOperation(execType, getContext().getInterceptors()) {
@@ -133,7 +133,7 @@ public class DefaultExecController implements ExecController {
   private class Control implements ExecControl {
     @Override
     public <T> Promise<T> blocking(final Callable<T> operation) {
-      final ExecContext context = getContext();
+      final Execution context = getContext();
       return context.promise(new Action<Fulfiller<? super T>>() {
         @Override
         public void execute(final Fulfiller<? super T> fulfiller) throws Exception {
@@ -147,9 +147,9 @@ public class DefaultExecController implements ExecController {
 
           @Override
           public T call() throws Exception {
-            exec(context.getSupplier(), ExecInterceptor.ExecType.BLOCKING, new Action<ExecContext>() {
+            exec(context.getSupplier(), ExecInterceptor.ExecType.BLOCKING, new Action<Execution>() {
               @Override
-              public void execute(ExecContext thing) throws Exception {
+              public void execute(Execution thing) throws Exception {
                 try {
                   result = operation.call();
                 } catch (Exception e) {

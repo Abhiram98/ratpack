@@ -16,8 +16,8 @@
 
 package ratpack.exec.internal;
 
-import ratpack.exec.ExecContext;
 import ratpack.exec.ExecController;
+import ratpack.exec.Execution;
 import ratpack.exec.Fulfiller;
 import ratpack.exec.SuccessPromise;
 import ratpack.func.Action;
@@ -25,12 +25,12 @@ import ratpack.util.internal.InternalRatpackError;
 
 public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
 
-  private final ExecContext context;
+  private final Execution context;
   private final Action<? super Fulfiller<T>> action;
   private final Action<? super Throwable> errorHandler;
   private final Action<? super Runnable> resumeHandler;
 
-  public DefaultSuccessPromise(ExecContext context, Action<? super Fulfiller<T>> action, Action<? super Throwable> errorHandler, Action<? super Runnable> resumeHandler) {
+  public DefaultSuccessPromise(Execution context, Action<? super Fulfiller<T>> action, Action<? super Throwable> errorHandler, Action<? super Runnable> resumeHandler) {
     this.context = context;
     this.action = action;
     this.errorHandler = errorHandler;
@@ -48,9 +48,9 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
             action.execute(new Fulfiller<T>() {
               @Override
               public void error(final Throwable throwable) {
-                execController.exec(context.getSupplier(), new Action<ExecContext>() {
+                execController.exec(context.getSupplier(), new Action<Execution>() {
                   @Override
-                  public void execute(ExecContext context) throws Exception {
+                  public void execute(Execution context) throws Exception {
                     errorHandler.execute(throwable);
                   }
                 });
@@ -58,9 +58,9 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
 
               @Override
               public void success(final T value) {
-                execController.exec(context.getSupplier(), new Action<ExecContext>() {
+                execController.exec(context.getSupplier(), new Action<Execution>() {
                   @Override
-                  public void execute(ExecContext context) throws Exception {
+                  public void execute(Execution context) throws Exception {
                     then.execute(value);
                   }
                 });

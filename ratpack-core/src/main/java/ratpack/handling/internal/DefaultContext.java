@@ -23,10 +23,10 @@ import ratpack.api.Nullable;
 import ratpack.error.ClientErrorHandler;
 import ratpack.error.ServerErrorHandler;
 import ratpack.event.internal.EventRegistry;
-import ratpack.exec.ExecContext;
 import ratpack.exec.ExecController;
 import ratpack.exec.ExecException;
 import ratpack.exec.ExecInterceptor;
+import ratpack.exec.Execution;
 import ratpack.exec.internal.AbstractExecContext;
 import ratpack.file.FileSystemBinding;
 import ratpack.func.Action;
@@ -91,7 +91,7 @@ public class DefaultContext extends AbstractExecContext implements Context {
 
     private final List<ExecInterceptor> interceptors = new CopyOnWriteArrayList<>();
 
-    public ExecContext context;
+    public Execution context;
 
     public RequestConstants(
       ApplicationConstants applicationConstants, BindAddress bindAddress, Request request, Response response,
@@ -134,7 +134,7 @@ public class DefaultContext extends AbstractExecContext implements Context {
   public Supplier getSupplier() {
     return new Supplier() {
       @Override
-      public ExecContext get() {
+      public Execution get() {
         return requestConstants.context;
       }
     };

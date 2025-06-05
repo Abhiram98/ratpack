@@ -21,7 +21,7 @@ import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufAllocator;
-import ratpack.exec.ExecContext;
+import ratpack.exec.Execution;
 import ratpack.exec.Promise;
 import ratpack.file.FileSystemBinding;
 import ratpack.func.Function;
@@ -72,7 +72,7 @@ public class GroovyTemplateRenderingEngine {
     }
   }
 
-  public Promise<ByteBuf> renderTemplate(ExecContext execContext, ByteBuf byteBuf, final String templateId, final Map<String, ?> model) throws Exception {
+  public Promise<ByteBuf> renderTemplate(Execution execContext, ByteBuf byteBuf, final String templateId, final Map<String, ?> model) throws Exception {
     Path templateFile = getTemplateFile(templateId);
     return render(execContext, byteBuf, toTemplateSource(templateId, templateFile), model);
   }
@@ -82,7 +82,7 @@ public class GroovyTemplateRenderingEngine {
     return new PathTemplateSource(id, templateFile, templateId);
   }
 
-  public Promise<ByteBuf> renderError(ExecContext execContext, ByteBuf byteBuf, Map<String, ?> model) throws Exception {
+  public Promise<ByteBuf> renderError(Execution execContext, ByteBuf byteBuf, Map<String, ?> model) throws Exception {
     final Path errorTemplate = getTemplateFile(ERROR_TEMPLATE);
     if (Files.exists(errorTemplate)) {
       return render(execContext, byteBuf, toTemplateSource(ERROR_TEMPLATE, errorTemplate), model);
@@ -91,7 +91,7 @@ public class GroovyTemplateRenderingEngine {
     }
   }
 
-  private Promise<ByteBuf> render(ExecContext execContext, ByteBuf byteBuf, final TemplateSource templateSource, Map<String, ?> model) throws Exception {
+  private Promise<ByteBuf> render(Execution execContext, ByteBuf byteBuf, final TemplateSource templateSource, Map<String, ?> model) throws Exception {
     return Render.render(execContext, byteBuf, compiledTemplateCache, templateSource, model, new Function<String, TemplateSource>() {
       public TemplateSource apply(String templateName) throws IOException {
         return toTemplateSource(templateName, getTemplateFile(templateName));

@@ -26,8 +26,8 @@ import ratpack.error.ServerErrorHandler;
 import ratpack.error.internal.DefaultClientErrorHandler;
 import ratpack.error.internal.DefaultServerErrorHandler;
 import ratpack.event.internal.DefaultEventController;
-import ratpack.exec.ExecContext;
 import ratpack.exec.ExecController;
+import ratpack.exec.Execution;
 import ratpack.file.FileRenderer;
 import ratpack.file.FileSystemBinding;
 import ratpack.file.MimeTypes;
@@ -205,9 +205,9 @@ public class NettyHandlerAdapter extends SimpleChannelInboundHandler<FullHttpReq
     );
 
     final Context context = new DefaultContext(requestConstants, registry, handlers, 0, return404);
-    execController.exec(context.getSupplier(), new Action<ExecContext>() {
+    execController.exec(context.getSupplier(), new Action<Execution>() {
       @Override
-      public void execute(ExecContext thing) throws Exception {
+      public void execute(Execution thing) throws Exception {
         context.next();
       }
     });

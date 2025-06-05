@@ -16,18 +16,18 @@
 
 package ratpack.exec.internal;
 
-import ratpack.exec.ExecContext;
 import ratpack.exec.ExecController;
+import ratpack.exec.Execution;
 import ratpack.exec.Fulfiller;
 import ratpack.exec.Promise;
 import ratpack.func.Action;
 
 import java.util.concurrent.Callable;
 
-public abstract class AbstractExecContext implements ExecContext {
+public abstract class AbstractExecContext implements Execution {
 
   @Override
-  public ExecContext getContext() {
+  public Execution getContext() {
     return this;
   }
 

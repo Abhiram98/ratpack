@@ -34,7 +34,7 @@ public interface ExecController {
    * @return the current context on the current thread
    * @throws NoBoundContextException if this method is called from a thread that is not performing request processing
    */
-  ExecContext getContext() throws NoBoundContextException;
+  Execution getContext() throws NoBoundContextException;
 
   /**
    * A singleton that can be used from any managed thread to perform asynchronous or blocking operations.
@@ -55,7 +55,7 @@ public interface ExecController {
   EventLoopGroup getEventLoopGroup();
 
   @NonBlocking
-  void exec(ExecContext.Supplier execContextSupplier, Action<? super ExecContext> action);
+  void exec(Execution.Supplier execContextSupplier, Action<? super Execution> action);
 
   /**
    * Indicates whether the current thread is managed by this execution controller.

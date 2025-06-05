@@ -16,9 +16,9 @@
 
 package ratpack.exec.internal;
 
-import ratpack.exec.ExecContext;
 import ratpack.exec.ExecErrorHandler;
 import ratpack.exec.ExecInterceptor;
+import ratpack.exec.Execution;
 import ratpack.launch.LaunchConfig;
 
 import java.util.Collections;
@@ -38,7 +38,7 @@ public class DefaultExecContext extends AbstractExecContext {
   public Supplier getSupplier() {
     return new Supplier() {
       @Override
-      public ExecContext get() {
+      public Execution get() {
         return DefaultExecContext.this;
       }
     };

@@ -20,9 +20,9 @@ import com.google.inject.AbstractModule;
 import com.google.inject.OutOfScopeException;
 import com.google.inject.Provides;
 import io.netty.buffer.ByteBufAllocator;
-import ratpack.exec.ExecContext;
 import ratpack.exec.ExecControl;
 import ratpack.exec.ExecController;
+import ratpack.exec.Execution;
 import ratpack.exec.NoBoundContextException;
 import ratpack.handling.Context;
 import ratpack.http.client.HttpClient;
@@ -63,7 +63,7 @@ public class DefaultRatpackModule extends AbstractModule {
   }
 
   @Provides
-  ExecContext context(ExecController execController) {
+  Execution context(ExecController execController) {
     try {
       return execController.getContext();
     } catch (NoBoundContextException e) {

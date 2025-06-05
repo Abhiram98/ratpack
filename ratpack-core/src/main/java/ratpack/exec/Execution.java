@@ -30,14 +30,14 @@ import java.util.concurrent.Callable;
  * As execution in Ratpack is asynchronous, the execution may actually span multiple threads.
  * This type provides control primitives (i.e. {@link #blocking(Callable)}, {@link ExecControl#promise(ratpack.func.Action)}) that facilitate a logical execution executing asynchronously.
  */
-public interface ExecContext extends ExecControl {
+public interface Execution extends ExecControl {
 
   /**
    * Returns {@code this}.
    *
    * @return {@code this}.
    */
-  ExecContext getContext();
+  Execution getContext();
 
   /**
    * Supplies the current effective context of the execution at any given time.
@@ -55,14 +55,14 @@ public interface ExecContext extends ExecControl {
      *
      * @return the current effective execution context
      */
-    ExecContext get();
+    Execution get();
   }
 
   /**
    * The supplier of the effective context for the current execution.
    *
    * @return the supplier of the effective context for the current execution
-   * @see ExecContext.Supplier
+   * @see Execution.Supplier
    */
   Supplier getSupplier();
 
