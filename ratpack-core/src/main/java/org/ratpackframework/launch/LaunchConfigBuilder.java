@@ -69,7 +69,7 @@ public class LaunchConfigBuilder {
   private ImmutableMap.Builder<String, String> other = ImmutableMap.builder();
   private ExecutorService blockingExecutorService;
   private ByteBufAllocator byteBufAllocator = PooledByteBufAllocator.DEFAULT;
-  private SSLContext sslContext;
+  private SSLContext sslContextFactory;
 
   private LaunchConfigBuilder(File baseDir) {
     this.baseDir = baseDir;
@@ -216,7 +216,7 @@ public class LaunchConfigBuilder {
    * @return this
    */
   public LaunchConfigBuilder sslContext(SSLContext sslContext) {
-    this.sslContext = sslContext;
+    this.sslContextFactory = sslContext;
     return this;
   }
 
@@ -258,7 +258,7 @@ public class LaunchConfigBuilder {
     if (blockingExecutorService == null) {
       blockingExecutorService = Executors.newCachedThreadPool(new BlockingThreadFactory());
     }
-    return new DefaultLaunchConfig(baseDir, port, address, reloadable, mainThreads, blockingExecutorService, byteBufAllocator, publicAddress, indexFiles.build(), other.build(), handlerFactory, sslContext);
+    return new DefaultLaunchConfig(baseDir, port, address, reloadable, mainThreads, blockingExecutorService, byteBufAllocator, publicAddress, indexFiles.build(), other.build(), handlerFactory, sslContextFactory);
   }
 
   @SuppressWarnings("NullableProblems")
