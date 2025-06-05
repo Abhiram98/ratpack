@@ -44,7 +44,7 @@ public class RatpackServerBuilder {
   private int workerThreads = Runtime.getRuntime().availableProcessors() * 2;
 
   private int port = DEFAULT_PORT;
-  private String host;
+  private String address;
   private Action<RatpackServer> init = new NoopInit();
 
   /**
@@ -87,7 +87,7 @@ public class RatpackServerBuilder {
    */
   @Nullable
   public String getHost() {
-    return host;
+    return address;
   }
 
   /**
@@ -98,7 +98,7 @@ public class RatpackServerBuilder {
    * @param host The host.
    */
   public void setHost(@Nullable String host) {
-    this.host = host;
+    this.address = host;
   }
 
   /**
@@ -164,7 +164,7 @@ public class RatpackServerBuilder {
   }
 
   private InetSocketAddress buildSocketAddress() {
-    return (host == null) ? new InetSocketAddress(port) : new InetSocketAddress(host, port);
+    return (address == null) ? new InetSocketAddress(port) : new InetSocketAddress(address, port);
   }
 
   private ChannelInitializer<SocketChannel> buildChannelInitializer() {
