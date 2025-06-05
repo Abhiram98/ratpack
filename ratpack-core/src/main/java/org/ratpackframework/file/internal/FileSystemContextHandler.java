@@ -18,7 +18,7 @@ package org.ratpackframework.file.internal;
 
 import org.ratpackframework.routing.Exchange;
 import org.ratpackframework.routing.Handler;
-import org.ratpackframework.file.FileSystemContext;
+import org.ratpackframework.file.FileSystemBinding;
 
 import java.io.File;
 
@@ -27,7 +27,7 @@ public class FileSystemContextHandler implements Handler {
   private final File file;
   private final Handler delegate;
   private final boolean absolute;
-  private final FileSystemContext absoluteContext;
+  private final FileSystemBinding absoluteContext;
 
   public FileSystemContextHandler(File file, Handler delegate) {
     this.file = file;
@@ -40,7 +40,7 @@ public class FileSystemContextHandler implements Handler {
     if (absolute) {
       exchange.nextWithContext(absoluteContext, delegate);
     } else {
-      FileSystemContext parentContext = exchange.maybeGet(FileSystemContext.class);
+      FileSystemBinding parentContext = exchange.maybeGet(FileSystemBinding.class);
       if (parentContext == null) {
         exchange.nextWithContext(absoluteContext, delegate);
       } else {
