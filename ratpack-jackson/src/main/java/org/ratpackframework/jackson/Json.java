@@ -53,7 +53,7 @@ import org.ratpackframework.api.Nullable;
 public class Json<T> {
 
   private final T object;
-  private final ObjectMapper objectMapper;
+  private final ObjectMapper objectWriter;
 
   /**
    * Constructs a JSON wrapper around the given object.
@@ -66,7 +66,7 @@ public class Json<T> {
    */
   public Json(T object, @Nullable ObjectMapper objectMapper) {
     this.object = object;
-    this.objectMapper = objectMapper;
+    this.objectWriter = objectMapper;
   }
 
   /**
@@ -87,7 +87,7 @@ public class Json<T> {
    */
   @Nullable
   public ObjectMapper getObjectMapper() {
-    return objectMapper;
+    return objectWriter;
   }
 
   /**
