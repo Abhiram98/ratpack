@@ -25,12 +25,12 @@ import java.util.Date;
 public class ContextClose {
 
   private Headers requestHeaders;
-  private Date closeDate;
+  private Date closeTime;
   private Status status;
 
   public ContextClose(Date closeDate, Request request, Status status) {
     this.requestHeaders = request.getHeaders();
-    this.closeDate = closeDate;
+    this.closeTime = closeDate;
     this.status = status;
   }
 
@@ -39,7 +39,7 @@ public class ContextClose {
   }
 
   public Date getCloseDate() {
-    return this.closeDate;
+    return this.closeTime;
   }
 
   public Status getStatus() {
