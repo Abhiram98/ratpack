@@ -113,7 +113,7 @@ public interface Blocking {
    *
    * @param <T> The type of result object that the operation produces
    */
-  interface SuccessOrError<T> extends Success<T> {
+  interface SuccessOrError<T> extends GroovySuccess<T> {
 
     /**
      * Specifies the action to take should an error occur during the blocking operation.
@@ -121,7 +121,7 @@ public interface Blocking {
      * @param errorHandler The action to take
      * @return A builder for specifying the action to take when the blocking operation succeeds
      */
-    Success<T> onError(Action<? super Throwable> errorHandler);
+    GroovySuccess<T> onError(Action<? super Throwable> errorHandler);
   }
 
   /**
@@ -129,7 +129,7 @@ public interface Blocking {
    *
    * @param <T> The type of result object that the operation produces
    */
-  interface Success<T> {
+  interface GroovySuccess<T> {
 
     /**
      * Specifies the success handler, and actually starts the process of having the blocking operation execute.

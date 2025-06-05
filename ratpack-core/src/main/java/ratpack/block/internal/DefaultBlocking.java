@@ -54,7 +54,7 @@ public class  DefaultBlocking implements Blocking {
     }
 
     @Override
-    public Success<T> onError(final Action<? super Throwable> errorHandler) {
+    public Blocking.GroovySuccess<T> onError(final Action<? super Throwable> errorHandler) {
       return new DefaultSuccess<>(blockingAction, new Action<Throwable>() {
         @Override
         public void execute(Throwable t) {
@@ -85,7 +85,7 @@ public class  DefaultBlocking implements Blocking {
     }
   }
 
-  private class DefaultSuccess<T> implements Success<T> {
+  private class DefaultSuccess<T> implements GroovySuccess<T> {
 
     private final Callable<T> blockingAction;
     private final Action<Throwable> errorHandler;
