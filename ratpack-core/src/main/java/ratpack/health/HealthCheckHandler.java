@@ -103,7 +103,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * <h3>Rendering single health checks</h3>
  * <p>
- * The handler checks for the presence of a {@link Context#getPathTokens() path token} to indicate the name of an individual check to execute.
+ * The handler checks for the presence of a {@link Context#getPathBinding() path token} to indicate the name of an individual check to execute.
  * By default, the token is named {@value #DEFAULT_NAME_TOKEN}.
  * If a path token is present, but indicates the name of a non-existent health check, a {@code 404} {@link Context#clientError(int) client error} will be raised.
  *
@@ -205,7 +205,7 @@ public class HealthCheckHandler implements Handler {
       .add("Expires", 0);
 
     try {
-      String checkName = ctx.getPathTokens().get(name);
+      String checkName = ctx.getPathBinding().get(name);
       if (checkName != null) {
         Optional<HealthCheck> first = ctx.first(HEALTH_CHECK_TYPE_TOKEN, healthCheck -> healthCheck.getName().equals(checkName) ? healthCheck : null);
         if (first.isPresent()) {

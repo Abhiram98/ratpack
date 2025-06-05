@@ -287,7 +287,7 @@ public class DefaultContext implements Context {
     next();
   }
 
-  public PathTokens getPathTokens() {
+  public PathTokens getPathBinding() {
     return pathBindings.peek().getTokens();
   }
 

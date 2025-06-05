@@ -138,7 +138,7 @@ public class SiteMain {
                     .get(ctx -> ctx.redirect(301, "/manual/current"))
                     .prefix(":label", c3 -> c3
                         .all(ctx -> {
-                          String label = ctx.getPathTokens().get("label");
+                          String label = ctx.getPathBinding().get("label");
 
                           ctx.get(RatpackVersions.class).getAll().then(all -> {
                             if (label.equals("current") || all.isReleased(label)) {

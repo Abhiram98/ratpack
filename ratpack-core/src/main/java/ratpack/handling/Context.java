@@ -599,7 +599,7 @@ public interface Context extends Registry {
    * @return The contextual path tokens of the current {@link ratpack.path.PathBinding}.
    * @throws NotInRegistryException if there is no {@link ratpack.path.PathBinding} in the current service
    */
-  PathTokens getPathTokens() throws NotInRegistryException;
+  PathTokens getPathBinding() throws NotInRegistryException;
 
   /**
    * The contextual path tokens of the current {@link ratpack.path.PathBinding}.

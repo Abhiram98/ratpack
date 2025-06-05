@@ -142,7 +142,7 @@ public class DefaultGroovyContext implements GroovyContext {
 
   @Override
   public PathTokens getPathTokens() throws NotInRegistryException {
-    return delegate.getPathTokens();
+    return delegate.getPathBinding();
   }
 
   @Override
