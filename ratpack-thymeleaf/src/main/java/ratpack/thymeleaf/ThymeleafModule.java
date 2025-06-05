@@ -170,8 +170,8 @@ public class ThymeleafModule extends AbstractModule {
   @SuppressWarnings("UnusedDeclaration")
   @Provides
   @Singleton
-  StandardCacheManager provideCacheManager(ServerConfig serverConfig) {
-    Integer cacheSize = getCacheSizeSetting(serverConfig);
+  StandardCacheManager provideCacheManager(ServerConfig config) {
+    Integer cacheSize = getCacheSizeSetting(config);
     StandardCacheManager cacheManager = new StandardCacheManager();
     cacheManager.setTemplateCacheMaxSize(cacheSize);
     return cacheManager;
