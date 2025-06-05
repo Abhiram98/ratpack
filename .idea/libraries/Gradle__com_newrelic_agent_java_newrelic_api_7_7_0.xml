@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: com.newrelic.agent.java:newrelic-api:7.7.0" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="com.newrelic.agent.java" artifactId="newrelic-api" version="7.7.0" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.newrelic.agent.java/newrelic-api/7.7.0/77cdaeca1b5874384a554dfad0e4a1ceb3a26fae/newrelic-api-7.7.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

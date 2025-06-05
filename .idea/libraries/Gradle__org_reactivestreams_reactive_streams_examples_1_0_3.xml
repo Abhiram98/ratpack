@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: org.reactivestreams:reactive-streams-examples:1.0.3" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.reactivestreams" artifactId="reactive-streams-examples" version="1.0.3" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.reactivestreams/reactive-streams-examples/1.0.3/2860af9f52d39b30fd2c45dc540b713f91a10647/reactive-streams-examples-1.0.3.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

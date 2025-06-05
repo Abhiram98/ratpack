@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: gradle.plugin.org.kt3k.gradle.plugin:coveralls-gradle-plugin:2.12.0" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="gradle.plugin.org.kt3k.gradle.plugin" artifactId="coveralls-gradle-plugin" version="2.12.0" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/gradle.plugin.org.kt3k.gradle.plugin/coveralls-gradle-plugin/2.12.0/65125f7d52312bf3fca1697971c285cd1b5bef77/coveralls-gradle-plugin-2.12.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

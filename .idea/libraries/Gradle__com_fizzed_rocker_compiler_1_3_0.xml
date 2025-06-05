@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: com.fizzed:rocker-compiler:1.3.0" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="com.fizzed" artifactId="rocker-compiler" version="1.3.0" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.fizzed/rocker-compiler/1.3.0/ba83734b89bc63e328d8f85e1f88053bf4a8a49a/rocker-compiler-1.3.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

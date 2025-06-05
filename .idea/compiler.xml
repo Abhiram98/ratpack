@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel target="1.8">
+      <module name="ratpack.buildSrc" target="11" />
+      <module name="ratpack.buildSrc.main" target="11" />
+      <module name="ratpack.buildSrc.test" target="11" />
+      <module name="ratpack.ratpack-benchmark" target="11" />
+      <module name="ratpack.ratpack-benchmark.jmh" target="11" />
+      <module name="ratpack.ratpack-benchmark.main" target="11" />
+      <module name="ratpack.ratpack-benchmark.test" target="11" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_STRING" value="-Werror -Xlint:all -Xlint:-options -Xlint:-serial -Xlint:-classfile" />
+  </component>
+</project>

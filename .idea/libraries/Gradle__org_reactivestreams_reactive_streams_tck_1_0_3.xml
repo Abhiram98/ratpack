@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: org.reactivestreams:reactive-streams-tck:1.0.3" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.reactivestreams" artifactId="reactive-streams-tck" version="1.0.3" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.reactivestreams/reactive-streams-tck/1.0.3/27f9edc3edb4ad00bc09a57b48d1dfe2d48d2025/reactive-streams-tck-1.0.3.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/buildSrc" />
+            <option value="$PROJECT_DIR$/perf" />
+            <option value="$PROJECT_DIR$/ratpack-benchmark" />
+            <option value="$PROJECT_DIR$/ratpack-config" />
+            <option value="$PROJECT_DIR$/ratpack-consul" />
+            <option value="$PROJECT_DIR$/ratpack-core" />
+            <option value="$PROJECT_DIR$/ratpack-dropwizard-metrics" />
+            <option value="$PROJECT_DIR$/ratpack-exec" />
+            <option value="$PROJECT_DIR$/ratpack-func" />
+            <option value="$PROJECT_DIR$/ratpack-gradle" />
+            <option value="$PROJECT_DIR$/ratpack-groovy" />
+            <option value="$PROJECT_DIR$/ratpack-groovy-test" />
+            <option value="$PROJECT_DIR$/ratpack-gson" />
+            <option value="$PROJECT_DIR$/ratpack-guice" />
+            <option value="$PROJECT_DIR$/ratpack-h2" />
+            <option value="$PROJECT_DIR$/ratpack-handlebars" />
+            <option value="$PROJECT_DIR$/ratpack-hikari" />
+            <option value="$PROJECT_DIR$/ratpack-jdbc-tx" />
+            <option value="$PROJECT_DIR$/ratpack-manual" />
+            <option value="$PROJECT_DIR$/ratpack-newrelic" />
+            <option value="$PROJECT_DIR$/ratpack-reactor" />
+            <option value="$PROJECT_DIR$/ratpack-retrofit2" />
+            <option value="$PROJECT_DIR$/ratpack-rocker" />
+            <option value="$PROJECT_DIR$/ratpack-rx2" />
+            <option value="$PROJECT_DIR$/ratpack-session" />
+            <option value="$PROJECT_DIR$/ratpack-session-redis" />
+            <option value="$PROJECT_DIR$/ratpack-session-serialization-kryo" />
+            <option value="$PROJECT_DIR$/ratpack-site" />
+            <option value="$PROJECT_DIR$/ratpack-spring-boot" />
+            <option value="$PROJECT_DIR$/ratpack-spring-boot-starter" />
+            <option value="$PROJECT_DIR$/ratpack-test" />
+            <option value="$PROJECT_DIR$/ratpack-test-internal" />
+            <option value="$PROJECT_DIR$/ratpack-thymeleaf3" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

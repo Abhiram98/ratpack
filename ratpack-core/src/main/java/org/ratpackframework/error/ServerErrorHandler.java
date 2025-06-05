@@ -27,7 +27,7 @@ import org.ratpackframework.handling.Exchange;
  * @see Exchange#error(Exception)
  * @see Exchange#withErrorHandling(Runnable)
  */
-public interface ErrorHandler {
+public interface ServerErrorHandler {
 
   /**
    * Processes the given exception that occurred processing the given exchange.

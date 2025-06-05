@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: org.xmlunit:xmlunit-legacy:2.7.0" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.xmlunit" artifactId="xmlunit-legacy" version="2.7.0" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.xmlunit/xmlunit-legacy/2.7.0/7024ba0e61bc62fd6b32f6ca4ef79671b04282e2/xmlunit-legacy-2.7.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: com.esotericsoftware.kryo:kryo5:5.3.0" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="com.esotericsoftware.kryo" artifactId="kryo5" version="5.3.0" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.esotericsoftware.kryo/kryo5/5.3.0/ac0deda6f5c30e79702945d8089eda3b6344a729/kryo5-5.3.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
