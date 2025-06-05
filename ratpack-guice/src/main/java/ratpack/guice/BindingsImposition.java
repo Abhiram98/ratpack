@@ -20,14 +20,14 @@ import ratpack.func.Action;
 import ratpack.impose.Imposition;
 
 public final class BindingsImposition implements Imposition {
-  private final Action<? super BindingsSpec> action;
+  private final Action<? super BindingsSpec> bindings;
 
   public BindingsImposition(Action<? super BindingsSpec> action) {
-    this.action = action;
+    this.bindings = action;
   }
 
   public void apply(BindingsSpec bindingsSpec) throws Exception {
-    action.execute(bindingsSpec);
+    bindings.execute(bindingsSpec);
   }
 
   public static BindingsImposition of(Action<? super BindingsSpec> action) {
