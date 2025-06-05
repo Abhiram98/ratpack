@@ -27,12 +27,12 @@ class HttpUrlSpecBackingSpec extends Specification {
   String build(@DelegatesTo(HttpUrlSpec) Closure<?> closure) {
     def builder = new HttpUrlSpecBacking()
     ClosureUtil.configureDelegateFirst(builder, closure)
-    builder.getURL().toString()
+    builder.build().toString()
   }
 
   String build(String string) {
     def builder = new HttpUrlSpecBacking(new URI(string))
-    builder.getURL().toString()
+    builder.build().toString()
   }
 
   def "empty builder"() {

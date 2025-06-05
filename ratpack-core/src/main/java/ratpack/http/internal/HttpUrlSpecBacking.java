@@ -174,7 +174,7 @@ public class HttpUrlSpecBacking implements HttpUrlSpec {
     return this;
   }
 
-  public URI getURL() {
+  public URI build() {
     String string = toString();
 
     try {

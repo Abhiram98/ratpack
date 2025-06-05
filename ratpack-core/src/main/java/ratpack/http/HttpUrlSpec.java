@@ -44,6 +44,6 @@ public interface HttpUrlSpec {
 
   HttpUrlSpec set(URI uri);
 
-  URI getURL();
+  URI build();
 
 }

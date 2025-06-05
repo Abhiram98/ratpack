@@ -66,7 +66,7 @@ public class RequestSpecBacking {
   }
 
   public URI getUrl() {
-    return httpUrlSpec.getURL();
+    return httpUrlSpec.build();
   }
 
   public RequestSpec asSpec() {
