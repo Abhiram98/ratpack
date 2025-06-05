@@ -42,7 +42,7 @@ class InvocationBuilderSpec extends Specification {
   GroovyInvocationBuilder builder = GroovyUnitTest.invocationBuilder()
 
   @Delegate
-  Invocation invocation
+  HandlingResult invocation
 
   void invoke(@DelegatesTo(Context) Closure handler) {
     invocation = builder.invoke(groovyHandler(handler))

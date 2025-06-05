@@ -24,7 +24,7 @@ import ratpack.groovy.test.handling.GroovyInvocationBuilder;
 import ratpack.groovy.test.handling.internal.DefaultGroovyInvocationBuilder;
 import ratpack.handling.Handler;
 import ratpack.test.UnitTest;
-import ratpack.test.handling.Invocation;
+import ratpack.test.handling.HandlingResult;
 import ratpack.test.handling.InvocationBuilder;
 import ratpack.test.handling.InvocationTimeoutException;
 
@@ -65,7 +65,7 @@ public abstract class GroovyUnitTest {
    * @return The result of the invocation
    * @throws InvocationTimeoutException if the handler takes more than {@link InvocationBuilder#timeout(int)} seconds to send a response or call {@code next()} on the context
    */
-  public static Invocation invoke(Handler handler, @DelegatesTo(GroovyInvocationBuilder.class) final Closure<?> closure) throws InvocationTimeoutException {
+  public static HandlingResult invoke(Handler handler, @DelegatesTo(GroovyInvocationBuilder.class) final Closure<?> closure) throws InvocationTimeoutException {
     return UnitTest.invoke(handler, new Action<InvocationBuilder>() {
       @Override
       public void execute(InvocationBuilder builder) throws Exception {

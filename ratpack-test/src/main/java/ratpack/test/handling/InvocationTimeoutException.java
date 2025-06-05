@@ -20,7 +20,7 @@ public class InvocationTimeoutException extends RuntimeException {
 
   private static final long serialVersionUID = 0;
 
-  public InvocationTimeoutException(Invocation invocation, int timeout) {
+  public InvocationTimeoutException(HandlingResult invocation, int timeout) {
     // need to ensure invocation has a good toString()
     super(String.format("handler took more than %s seconds to delegate to the next handler or send a response (result: %s)", timeout, invocation));
   }

@@ -41,7 +41,7 @@ import ratpack.registry.Registries;
 import ratpack.registry.Registry;
 import ratpack.render.internal.RenderController;
 import ratpack.server.BindAddress;
-import ratpack.test.handling.Invocation;
+import ratpack.test.handling.HandlingResult;
 import ratpack.test.handling.InvocationTimeoutException;
 
 import java.nio.file.Path;
@@ -51,7 +51,7 @@ import java.util.concurrent.TimeUnit;
 
 import static ratpack.util.ExceptionUtils.uncheck;
 
-public class DefaultInvocation implements Invocation {
+public class DefaultInvocation implements HandlingResult {
 
   private Exception exception;
   private Headers headers;

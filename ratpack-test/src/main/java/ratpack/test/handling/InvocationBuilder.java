@@ -31,7 +31,7 @@ import java.util.Map;
  */
 public interface InvocationBuilder {
 
-  Invocation invoke(Handler handler) throws InvocationTimeoutException;
+  HandlingResult invoke(Handler handler) throws InvocationTimeoutException;
 
   InvocationBuilder header(String name, String value);
 

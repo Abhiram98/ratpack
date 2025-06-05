@@ -36,7 +36,7 @@ import ratpack.registry.Registries;
 import ratpack.registry.Registry;
 import ratpack.registry.RegistryBuilder;
 import ratpack.registry.RegistrySpec;
-import ratpack.test.handling.Invocation;
+import ratpack.test.handling.HandlingResult;
 import ratpack.test.handling.InvocationBuilder;
 import ratpack.test.handling.InvocationTimeoutException;
 
@@ -75,7 +75,7 @@ public class DefaultInvocationBuilder implements InvocationBuilder {
    * @throws ratpack.test.handling.InvocationTimeoutException if the handler takes more than {@link #timeout(int)} seconds to send a response or call {@code next()} on the context
    */
   @Override
-  public Invocation invoke(Handler handler) throws InvocationTimeoutException {
+  public HandlingResult invoke(Handler handler) throws InvocationTimeoutException {
     Request request = new DefaultRequest(requestHeaders, method, uri, requestBody);
 
     Registry registry = registryBuilder.build();

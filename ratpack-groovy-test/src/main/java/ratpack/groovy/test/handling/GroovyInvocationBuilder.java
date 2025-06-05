@@ -23,7 +23,7 @@ import ratpack.handling.Handler;
 import ratpack.launch.LaunchConfigBuilder;
 import ratpack.registry.RegistryBuilder;
 import ratpack.registry.RegistrySpec;
-import ratpack.test.handling.Invocation;
+import ratpack.test.handling.HandlingResult;
 import ratpack.test.handling.InvocationBuilder;
 import ratpack.test.handling.InvocationTimeoutException;
 
@@ -35,7 +35,7 @@ public interface GroovyInvocationBuilder extends InvocationBuilder {
   GroovyInvocationBuilder registry(@DelegatesTo(value = RegistryBuilder.class, strategy = Closure.DELEGATE_FIRST) Closure<?> closure);
 
   @Override
-  Invocation invoke(Handler handler) throws InvocationTimeoutException;
+  HandlingResult invoke(Handler handler) throws InvocationTimeoutException;
 
   @Override
   GroovyInvocationBuilder header(String name, String value);
