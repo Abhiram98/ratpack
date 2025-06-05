@@ -32,10 +32,10 @@ public class SafeFulfiller<T> implements Fulfiller<T> {
 
   private final Fulfiller<? super T> delegate;
   private final AtomicBoolean fulfilled = new AtomicBoolean();
-  private final ExecutionBacking executionBacking;
+  private final ExecutionBacking streamHandle;
 
   public SafeFulfiller(ExecutionBacking executionBacking, Fulfiller<? super T> delegate) {
-    this.executionBacking = executionBacking;
+    this.streamHandle = executionBacking;
     this.delegate = delegate;
   }
 
@@ -64,7 +64,7 @@ public class SafeFulfiller<T> implements Fulfiller<T> {
       return;
     }
 
-    executionBacking.join(e -> delegate.error(throwable));
+    streamHandle.join(e -> delegate.error(throwable));
   }
 
   @Override
@@ -74,6 +74,6 @@ public class SafeFulfiller<T> implements Fulfiller<T> {
       return;
     }
 
-    executionBacking.join(e -> delegate.success(value));
+    streamHandle.join(e -> delegate.success(value));
   }
 }
