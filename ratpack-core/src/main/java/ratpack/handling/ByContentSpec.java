@@ -35,10 +35,10 @@ public interface ByContentSpec {
    * This only supports fully-specified content types (no "*" wildcards).
    *
    * @param mimeType The MIME type to register for
-   * @param handler The handler to invoke if the content type matches
+   * @param block The handler to invoke if the content type matches
    * @return this
    */
-  ByContentSpec type(String mimeType, NoArgAction handler);
+  ByContentSpec type(String mimeType, NoArgAction block);
 
   /**
    * Specifies that the given handler should be used if the client wants content of the given MIME type.
