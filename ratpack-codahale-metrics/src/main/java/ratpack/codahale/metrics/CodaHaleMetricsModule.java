@@ -331,7 +331,7 @@ public class CodaHaleMetricsModule extends ConfigurableModule<CodaHaleMetricsMod
 
     public static class Jmx {
       private boolean enabled = true;
-      private String filter;
+      private String includeFilter;
 
       /**
        * The state of the JMX publisher.
@@ -356,7 +356,7 @@ public class CodaHaleMetricsModule extends ConfigurableModule<CodaHaleMetricsMod
        * @return
        */
       public String getFilter() {
-        return filter;
+        return includeFilter;
       }
 
       /**
@@ -364,7 +364,7 @@ public class CodaHaleMetricsModule extends ConfigurableModule<CodaHaleMetricsMod
        * @param filter the regular expression to match on.
        */
       public Jmx filter(String filter) {
-        this.filter = filter;
+        this.includeFilter = filter;
         return this;
       }
     }
