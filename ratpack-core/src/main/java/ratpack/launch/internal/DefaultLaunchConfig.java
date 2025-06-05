@@ -24,7 +24,7 @@ import io.netty.buffer.ByteBufAllocator;
 import io.netty.channel.EventLoopGroup;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.util.concurrent.DefaultThreadFactory;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.exec.internal.Background;
 import ratpack.exec.internal.DefaultBackground;
 import ratpack.exec.internal.DefaultForeground;
@@ -50,7 +50,7 @@ public class DefaultLaunchConfig implements LaunchConfig {
   private final boolean reloadable;
   private final int threads;
   private final Background background;
-  private final Foreground foreground;
+  private final ExecController foreground;
   private final ByteBufAllocator byteBufAllocator;
   private final URI publicAddress;
   private final ImmutableList<String> indexFiles;
@@ -122,7 +122,7 @@ public class DefaultLaunchConfig implements LaunchConfig {
   }
 
   @Override
-  public Foreground getForeground() {
+  public ExecController getForeground() {
     return foreground;
   }
 

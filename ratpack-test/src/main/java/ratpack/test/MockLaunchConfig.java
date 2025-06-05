@@ -20,7 +20,7 @@ import io.netty.buffer.ByteBufAllocator;
 import ratpack.api.Nullable;
 import ratpack.file.FileSystemBinding;
 import ratpack.exec.internal.Background;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.launch.HandlerFactory;
 import ratpack.launch.LaunchConfig;
 
@@ -117,7 +117,7 @@ public class MockLaunchConfig implements LaunchConfig {
    * @return n/a.
    */
   @Override
-  public Foreground getForeground() {
+  public ExecController getForeground() {
     return null;
   }
 

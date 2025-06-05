@@ -21,7 +21,7 @@ import com.google.common.util.concurrent.MoreExecutors;
 import io.netty.channel.EventLoopGroup;
 import ratpack.exec.ExecContext;
 import ratpack.exec.ExecInterceptor;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.exec.NoBoundContextException;
 import ratpack.func.Action;
 import ratpack.handling.Context;
@@ -31,7 +31,7 @@ import ratpack.util.ExceptionUtils;
 
 import java.util.List;
 
-public class DefaultForeground implements Foreground {
+public class DefaultForeground implements ExecController {
 
   private final ThreadLocal<ExecContext.Supplier> contextSupplierThreadLocal = new ThreadLocal<>();
   private final ThreadLocal<Runnable> onExecFinish = new ThreadLocal<>();

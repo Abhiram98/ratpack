@@ -16,7 +16,7 @@
 
 package ratpack.handling
 
-import ratpack.exec.Foreground
+import ratpack.exec.ExecController
 import ratpack.test.internal.RatpackGroovyDslSpec
 
 class ForegroundSpec extends RatpackGroovyDslSpec {
@@ -27,7 +27,7 @@ class ForegroundSpec extends RatpackGroovyDslSpec {
 
   def "can use context provider"() {
     when:
-    Foreground foreground = null
+    ExecController foreground = null
 
     handlers {
       handler {

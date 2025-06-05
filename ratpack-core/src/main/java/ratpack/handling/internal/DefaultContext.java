@@ -21,8 +21,8 @@ import ratpack.error.ClientErrorHandler;
 import ratpack.error.ServerErrorHandler;
 import ratpack.event.internal.EventRegistry;
 import ratpack.exec.ExecContext;
+import ratpack.exec.ExecController;
 import ratpack.exec.ExecInterceptor;
-import ratpack.exec.Foreground;
 import ratpack.exec.internal.AbstractExecContext;
 import ratpack.file.FileSystemBinding;
 import ratpack.func.Action;
@@ -289,7 +289,7 @@ public class DefaultContext extends AbstractExecContext implements Context {
   }
 
   @Override
-  public Foreground getForeground() {
+  public ExecController getForeground() {
     return requestConstants.applicationConstants.launchConfig.getForeground();
   }
 
