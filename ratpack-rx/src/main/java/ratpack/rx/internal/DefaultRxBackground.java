@@ -59,18 +59,18 @@ public class DefaultRxBackground implements RxBackground {
   }
 
   private class OnSubscribe<T, S> implements Observable.OnSubscribe<S> {
-    private final Callable<T> callable;
+    private final Callable<T> promise;
     private final Action2<T, Subscriber<? super S>> emitter;
 
     public OnSubscribe(Callable<T> callable, Action2<T, Subscriber<? super S>> emitter) {
-      this.callable = callable;
+      this.promise = callable;
       this.emitter = emitter;
     }
 
     @Override
     public void call(final Subscriber<? super S> subscriber) {
       try {
-        background.exec(callable)
+        background.exec(promise)
           .onError(new Action<Throwable>() {
             @Override
             public void execute(Throwable throwable) throws Exception {
