@@ -26,5 +26,5 @@ public interface ByMethodChain {
   
   ByMethodChain named(String methodName, Runnable runnable);
   
-  void call();
+  void send();
 }

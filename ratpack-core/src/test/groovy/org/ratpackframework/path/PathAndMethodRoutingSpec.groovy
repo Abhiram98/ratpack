@@ -42,7 +42,7 @@ class PathAndMethodRoutingSpec extends DefaultRatpackSpec {
             response.send("$prefix: get")
           }.post {
             response.send("$prefix: post")
-          }.call()
+          }.send()
         }
       }
     }
