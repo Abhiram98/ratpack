@@ -22,13 +22,13 @@ import java.time.Duration;
 
 public class DefaultSessionIdCookieConfig implements SessionIdCookieConfig {
 
-  private Duration expiresDuration;
+  private Duration expires;
   private String domain;
   private String path;
 
   @Override
   public Duration getExpiresDuration() {
-    return expiresDuration;
+    return expires;
   }
 
   @Override
@@ -43,7 +43,7 @@ public class DefaultSessionIdCookieConfig implements SessionIdCookieConfig {
 
   @Override
   public void setExpiresDuration(Duration expiresDuration) {
-    this.expiresDuration = expiresDuration;
+    this.expires = expiresDuration;
   }
 
   @Override
@@ -58,7 +58,7 @@ public class DefaultSessionIdCookieConfig implements SessionIdCookieConfig {
 
   @Override
   public SessionIdCookieConfig expiresDuration(Duration expiresDuration) {
-    this.expiresDuration = expiresDuration;
+    this.expires = expiresDuration;
     return this;
   }
 
