@@ -133,9 +133,9 @@ public class ReloadableFileBackedFactory<T> implements Factory<T> {
     lock.lock();
     try {
       FileTime lastModifiedTime = Files.getLastModifiedTime(file);
-      ByteBuf bytes = IoUtils.read(UnpooledByteBufAllocator.DEFAULT, file);
+      ByteBuf content = IoUtils.read(UnpooledByteBufAllocator.DEFAULT, file);
 
-      if (lastModifiedTime.equals(lastModifiedHolder.get()) && bytes.equals(contentHolder.get())) {
+      if (lastModifiedTime.equals(lastModifiedHolder.get()) && content.equals(contentHolder.get())) {
         return;
       }
 
@@ -143,10 +143,10 @@ public class ReloadableFileBackedFactory<T> implements Factory<T> {
       if (previous != null) {
         releaser.release(previous);
       }
-      delegateHolder.set(producer.produce(file, bytes));
+      delegateHolder.set(producer.produce(file, content));
 
       this.lastModifiedHolder.set(lastModifiedTime);
-      this.contentHolder.set(bytes);
+      this.contentHolder.set(content);
     } finally {
       lock.unlock();
     }
