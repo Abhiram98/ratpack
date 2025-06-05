@@ -18,11 +18,11 @@ package org.ratpackframework.handling.internal;
 
 import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
-import org.ratpackframework.handling.Routing;
+import org.ratpackframework.handling.ChainBuilder;
 
 import java.util.List;
 
-public class DefaultRouting implements Routing {
+public class DefaultRouting implements ChainBuilder {
 
   private final Exchange exchange;
   private final List<Handler> handlers;

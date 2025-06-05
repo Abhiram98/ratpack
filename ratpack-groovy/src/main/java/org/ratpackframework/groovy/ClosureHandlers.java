@@ -18,10 +18,10 @@ package org.ratpackframework.groovy;
 
 import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
+import org.ratpackframework.handling.ChainBuilder;
 import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.handling.Handlers;
-import org.ratpackframework.handling.Routing;
 import org.ratpackframework.util.Action;
 
 import java.util.Arrays;
@@ -37,27 +37,27 @@ public abstract class ClosureHandlers {
     };
   }
 
-  public static Handler context(final Object context, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) final Closure<?> routes) {
+  public static Handler context(final Object context, @DelegatesTo(value = ChainBuilder.class, strategy = Closure.DELEGATE_FIRST) final Closure<?> routes) {
     return Handlers.context(context, routes(routes));
   }
 
-  private static Action<Routing> routes(@DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routes) {
-    return Closures.action(Routing.class, routes);
+  private static Action<ChainBuilder> routes(@DelegatesTo(value = ChainBuilder.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routes) {
+    return Closures.action(ChainBuilder.class, routes);
   }
 
-  public static Handler fsContext(String path, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
+  public static Handler fsContext(String path, @DelegatesTo(value = ChainBuilder.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
     return Handlers.fsContext(path, routes(routing));
   }
 
-  public static Handler path(String path, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
+  public static Handler path(String path, @DelegatesTo(value = ChainBuilder.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
     return Handlers.path(path, routes(routing));
   }
 
-  public static Handler exactPath(String path, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
+  public static Handler exactPath(String path, @DelegatesTo(value = ChainBuilder.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
     return Handlers.exactPath(path, routes(routing));
   }
 
-  public static Handler method(Collection<String> methods, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
+  public static Handler method(Collection<String> methods, @DelegatesTo(value = ChainBuilder.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
     return Handlers.method(methods, routes(routing));
   }
 
