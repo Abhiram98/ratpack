@@ -104,7 +104,7 @@ public class HikariModule extends AbstractModule {
   private final static String DEFAULT_MIN_POOL_SIZE = "10";
   private final static String DEFAULT_MAX_POOL_SIZE = "60";
 
-  private Integer minimumPoolSize;
+  private Integer minimumIdleSize;
   private Integer maximumPoolSize;
   private String dataSourceClassName;
   private Map<String, String> dataSourceProperties;
@@ -120,7 +120,7 @@ public class HikariModule extends AbstractModule {
   public HikariModule(Map<String, String> dataSourceProperties, String dataSourceClassName, Integer minimumPoolSize, Integer maximumPoolSize) {
     this.dataSourceProperties =dataSourceProperties;
     this.dataSourceClassName = dataSourceClassName;
-    this.minimumPoolSize = minimumPoolSize;
+    this.minimumIdleSize = minimumPoolSize;
     this.maximumPoolSize = maximumPoolSize;
   }
 
@@ -132,7 +132,7 @@ public class HikariModule extends AbstractModule {
   @Singleton
   public HikariConfig hikariConfig(LaunchConfig launchConfig) {
     int maxSize = maximumPoolSize == null ? Integer.parseInt(launchConfig.getOther("hikari.maximumPoolSize", DEFAULT_MAX_POOL_SIZE)) : maximumPoolSize;
-    int minSize = minimumPoolSize == null ? Integer.parseInt(launchConfig.getOther("hikari.minimumPoolSize", DEFAULT_MIN_POOL_SIZE)) : minimumPoolSize;
+    int minSize = minimumIdleSize == null ? Integer.parseInt(launchConfig.getOther("hikari.minimumPoolSize", DEFAULT_MIN_POOL_SIZE)) : minimumIdleSize;
     String className = dataSourceClassName == null ? launchConfig.getOther("hikari.dataSourceClassName", null) : dataSourceClassName;
 
     Properties properties = new Properties();
