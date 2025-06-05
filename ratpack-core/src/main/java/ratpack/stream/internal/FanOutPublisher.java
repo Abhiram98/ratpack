@@ -25,15 +25,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class FanOutPublisher<T> implements Publisher<T> {
 
-  private final Publisher<Collection<T>> upstreamIterablePublisher;
+  private final Publisher<Collection<T>> upstream;
 
   public FanOutPublisher(Publisher<Collection<T>> publisher) {
-    this.upstreamIterablePublisher = publisher;
+    this.upstream = publisher;
   }
 
   @Override
   public void subscribe(final Subscriber<? super T> subscriber) {
-    upstreamIterablePublisher.subscribe(new Subscriber<Iterable<T>>() {
+    upstream.subscribe(new Subscriber<Iterable<T>>() {
 
       private Subscription subscription;
       private final AtomicBoolean done = new AtomicBoolean();
