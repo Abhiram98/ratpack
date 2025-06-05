@@ -86,10 +86,10 @@ public final class Overrides implements Registry {
 
   private static final FastThreadLocal<Deque<Registry>> OVERRIDES = new FastThreadLocal<>();
 
-  private final Registry delegate;
+  private final Registry overrides;
 
   private Overrides(Registry delegate) {
-    this.delegate = delegate;
+    this.overrides = delegate;
   }
 
   /**
@@ -168,7 +168,7 @@ public final class Overrides implements Registry {
    */
   @Override
   public <O> Optional<O> maybeGet(TypeToken<O> type) {
-    return delegate.maybeGet(type);
+    return overrides.maybeGet(type);
   }
 
   /**
@@ -176,6 +176,6 @@ public final class Overrides implements Registry {
    */
   @Override
   public <O> Iterable<? extends O> getAll(TypeToken<O> type) {
-    return delegate.getAll(type);
+    return overrides.getAll(type);
   }
 }
