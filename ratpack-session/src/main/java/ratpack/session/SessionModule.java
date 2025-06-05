@@ -171,8 +171,8 @@ public class SessionModule extends ConfigurableModule<SessionIdCookieConfig> {
 
   @Provides
   @ExecutionScoped
-  Session sessionAdapter(SessionId sessionId, SessionStore store, SessionStatus sessionStatus, ByteBufAllocator bufferAllocator, SessionSerializer defaultSerializer, JavaSessionSerializer javaSerializer) {
-    return new DefaultSession(sessionId, bufferAllocator, store, sessionStatus, defaultSerializer, javaSerializer);
+  Session sessionAdapter(SessionId sessionId, SessionStore store, SessionStatus response, ByteBufAllocator bufferAllocator, SessionSerializer defaultSerializer, JavaSessionSerializer javaSerializer) {
+    return new DefaultSession(sessionId, bufferAllocator, store, response, defaultSerializer, javaSerializer);
   }
 
 }
