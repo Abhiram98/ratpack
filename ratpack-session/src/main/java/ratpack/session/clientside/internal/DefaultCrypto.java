@@ -46,15 +46,15 @@ public class DefaultCrypto implements Crypto {
       cipher.init(Cipher.ENCRYPT_MODE, secretKeySpec);
 
       int blockSize = cipher.getBlockSize();
-      int messageSize = message.readableBytes();
-      int encMessageSize = cipher.getOutputSize(messageSize);
+      int messageLength = message.readableBytes();
+      int encMessageSize = cipher.getOutputSize(messageLength);
 
       ByteBuf paddedMessage = null;
-      if (messageSize == encMessageSize && (encMessageSize % blockSize) != 0) {
-        int paddedMessageSize = messageSize + blockSize - (messageSize % blockSize);
+      if (messageLength == encMessageSize && (encMessageSize % blockSize) != 0) {
+        int paddedMessageSize = messageLength + blockSize - (messageLength % blockSize);
         paddedMessage = Unpooled.wrappedBuffer(new byte[paddedMessageSize]);
         paddedMessage.setZero(0, paddedMessageSize);
-        paddedMessage.setBytes(0, message, messageSize);
+        paddedMessage.setBytes(0, message, messageLength);
         encMessageSize = cipher.getOutputSize(paddedMessageSize);
       }
 
