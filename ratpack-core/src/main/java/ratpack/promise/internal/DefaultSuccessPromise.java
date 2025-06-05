@@ -24,13 +24,13 @@ import ratpack.promise.SuccessPromise;
 
 public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
 
-  private final ContextStorage contextStorage;
+  private final ContextStorage context;
   private final Action<? super Fulfiller<T>> action;
   private final Action<? super Throwable> operationErrorHandler;
   private final Action<? super Throwable> globalErrorHandler;
 
   public DefaultSuccessPromise(ContextStorage contextStorage, Action<? super Fulfiller<T>> action, Action<? super Throwable> globalErrorHandler, Action<? super Throwable> operationErrorHandler) {
-    this.contextStorage = contextStorage;
+    this.context = contextStorage;
     this.action = action;
     this.operationErrorHandler = operationErrorHandler;
     this.globalErrorHandler = globalErrorHandler;
@@ -42,15 +42,15 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
 
   @Override
   public void then(final Action<? super T> then) throws Exception {
-    final Context context = contextStorage.get();
+    final Context context = this.context.get();
 
     action.execute(new Fulfiller<T>() {
       @Override
       public void error(Throwable throwable) {
-        boolean contextStorageBound = contextStorage.get() != null;
+        boolean contextStorageBound = DefaultSuccessPromise.this.context.get() != null;
         try {
           if (!contextStorageBound) {
-            contextStorage.set(context);
+            DefaultSuccessPromise.this.context.set(context);
           }
           operationErrorHandler.execute(throwable);
         } catch (Throwable e) {
@@ -65,16 +65,16 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
           }
         } finally {
           if (!contextStorageBound) {
-            contextStorage.remove();
+            DefaultSuccessPromise.this.context.remove();
           }
         }
       }
 
       @Override
       public void success(T value) {
-        boolean contextStorageBound = contextStorage.get() != null;
+        boolean contextStorageBound = DefaultSuccessPromise.this.context.get() != null;
         if (!contextStorageBound) {
-          contextStorage.set(context);
+          DefaultSuccessPromise.this.context.set(context);
         }
         try {
           then.execute(value);
@@ -86,7 +86,7 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
           }
         } finally {
           if (!contextStorageBound) {
-            contextStorage.remove();
+            DefaultSuccessPromise.this.context.remove();
           }
         }
       }
