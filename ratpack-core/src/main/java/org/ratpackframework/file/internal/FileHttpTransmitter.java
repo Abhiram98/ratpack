@@ -47,11 +47,11 @@ public class FileHttpTransmitter {
 
   public static class FileServingInfo {
     public final long length;
-    public final RandomAccessFile randomAccessFile;
+    public final RandomAccessFile fileInputStream;
 
     public FileServingInfo(long length, RandomAccessFile randomAccessFile) {
       this.length = length;
-      this.randomAccessFile = randomAccessFile;
+      this.fileInputStream = randomAccessFile;
     }
   }
 
@@ -74,7 +74,7 @@ public class FileHttpTransmitter {
 
   public void transmit(final FileServingInfo fileServingInfo) {
     long length = fileServingInfo.length;
-    final RandomAccessFile randomAccessFile = fileServingInfo.randomAccessFile;
+    final RandomAccessFile randomAccessFile = fileServingInfo.fileInputStream;
 
     response.headers().set(HttpHeaders.Names.CONTENT_LENGTH, length);
 
