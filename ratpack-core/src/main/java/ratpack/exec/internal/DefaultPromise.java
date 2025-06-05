@@ -27,16 +27,16 @@ import static ratpack.util.ExceptionUtils.toException;
 
 public class DefaultPromise<T> implements Promise<T> {
   private final Action<? super Fulfiller<T>> fulfillment;
-  private final Factory<Execution> execution;
+  private final Factory<Execution> executionProvider;
 
   public DefaultPromise(Factory<Execution> execution, Action<? super Fulfiller<T>> fulfillment) {
-    this.execution = execution;
+    this.executionProvider = execution;
     this.fulfillment = fulfillment;
   }
 
   @Override
   public SuccessPromise<T> onError(final Action<? super Throwable> errorHandler) {
-    return new DefaultSuccessPromise<>(execution, fulfillment, errorHandler);
+    return new DefaultSuccessPromise<>(executionProvider, fulfillment, errorHandler);
   }
 
   @Override
