@@ -862,7 +862,7 @@ public interface Chain {
     return all(Handlers.when(test, chain(action)));
   }
 
-  default Chain when(Predicate<? super Context> test, Action<? super Chain> ifAction, Action<? super Chain> elseAction) throws Exception {
+  default Chain whenOrElse(Predicate<? super Context> test, Action<? super Chain> ifAction, Action<? super Chain> elseAction) throws Exception {
     return all(Handlers.when(test, chain(ifAction), chain(elseAction)));
   }
 
@@ -1015,7 +1015,7 @@ public interface Chain {
   /**
    * Invokes the given handler only if the predicate passes.
    * <p>
-   * This method differs from {@link #when when()} in that it does not insert the handler;
+   * This method differs from {@link #whenOrElse when()} in that it does not insert the handler;
    * but directly calls its {@link Handler#handle(Context)} method.
    *
    * @param test the predicate
