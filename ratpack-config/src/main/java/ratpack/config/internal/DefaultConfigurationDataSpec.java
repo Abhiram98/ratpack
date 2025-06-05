@@ -44,7 +44,7 @@ import java.util.Properties;
 
 public class DefaultConfigurationDataSpec implements ConfigurationDataSpec {
   private final ImmutableList.Builder<ConfigurationSource> sources = ImmutableList.builder();
-  private final Environment environment;
+  private final Environment serverEnvironment;
   private final ObjectMapper objectMapper;
 
   public DefaultConfigurationDataSpec(Environment environment) {
@@ -52,7 +52,7 @@ public class DefaultConfigurationDataSpec implements ConfigurationDataSpec {
   }
 
   public DefaultConfigurationDataSpec(Environment environment, ObjectMapper objectMapper) {
-    this.environment = environment;
+    this.serverEnvironment = environment;
     this.objectMapper = objectMapper;
   }
 
@@ -79,25 +79,25 @@ public class DefaultConfigurationDataSpec implements ConfigurationDataSpec {
 
   @Override
   public ConfigurationDataSpec env() {
-    add(new EnvironmentConfigurationSource(environment));
+    add(new EnvironmentConfigurationSource(serverEnvironment));
     return this;
   }
 
   @Override
   public ConfigurationDataSpec env(String prefix) {
-    add(new EnvironmentConfigurationSource(environment, prefix));
+    add(new EnvironmentConfigurationSource(serverEnvironment, prefix));
     return this;
   }
 
   @Override
   public ConfigurationDataSpec env(String prefix, Function<String, String> mapFunc) {
-    add(new EnvironmentConfigurationSource(environment, prefix, mapFunc));
+    add(new EnvironmentConfigurationSource(serverEnvironment, prefix, mapFunc));
     return this;
   }
 
   @Override
   public ConfigurationDataSpec env(EnvironmentParser environmentParser) {
-    add(new EnvironmentConfigurationSource(environment, environmentParser));
+    add(new EnvironmentConfigurationSource(serverEnvironment, environmentParser));
     return this;
   }
 
