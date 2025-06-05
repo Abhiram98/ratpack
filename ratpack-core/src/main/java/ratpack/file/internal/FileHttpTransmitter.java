@@ -23,6 +23,6 @@ import java.nio.file.attribute.BasicFileAttributes;
 
 public interface FileHttpTransmitter {
 
-  void transmit(Background background, BasicFileAttributes basicFileAttributes, Path file) throws Exception;
+  void transmit(Background execContext, BasicFileAttributes basicFileAttributes, Path file) throws Exception;
 
 }
