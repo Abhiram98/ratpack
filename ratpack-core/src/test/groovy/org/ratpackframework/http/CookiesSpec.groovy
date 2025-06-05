@@ -30,12 +30,12 @@ class CookiesSpec extends RatpackGroovyDslSpec {
 
         get("set/:name/:value") {
           response.cookie(pathTokens.name, pathTokens.value)
-          response.send()
+          response.build()
         }
 
         get("clear/:name") {
           response.expireCookie(pathTokens.name)
-          response.send()
+          response.build()
         }
       }
     }

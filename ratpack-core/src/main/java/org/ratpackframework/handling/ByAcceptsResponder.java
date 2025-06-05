@@ -68,9 +68,9 @@ package org.ratpackframework.handling;
  * }
  * </pre>
  * <p>
- * You <b>must</b> call the {@link #send()} method to finalise the responder. Otherwise, nothing will happen.
+ * You <b>must</b> call the {@link #build()} method to finalise the responder. Otherwise, nothing will happen.
  * <p>
- * If there is no action registered with the responder before {@link #send()} is called, or the client does not accept any
+ * If there is no action registered with the responder before {@link #build()} is called, or the client does not accept any
  * of the given types, a {@code 406} will be issued to the {@link org.ratpackframework.handling.Exchange#clientError(int)}
  * that the responder is associated with.
  * <p>
@@ -91,6 +91,6 @@ public interface ByAcceptsResponder {
   /**
    * Finalizes this responder, invoking the appropriate registered runnable.
    */
-  void send();
+  void build();
 
 }

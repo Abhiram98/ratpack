@@ -95,7 +95,7 @@ class BasicGroovyDslSpec extends RatpackGroovyDslSpec {
             response.send("$prefix: get")
           }.post {
             response.send("$prefix: post")
-          }.send()
+          }.build()
         }
       }
     }

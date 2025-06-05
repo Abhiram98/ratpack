@@ -32,10 +32,10 @@ class ContentNegotiationSpec extends RatpackGroovyDslSpec {
           type("text/html") {
             response.send "html"
           }.
-          send()
+          build()
         }
         get("noneRegistered") {
-          accepts.send()
+          accepts.build()
         }
       }
     }

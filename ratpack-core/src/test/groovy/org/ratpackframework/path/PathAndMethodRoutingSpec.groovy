@@ -39,7 +39,7 @@ class PathAndMethodRoutingSpec extends DefaultRatpackSpec {
                 put {
                   response.send allPathTokens.collectEntries { [it.key.toUpperCase(), it.value.toUpperCase()] }.toString()
                 }.
-                send()
+                build()
           }
         }
       }
@@ -68,7 +68,7 @@ class PathAndMethodRoutingSpec extends DefaultRatpackSpec {
             response.send("$prefix: get")
           }.post {
             response.send("$prefix: post")
-          }.send()
+          }.build()
         }
       }
     }
