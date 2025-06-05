@@ -32,13 +32,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
 
-  private final Factory<Execution> executionFactory;
+  private final Factory<Execution> executionProvider;
   private final Action<? super Fulfiller<T>> action;
   private final Action<? super Throwable> errorHandler;
   private final static Logger LOGGER = LoggerFactory.getLogger(DefaultSuccessPromise.class);
 
   public DefaultSuccessPromise(Factory<Execution> executionFactory, Action<? super Fulfiller<T>> action, Action<? super Throwable> errorHandler) {
-    this.executionFactory = executionFactory;
+    this.executionProvider = executionFactory;
     this.action = action;
     this.errorHandler = errorHandler;
   }
@@ -46,7 +46,7 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
   @Override
   public void then(final Action<? super T> then) {
     try {
-      final Execution execution = executionFactory.create();
+      final Execution execution = executionProvider.create();
       execution.continueVia(new Runnable() {
 
         private final AtomicBoolean fulfilled = new AtomicBoolean();
