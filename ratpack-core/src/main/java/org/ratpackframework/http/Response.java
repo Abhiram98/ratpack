@@ -36,7 +36,7 @@ public interface Response {
 
   Status getStatus();
 
-  Response status(int status);
+  Response status(int code);
 
   Response status(int status, String message);
 
