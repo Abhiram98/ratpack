@@ -44,7 +44,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
   private final SessionId sessionId;
   private final ByteBufAllocator bufferAllocator;
   private final SessionStoreAdapter storeAdapter;
-  private final SessionStatus sessionStatus;
+  private final SessionStatus status;
   private final SessionValueSerializer defaultSerializer;
 
   boolean needsLoad = true;
@@ -64,7 +64,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
     this.sessionId = sessionId;
     this.bufferAllocator = bufferAllocator;
     this.storeAdapter = storeAdapter;
-    this.sessionStatus = sessionStatus;
+    this.status = sessionStatus;
     this.defaultSerializer = defaultSerializer;
   }
 
@@ -93,7 +93,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
         this.strings.putAll(deserializedData.strings);
         this.objects.clear();
         this.objects.putAll(deserializedData.objects);
-        sessionStatus.setDirty(false);
+        status.setDirty(false);
       } catch (Exception e) {
         throw Exceptions.uncheck(e);
       }
@@ -103,7 +103,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
 
   @Override
   public boolean isDirty() {
-    return sessionStatus.isDirty();
+    return status.isDirty();
   }
 
   private ByteBuf serialize() {
@@ -124,7 +124,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
   public Operation save() {
     return storeAdapter.store(sessionId, bufferAllocator, serialize())
       .next(() -> {
-        sessionStatus.setDirty(false);
+        status.setDirty(false);
       });
   }
 
@@ -138,7 +138,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
   }
 
   private void markDirty() {
-    sessionStatus.setDirty(true);
+    status.setDirty(true);
   }
 
   private class Sync implements SyncSession {
