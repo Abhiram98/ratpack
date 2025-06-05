@@ -111,7 +111,7 @@ public abstract class Handlers {
    * @return A handler
    */
   public static <T> Handler service(T object, List<Handler> handlers) {
-    return new ServiceInsertingHandler(object, ImmutableList.copyOf(handlers));
+    return new RegisteringHandler(object, ImmutableList.copyOf(handlers));
   }
 
   /**
@@ -124,7 +124,7 @@ public abstract class Handlers {
    * @return A handler
    */
   public static <T> Handler service(Class<? super T> type, T object, List<Handler> handlers) {
-    return new ServiceInsertingHandler(type, object, ImmutableList.copyOf(handlers));
+    return new RegisteringHandler(type, object, ImmutableList.copyOf(handlers));
   }
 
   /**
