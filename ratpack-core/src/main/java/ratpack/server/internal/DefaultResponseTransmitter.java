@@ -62,7 +62,7 @@ public class DefaultResponseTransmitter implements ResponseTransmitter {
   private final Channel channel;
   private final Request ratpackRequest;
   private final HttpHeaders responseHeaders;
-  private final RequestBodyAccumulator requestBodyAccumulator;
+  private final RequestBodyAccumulator requestBody;
   private final boolean isSsl;
 
   private List<Action<? super RequestOutcome>> outcomeListeners;
@@ -77,7 +77,7 @@ public class DefaultResponseTransmitter implements ResponseTransmitter {
     this.channel = channel;
     this.ratpackRequest = ratpackRequest;
     this.responseHeaders = responseHeaders;
-    this.requestBodyAccumulator = requestBodyAccumulator;
+    this.requestBody = requestBodyAccumulator;
     this.isKeepAlive = HttpUtil.isKeepAlive(nettyRequest);
     this.isSsl = channel.pipeline().get(SslHandler.class) != null;
   }
@@ -87,7 +87,7 @@ public class DefaultResponseTransmitter implements ResponseTransmitter {
     if (transmitted.compareAndSet(false, true)) {
       stopTime = Instant.now();
 
-      if (requestBodyAccumulator != null && !requestBodyAccumulator.isComplete()) {
+      if (requestBody != null && !requestBody.isComplete()) {
         responseHeaders.set(HttpHeaderNames.CONNECTION, HttpHeaderValues.CLOSE);
         isKeepAlive = false;
       } else if (responseHeaders.contains(HttpHeaderNames.CONNECTION, HttpHeaderValues.CLOSE, true)) {
