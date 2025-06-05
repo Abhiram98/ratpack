@@ -79,7 +79,7 @@ import java.util.List;
  * The created configuration data instance should be added to the server registry (as in the above example).
  * This enables automatically reloading the configuration when it changes.
  *
- * @see ConfigDataSpec
+ * @see ConfigDataBuilder
  */
 public interface ConfigData extends ReloadInformant, Service {
 
@@ -88,7 +88,7 @@ public interface ConfigData extends ReloadInformant, Service {
    *
    * @return the new configuration data spec
    */
-  static ConfigDataSpec of() {
+  static ConfigDataBuilder of() {
     return new DefaultConfigDataSpec(ServerEnvironment.env());
   }
 
@@ -96,14 +96,14 @@ public interface ConfigData extends ReloadInformant, Service {
    * Begins building a new application configuration using a default object mapper, from the given definition.
    * <p>
    * The action argument effectively serves as the definition of the config data.
-   * It receives a mutable config data builder style object, a {@link ConfigDataSpec}.
+   * It receives a mutable config data builder style object, a {@link ConfigDataBuilder}.
    *
    * @param definition the config data definition
    * @return a config data
    * @throws Exception any thrown by building the config data
-   * @see ConfigDataSpec
+   * @see ConfigDataBuilder
    */
-  static ConfigData of(Action<? super ConfigDataSpec> definition) throws Exception {
+  static ConfigData of(Action<? super ConfigDataBuilder> definition) throws Exception {
     return definition.with(of()).build();
   }
 
@@ -113,7 +113,7 @@ public interface ConfigData extends ReloadInformant, Service {
    * @param modules the Jackson modules to register with a default object mapper
    * @return the new configuration data spec
    */
-  static ConfigDataSpec of(Module... modules) {
+  static ConfigDataBuilder of(Module... modules) {
     return new DefaultConfigDataSpec(ServerEnvironment.env(), modules);
   }
 
@@ -124,9 +124,9 @@ public interface ConfigData extends ReloadInformant, Service {
    * @param definition the config data definition
    * @return a config data
    * @throws Exception any thrown by building the config data
-   * @see ConfigDataSpec
+   * @see ConfigDataBuilder
    */
-  static ConfigData of(List<Module> modules, Action<? super ConfigDataSpec> definition) throws Exception {
+  static ConfigData of(List<Module> modules, Action<? super ConfigDataBuilder> definition) throws Exception {
     return definition.with(of(modules.toArray(new Module[modules.size()]))).build();
   }
 
@@ -136,7 +136,7 @@ public interface ConfigData extends ReloadInformant, Service {
    * @param objectMapper the object mapper to use for configuration purposes
    * @return the new configuration data spec
    */
-  static ConfigDataSpec of(ObjectMapper objectMapper) {
+  static ConfigDataBuilder of(ObjectMapper objectMapper) {
     return new DefaultConfigDataSpec(ServerEnvironment.env(), objectMapper);
   }
 
@@ -148,7 +148,7 @@ public interface ConfigData extends ReloadInformant, Service {
    * @return a config data
    * @throws Exception any thrown by building the config data
    */
-  static ConfigData of(ObjectMapper objectMapper, Action<? super ConfigDataSpec> definition) throws Exception {
+  static ConfigData of(ObjectMapper objectMapper, Action<? super ConfigDataBuilder> definition) throws Exception {
     return definition.with(of(objectMapper)).build();
   }
 

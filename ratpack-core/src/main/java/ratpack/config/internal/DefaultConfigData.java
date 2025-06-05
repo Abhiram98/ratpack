@@ -21,7 +21,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TreeTraversingParser;
 import ratpack.config.ConfigData;
-import ratpack.config.ConfigDataSpec;
+import ratpack.config.ConfigDataBuilder;
 import ratpack.config.ConfigObject;
 import ratpack.registry.Registry;
 import ratpack.server.ServerConfig;
@@ -38,7 +38,7 @@ public class DefaultConfigData implements ConfigData {
   private final ConfigDataReloadInformant reloadInformant;
   private final ObjectNode emptyNode;
 
-  public DefaultConfigData(ConfigDataSpec configDataSpec) {
+  public DefaultConfigData(ConfigDataBuilder configDataSpec) {
     this.objectMapper = configDataSpec.getObjectMapper();
     ConfigDataLoader loader = new ConfigDataLoader(objectMapper, configDataSpec.getConfigSources());
     this.rootNode = loader.load();
