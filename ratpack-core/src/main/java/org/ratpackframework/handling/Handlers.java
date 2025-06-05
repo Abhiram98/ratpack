@@ -110,7 +110,7 @@ public abstract class Handlers {
    * @return A handler
    */
   public static <T> Handler context(T object, List<Handler> handlers) {
-    return new ContextInsertingHandler(object, ImmutableList.copyOf(handlers));
+    return new ServiceInsertingHandler(object, ImmutableList.copyOf(handlers));
   }
 
   /**
@@ -123,7 +123,7 @@ public abstract class Handlers {
    * @return A handler
    */
   public static <T> Handler context(Class<? super T> type, T object, List<Handler> handlers) {
-    return new ContextInsertingHandler(type, object, ImmutableList.copyOf(handlers));
+    return new ServiceInsertingHandler(type, object, ImmutableList.copyOf(handlers));
   }
 
   /**
