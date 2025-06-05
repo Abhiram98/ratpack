@@ -18,7 +18,7 @@ package org.ratpackframework.handler;
 
 import org.codehaus.groovy.runtime.StackTraceUtils;
 import org.ratpackframework.templating.CompiledTemplate;
-import org.ratpackframework.templating.TemplateCompiler;
+import org.ratpackframework.templating.TemplateRenderer;
 import org.vertx.java.core.AsyncResult;
 import org.vertx.java.core.AsyncResultHandler;
 import org.vertx.java.core.Handler;
@@ -29,9 +29,9 @@ import java.util.Map;
 
 public class ErrorHandler implements Handler<ErroredHttpServerRequest> {
 
-  private final TemplateCompiler templateCompiler;
+  private final TemplateRenderer templateCompiler;
 
-  public ErrorHandler(TemplateCompiler templateCompiler) {
+  public ErrorHandler(TemplateRenderer templateCompiler) {
     this.templateCompiler = templateCompiler;
   }
 

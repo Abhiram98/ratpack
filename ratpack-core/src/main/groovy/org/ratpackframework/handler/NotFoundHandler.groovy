@@ -1,16 +1,16 @@
 package org.ratpackframework.handler
 
 import groovy.transform.CompileStatic
-import org.ratpackframework.templating.TemplateCompiler
+import org.ratpackframework.templating.TemplateRenderer
 import org.vertx.java.core.Handler
 import org.vertx.java.core.http.HttpServerRequest
 
 @CompileStatic
 class NotFoundHandler implements Handler<HttpServerRequest> {
 
-  private final TemplateCompiler templateCompiler
+  private final TemplateRenderer templateCompiler
 
-  NotFoundHandler(TemplateCompiler templateCompiler) {
+  NotFoundHandler(TemplateRenderer templateCompiler) {
     this.templateCompiler = templateCompiler
   }
 
