@@ -43,8 +43,8 @@ public class CachingUpstream<T> implements Upstream<T> {
   private void tryDrain() {
     if (draining.compareAndSet(false, true)) {
       try {
-        ExecResult<? extends T> result = this.resultRef.get();
-        if (result == null) {
+        ExecResult<? extends T> cached = this.resultRef.get();
+        if (cached == null) {
           if (pending.compareAndSet(false, true)) {
             Downstream<? super T> downstream = waiting.poll();
             if (downstream == null) {
@@ -60,7 +60,7 @@ public class CachingUpstream<T> implements Upstream<T> {
         } else {
           Downstream<? super T> downstream = waiting.poll();
           while (downstream != null) {
-            downstream.accept(result);
+            downstream.accept(cached);
             downstream = waiting.poll();
           }
         }
