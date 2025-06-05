@@ -24,13 +24,13 @@ import java.io.File;
 public class DirectoryStaticAssetRequestHandler implements Handler<RoutedStaticAssetRequest> {
 
   @Override
-  public void handle(final RoutedStaticAssetRequest assetRequest) {
-    File targetFile = assetRequest.getTargetFile();
+  public void handle(final RoutedStaticAssetRequest routed) {
+    File targetFile = routed.getTargetFile();
     if (!targetFile.exists() || !targetFile.isDirectory()) {
-      assetRequest.next();
+      routed.next();
       return;
     }
 
-    assetRequest.getExchange().end(HttpResponseStatus.FORBIDDEN);
+    routed.getExchange().end(HttpResponseStatus.FORBIDDEN);
   }
 }
