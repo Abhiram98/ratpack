@@ -90,7 +90,7 @@ public class DefaultContext implements Context {
 
     private final DefaultRequest request;
 
-    private final DirectChannelAccess directChannelAccess;
+    private final DirectChannelAccess channel;
     private final EventRegistry<RequestOutcome> onCloseRegistry;
     private Execution execution;
 
@@ -106,7 +106,7 @@ public class DefaultContext implements Context {
     ) {
       this.applicationConstants = applicationConstants;
       this.request = request;
-      this.directChannelAccess = directChannelAccess;
+      this.channel = directChannelAccess;
       this.onCloseRegistry = onCloseRegistry;
     }
   }
@@ -343,7 +343,7 @@ public class DefaultContext implements Context {
 
   @Override
   public DirectChannelAccess getDirectChannelAccess() {
-    return requestConstants.directChannelAccess;
+    return requestConstants.channel;
   }
 
   public void redirect(String location) {
