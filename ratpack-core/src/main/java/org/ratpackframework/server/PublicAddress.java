@@ -31,5 +31,5 @@ public interface PublicAddress {
    * @param context The context
    * @return The URL that is the public address of the system.
    */
-  URL getUrl(Context context);
+  URL getAddress(Context context);
 }

@@ -44,7 +44,7 @@ public class DefaultRedirector implements Redirector {
 
     PublicAddress publicAddress = context.get(PublicAddress.class);
     String generatedPath;
-    URL host = publicAddress.getUrl(context);
+    URL host = publicAddress.getAddress(context);
 
     if (ABSOLUTE_PATTERN.matcher(path).matches()) {
       //Rule 1 - Path is absolute

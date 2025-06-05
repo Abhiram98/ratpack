@@ -34,7 +34,7 @@ public class DefaultPublicAddress implements PublicAddress {
     this.bindAddress = bindAddress;
   }
 
-  public URL getUrl(Context context) {
+  public URL getAddress(Context context) {
     URL currentUrl = null;
     if (publicAddress == null) {
       try {
