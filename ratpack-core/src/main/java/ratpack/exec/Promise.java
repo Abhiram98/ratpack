@@ -766,9 +766,9 @@ public interface Promise<T> {
    * @return a promise
    * @since 1.4
    */
-  default <O> Promise<Pair<T, O>> right(Function<? super T, ? extends O> function) {
+  default <O> Promise<Pair<T, O>> right(Function<? super T, ? extends O> rightFunction) {
     return map(left -> Pair.of(
-      left, function.apply(left)
+      left, rightFunction.apply(left)
     ));
   }
 
