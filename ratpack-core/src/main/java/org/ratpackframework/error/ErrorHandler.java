@@ -18,7 +18,7 @@ package org.ratpackframework.error;
 
 import org.ratpackframework.routing.Exchange;
 
-public interface ErrorHandlingContext {
+public interface ErrorHandler {
 
   void error(Exchange exchange, Exception exception);
 

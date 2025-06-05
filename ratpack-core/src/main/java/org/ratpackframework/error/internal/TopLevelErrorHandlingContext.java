@@ -16,10 +16,10 @@
 
 package org.ratpackframework.error.internal;
 
-import org.ratpackframework.error.ErrorHandlingContext;
+import org.ratpackframework.error.ErrorHandler;
 import org.ratpackframework.routing.Exchange;
 
-public class TopLevelErrorHandlingContext implements ErrorHandlingContext {
+public class TopLevelErrorHandlingContext implements ErrorHandler {
 
   public void error(Exchange exchange, Exception exception) {
     System.err.println("UNHANDLED EXCEPTION: " + exchange.getRequest().getUri());
