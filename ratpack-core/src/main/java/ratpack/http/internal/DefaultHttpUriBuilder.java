@@ -24,7 +24,7 @@ import com.google.common.collect.Multimap;
 import com.google.common.collect.MultimapBuilder;
 import com.google.common.net.UrlEscapers;
 import io.netty.handler.codec.http.QueryStringDecoder;
-import ratpack.http.HttpUriBuilder;
+import ratpack.http.HttpUrlSpec;
 import ratpack.util.internal.InternalRatpackError;
 
 import java.io.UnsupportedEncodingException;
@@ -33,7 +33,7 @@ import java.net.URISyntaxException;
 import java.net.URLDecoder;
 import java.util.*;
 
-public class DefaultHttpUriBuilder implements HttpUriBuilder {
+public class DefaultHttpUriBuilder implements HttpUrlSpec {
 
   private static final CharMatcher HOST_NAME_ILLEGAL_CHARS = CharMatcher.inRange('a', 'z')
     .or(CharMatcher.inRange('A', 'Z'))
@@ -87,13 +87,13 @@ public class DefaultHttpUriBuilder implements HttpUriBuilder {
   }
 
   @Override
-  public HttpUriBuilder secure() {
+  public HttpUrlSpec secure() {
     this.protocol = "https";
     return this;
   }
 
   @Override
-  public HttpUriBuilder host(String host) {
+  public HttpUrlSpec host(String host) {
     // http://en.wikipedia.org/wiki/Hostname#Restrictions%5Fon%5Fvalid%5Fhost%5Fnames
     int indexIn = HOST_NAME_ILLEGAL_CHARS.indexIn(host);
     if (indexIn >= 0) {
@@ -104,7 +104,7 @@ public class DefaultHttpUriBuilder implements HttpUriBuilder {
   }
 
   @Override
-  public HttpUriBuilder port(int port) {
+  public HttpUrlSpec port(int port) {
     if (port == 0 || port < -1) {
       throw new IllegalArgumentException("port must be greater than 0 or exactly -1, is " + port);
     }
@@ -113,21 +113,21 @@ public class DefaultHttpUriBuilder implements HttpUriBuilder {
   }
 
   @Override
-  public HttpUriBuilder path(String path) {
+  public HttpUrlSpec path(String path) {
     Objects.requireNonNull(path, "path must not be null");
     Collections.addAll(pathSegments, path.split("/"));
     return this;
   }
 
   @Override
-  public HttpUriBuilder pathSegment(String pathSegment) {
+  public HttpUrlSpec pathSegment(String pathSegment) {
     Objects.requireNonNull(pathSegment, "pathSegment must not be null");
     pathSegments.add(pathSegment);
     return this;
   }
 
   @Override
-  public HttpUriBuilder params(String... params) {
+  public HttpUrlSpec params(String... params) {
     int i = 0;
     while (i < params.length) {
       String key = params[i];
@@ -143,7 +143,7 @@ public class DefaultHttpUriBuilder implements HttpUriBuilder {
   }
 
   @Override
-  public HttpUriBuilder params(Map<String, String> params) {
+  public HttpUrlSpec params(Map<String, String> params) {
     for (Map.Entry<String, String> entry : params.entrySet()) {
       this.params.put(entry.getKey(), entry.getValue());
     }
@@ -152,7 +152,7 @@ public class DefaultHttpUriBuilder implements HttpUriBuilder {
   }
 
   @Override
-  public HttpUriBuilder params(Multimap<String, String> params) {
+  public HttpUrlSpec params(Multimap<String, String> params) {
     this.params.putAll(params);
     return this;
   }
