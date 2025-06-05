@@ -21,7 +21,7 @@ import com.google.inject.Provides;
 import ratpack.guice.ConfigurableModule;
 import ratpack.guice.HandlerDecoratingModule;
 import ratpack.handling.Handler;
-import ratpack.session.Crypto;
+import ratpack.session.Signer;
 import ratpack.session.internal.DefaultCrypto;
 import ratpack.session.store.internal.CookieBasedSessionStorageBindingHandler;
 
@@ -56,7 +56,7 @@ public class CookieBasedSessionsModule extends ConfigurableModule<CookieBasedSes
   @SuppressWarnings("UnusedDeclaration")
   @Provides
   @Singleton
-  Crypto provideCrypto(Config config) {
+  Signer provideCrypto(Config config) {
     return new DefaultCrypto(config.getSecretKey(), config.getMacAlgorithm());
   }
 

@@ -17,7 +17,7 @@
 package ratpack.session.internal;
 
 import com.google.common.io.BaseEncoding;
-import ratpack.session.Crypto;
+import ratpack.session.Signer;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -25,7 +25,7 @@ import java.io.UnsupportedEncodingException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 
-public class DefaultCrypto implements Crypto {
+public class DefaultCrypto implements Signer {
 
   private final String secret;
   private final String macAlgorithm;

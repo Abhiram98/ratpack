@@ -22,7 +22,7 @@ import ratpack.func.Pair;
 import ratpack.handling.Context;
 import ratpack.handling.Handler;
 import ratpack.http.ResponseMetaData;
-import ratpack.session.Crypto;
+import ratpack.session.Signer;
 import ratpack.session.internal.StorageHashContainer;
 import ratpack.session.store.SessionStorage;
 
@@ -96,7 +96,7 @@ public class CookieBasedSessionStorageBindingHandler implements Handler {
             invalidateSession(responseMetaData);
           } else {
             String s = Base64.getUrlEncoder().encodeToString(encodedPairs.getBytes("utf-8"));
-            String digest = context.get(Crypto.class).sign(encodedPairs);
+            String digest = context.get(Signer.class).sign(encodedPairs);
 
             responseMetaData.cookie(sessionName, s + session_separator + digest);
           }
@@ -119,7 +119,7 @@ public class CookieBasedSessionStorageBindingHandler implements Handler {
         String encoded = parts[0];
         String digest = parts[1];
 
-        Crypto crypto = context.get(Crypto.class);
+        Signer crypto = context.get(Signer.class);
         try {
           byte[] pairs = Base64.getUrlDecoder().decode(encoded.getBytes("utf-8"));
           String unpacked = new String(pairs);
