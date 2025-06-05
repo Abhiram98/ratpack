@@ -39,9 +39,9 @@ public interface SyncSession {
     );
   }
 
-  <T> Optional<? extends T> get(Class<T> key, SessionValueSerializer serializer);
+  <T> Optional<? extends T> get(Class<T> key, SessionSerializer serializer);
 
-  default <T> T require(Class<T> key, SessionValueSerializer serializer) {
+  default <T> T require(Class<T> key, SessionSerializer serializer) {
     return get(key, serializer).orElseThrow(() -> new IllegalArgumentException("No object of type " + key.getName() + " in session"));
   }
 
@@ -49,11 +49,11 @@ public interface SyncSession {
 
   <T> void set(Class<T> key, T value);
 
-  <T> void set(Class<T> key, T value, SessionValueSerializer serializer);
+  <T> void set(Class<T> key, T value, SessionSerializer serializer);
 
   <T> void set(T value);
 
-  <T> void set(T value, SessionValueSerializer serializer);
+  <T> void set(T value, SessionSerializer serializer);
 
   Set<String> getStringKeys();
 

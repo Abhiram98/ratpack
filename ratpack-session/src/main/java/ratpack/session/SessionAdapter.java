@@ -43,11 +43,11 @@ public interface SessionAdapter {
     return getSync().map(s -> s.require(key));
   }
 
-  default <T> Promise<Optional<? extends T>> get(Class<T> key, SessionValueSerializer serializer) {
+  default <T> Promise<Optional<? extends T>> get(Class<T> key, SessionSerializer serializer) {
     return getSync().map(s -> s.get(key, serializer));
   }
 
-  default <T> Promise<T> require(Class<T> key, SessionValueSerializer serializer) {
+  default <T> Promise<T> require(Class<T> key, SessionSerializer serializer) {
     return getSync().map(s -> s.require(key, serializer));
   }
 
@@ -59,7 +59,7 @@ public interface SessionAdapter {
     return getSync().operation(s -> s.set(key, value));
   }
 
-  default <T> Operation set(Class<T> key, T value, SessionValueSerializer serializer) {
+  default <T> Operation set(Class<T> key, T value, SessionSerializer serializer) {
     return getSync().operation(s -> s.set(key, value, serializer));
   }
 
@@ -67,7 +67,7 @@ public interface SessionAdapter {
     return getSync().operation(s -> s.set(value));
   }
 
-  default <T> Operation set(T value, SessionValueSerializer serializer) {
+  default <T> Operation set(T value, SessionSerializer serializer) {
     return getSync().operation(s -> s.set(value, serializer));
   }
 

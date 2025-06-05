@@ -22,7 +22,7 @@ import io.netty.buffer.*;
 import ratpack.exec.Operation;
 import ratpack.exec.Promise;
 import ratpack.session.SessionAdapter;
-import ratpack.session.SessionValueSerializer;
+import ratpack.session.SessionSerializer;
 import ratpack.session.SyncSession;
 import ratpack.session.store.SessionStoreAdapter;
 import ratpack.util.Exceptions;
@@ -45,7 +45,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
   private final ByteBufAllocator bufferAllocator;
   private final SessionStoreAdapter storeAdapter;
   private final SessionStatus sessionStatus;
-  private final SessionValueSerializer defaultSerializer;
+  private final SessionSerializer defaultSerializer;
 
   boolean needsLoad = true;
   private final SyncSession sync = new Sync();
@@ -60,7 +60,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
     }
   }
 
-  public DefaultSessionAdapter(SessionId sessionId, ByteBufAllocator bufferAllocator, SessionStoreAdapter storeAdapter, SessionStatus sessionStatus, SessionValueSerializer defaultSerializer) {
+  public DefaultSessionAdapter(SessionId sessionId, ByteBufAllocator bufferAllocator, SessionStoreAdapter storeAdapter, SessionStatus sessionStatus, SessionSerializer defaultSerializer) {
     this.sessionId = sessionId;
     this.bufferAllocator = bufferAllocator;
     this.storeAdapter = storeAdapter;
@@ -154,7 +154,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
     }
 
     @Override
-    public <T> Optional<? extends T> get(Class<T> key, SessionValueSerializer serializer) {
+    public <T> Optional<? extends T> get(Class<T> key, SessionSerializer serializer) {
       byte[] bytes = objects.get(key);
       if (bytes == null) {
         return Optional.empty();
@@ -179,7 +179,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
     }
 
     @Override
-    public <T> void set(Class<T> key, T value, SessionValueSerializer serializer) {
+    public <T> void set(Class<T> key, T value, SessionSerializer serializer) {
       Objects.requireNonNull(key, "session key cannot be null");
       Objects.requireNonNull(value, "session value for key " + key.getName() + " cannot be null");
 
@@ -200,7 +200,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
     }
 
     @Override
-    public <T> void set(T value, SessionValueSerializer serializer) {
+    public <T> void set(T value, SessionSerializer serializer) {
       Class<T> type = Types.cast(value.getClass());
       set(type, value, serializer);
     }

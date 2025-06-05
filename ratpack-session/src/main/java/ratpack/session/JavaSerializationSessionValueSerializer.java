@@ -20,7 +20,7 @@ import ratpack.util.Exceptions;
 
 import java.io.*;
 
-public class JavaSerializationSessionValueSerializer implements SessionValueSerializer {
+public class JavaSerializationSessionValueSerializer implements SessionSerializer {
 
   @Override
   public <T> void serialize(Class<T> type, T value, OutputStream outputStream) throws IOException {
