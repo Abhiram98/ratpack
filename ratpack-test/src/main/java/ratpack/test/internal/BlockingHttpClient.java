@@ -72,14 +72,14 @@ public class BlockingHttpClient implements AutoCloseable {
   }
 
   private static class RequestAction implements Action<Execution> {
-    private final LaunchConfig launchConfig;
+    private final LaunchConfig execController;
     private final Action<? super RequestSpec> action;
 
     private final CountDownLatch latch = new CountDownLatch(1);
     private Result<ReceivedResponse> result;
 
     private RequestAction(LaunchConfig launchConfig, Action<? super RequestSpec> action) {
-      this.launchConfig = launchConfig;
+      this.execController = launchConfig;
       this.action = action;
     }
 
@@ -90,7 +90,7 @@ public class BlockingHttpClient implements AutoCloseable {
 
     @Override
     public void execute(Execution execution) throws Exception {
-      HttpClients.httpClient(launchConfig).request(action)
+      HttpClients.httpClient(execController).request(action)
         .then(new Action<ReceivedResponse>() {
           @Override
           public void execute(ReceivedResponse response) throws Exception {
