@@ -108,12 +108,12 @@ public class DefaultResponse implements Response {
     errorHandler(new Handler<Object>() {
       @Override
       public void handle(Object event) {
-        renderText(new JsonBuilder(jsonObject).toString());
+        text(new JsonBuilder(jsonObject).toString());
       }
     }).handle(jsonObject);
   }
 
-  public void renderText(Object text) {
+  public void text(Object text) {
     maybeSetUtf8ContentType(MediaType.TEXT_PLAIN);
     renderer().handle(new Buffer(DefaultGroovyMethods.toString(text)));
   }

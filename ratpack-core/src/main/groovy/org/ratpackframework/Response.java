@@ -112,7 +112,7 @@ public interface Response {
    *
    * If the content type has not been set, sets it to “text/plain;charset=utf-8” Finalizes the response.
    */
-  void renderText(Object str);
+  void text(Object str);
 
   /**
    * Sends a temporary redirect response (i.e. statusCode 302) to the client using the specified redirect location URL.
