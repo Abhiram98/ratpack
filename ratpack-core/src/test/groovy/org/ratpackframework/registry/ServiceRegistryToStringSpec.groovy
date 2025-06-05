@@ -17,7 +17,7 @@
 package org.ratpackframework.registry
 
 import com.google.common.collect.ImmutableList
-import org.ratpackframework.registry.internal.LazyHierarchicalRegistry
+import org.ratpackframework.registry.internal.LazyChildRegistry
 import org.ratpackframework.registry.internal.ObjectHoldingHierarchicalRegistry
 import org.ratpackframework.registry.internal.RootRegistry
 import spock.lang.Specification
@@ -29,7 +29,7 @@ class ServiceRegistryToStringSpec extends Specification {
     def root = new RootRegistry(ImmutableList.of(1))
     def object1 = new ObjectHoldingHierarchicalRegistry(root, 2)
     def object2 = new ObjectHoldingHierarchicalRegistry(object1, 3)
-    def lazy = new LazyHierarchicalRegistry(object2, Integer, { 4 } as org.ratpackframework.util.internal.Factory<Integer>)
+    def lazy = new LazyChildRegistry(object2, Integer, { 4 } as org.ratpackframework.util.internal.Factory<Integer>)
 
     then:
     lazy.toString() == "LazyHierarchicalRegistry{${Integer.name}} -> ObjectServiceRegistry{3} -> ObjectServiceRegistry{2} -> RootRegistry{[1]}"
