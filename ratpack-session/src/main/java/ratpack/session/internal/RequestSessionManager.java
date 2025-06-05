@@ -105,7 +105,7 @@ public class RequestSessionManager {
 
   private String assignId() {
     String id = sessionManager.getIdGenerator().generateSessionId();
-    setCookie(id, sessionManager.getCookieExpiryMins());
+    setCookie(id, sessionManager.getCookieExpiry());
 
 
     sessionManager.notifySessionInitiated(id);

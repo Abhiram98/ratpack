@@ -47,7 +47,7 @@ public class DefaultSessionManager implements SessionManager {
     return sessionIdCookieConfig.getPath();
   }
 
-  public int getCookieExpiryMins() {
+  public int getCookieExpiry() {
     return sessionIdCookieConfig.getExpiresMins();
   }
 

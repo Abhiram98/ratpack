@@ -22,7 +22,7 @@ public interface SessionManager {
 
   String getCookiePath();
 
-  int getCookieExpiryMins();
+  int getCookieExpiry();
 
   SessionIdGenerator getIdGenerator();
 
