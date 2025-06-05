@@ -109,11 +109,11 @@ public abstract class RatpackLauncher {
   /**
    * Builds a {@link ratpack.server.RatpackServer} with the supplied root handler and backed by the configured root registry.
    *
-   * @param handlerFactory the root handler for the application.
+   * @param factory the root handler for the application.
    *
    * @return a new, not yet started Ratpack server.
    */
-  public abstract RatpackServer build(HandlerFactory handlerFactory);
+  public abstract RatpackServer build(HandlerFactory factory);
 
   /**
    * Convenience method for setting the server configuration.
