@@ -58,13 +58,13 @@ import static io.netty.handler.codec.http.HttpResponseStatus.NOT_MODIFIED;
 public class DefaultContext implements Context {
 
   public static class ApplicationConstants {
-    private final Provider<Context> contextProvider;
+    private final Provider<Context> foreground;
     private final ThreadLocal<Context> contextThreadLocal;
     private final RenderController renderController;
     private final Background background;
 
     public ApplicationConstants(Provider<Context> contextProvider, ThreadLocal<Context> contextThreadLocal, RenderController renderController, Background background) {
-      this.contextProvider = contextProvider;
+      this.foreground = contextProvider;
       this.contextThreadLocal = contextThreadLocal;
       this.renderController = renderController;
       this.background = background;
@@ -123,7 +123,7 @@ public class DefaultContext implements Context {
 
   @Override
   public Provider<Context> getProvider() {
-    return requestConstants.applicationConstants.contextProvider;
+    return requestConstants.applicationConstants.foreground;
   }
 
   public Request getRequest() {
