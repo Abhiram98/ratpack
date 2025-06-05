@@ -48,16 +48,16 @@ import static ratpack.util.ExceptionUtils.uncheck;
  *  This implementation caches lookups by type and by the combination of type and predicate (when the predicate is cacheable)
  */
 public class CachingSupplierRegistry implements Registry {
-  private final Function<TypeToken<?>, List<? extends Supplier<?>>> suppliersForTypeFunction;
+  private final Function<TypeToken<?>, List<? extends Supplier<?>>> registryBacking;
 
   public CachingSupplierRegistry(Function<TypeToken<?>, List<? extends Supplier<?>>> suppliersForTypeFunction) {
-    this.suppliersForTypeFunction = suppliersForTypeFunction;
+    this.registryBacking = suppliersForTypeFunction;
   }
 
   private final LoadingCache<TypeToken<?>, List<? extends Supplier<?>>> supplierCache = CacheBuilder.newBuilder().build(new CacheLoader<TypeToken<?>, List<? extends Supplier<?>>>() {
     @Override
     public List<? extends Supplier<?>> load(@SuppressWarnings("NullableProblems") TypeToken<?> key) throws Exception {
-      return Objects.firstNonNull(suppliersForTypeFunction.apply(key), ImmutableList.<Supplier<?>>of());
+      return Objects.firstNonNull(registryBacking.apply(key), ImmutableList.<Supplier<?>>of());
     }
   });
 
