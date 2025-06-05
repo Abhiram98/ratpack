@@ -25,13 +25,13 @@ public class DefaultRenderOperation<T, R> implements RenderOperation<T, R> {
   private final Context context;
   private final Renderer<R> renderer;
   private final T object;
-  private final R accepted;
+  private final R toRender;
 
   public DefaultRenderOperation(Context context, Renderer<R> renderer, T object, R accepted) {
     this.context = context;
     this.renderer = renderer;
     this.object = object;
-    this.accepted = accepted;
+    this.toRender = accepted;
   }
 
   @SuppressWarnings("unchecked")
@@ -41,7 +41,7 @@ public class DefaultRenderOperation<T, R> implements RenderOperation<T, R> {
 
   @SuppressWarnings("unchecked")
   public Class<R> getRenderType() {
-    return (Class<R>) accepted.getClass();
+    return (Class<R>) toRender.getClass();
   }
 
   public Renderer<R> getRenderer() {
@@ -49,6 +49,6 @@ public class DefaultRenderOperation<T, R> implements RenderOperation<T, R> {
   }
 
   public void execute() {
-    renderer.render(context, accepted);
+    renderer.render(context, toRender);
   }
 }
