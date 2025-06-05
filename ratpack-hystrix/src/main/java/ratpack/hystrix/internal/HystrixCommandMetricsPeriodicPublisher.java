@@ -33,11 +33,11 @@ public class HystrixCommandMetricsPeriodicPublisher extends PeriodicPublisher<Co
   private final static String DEFAULT_INTERVAL = "2";
 
   @Inject
-  public HystrixCommandMetricsPeriodicPublisher(ServerConfig serverConfig, ExecController execController) {
+  public HystrixCommandMetricsPeriodicPublisher(ServerConfig config, ExecController execController) {
     super(
       execController.getExecutor(),
       integer -> HystrixCommandMetrics.getInstances(),
-      Duration.ofSeconds(new Long(serverConfig.getOther("hystrix.stream.interval", DEFAULT_INTERVAL)))
+      Duration.ofSeconds(new Long(config.getOther("hystrix.stream.interval", DEFAULT_INTERVAL)))
     );
   }
 
