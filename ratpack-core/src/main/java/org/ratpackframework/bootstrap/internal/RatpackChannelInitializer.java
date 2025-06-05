@@ -51,7 +51,7 @@ public class RatpackChannelInitializer extends ChannelInitializer<SocketChannel>
     pipeline.addLast("encoder", new HttpResponseEncoder());
     pipeline.addLast("chunkedWriter", new ChunkedWriteHandler());
 
-    NettyRoutingAdapter nettyRoutingAdapter = new NettyRoutingAdapter(handler, baseDir);
+    NettyHandlerAdapter nettyRoutingAdapter = new NettyHandlerAdapter(handler, baseDir);
 
     if (workerThreads > 0) {
       pipeline.addLast(new DefaultEventExecutorGroup(workerThreads), "handler", nettyRoutingAdapter);
