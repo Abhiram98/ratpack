@@ -311,8 +311,8 @@ public abstract class Handlers {
     return MethodHandler.DELETE;
   }
 
-  public static Handler prefix(String path, Action<? super Chain> builder) {
-    return prefix(path, chain(builder));
+  public static Handler prefix(String prefix, Action<? super Chain> builder) {
+    return prefix(prefix, chain(builder));
   }
 
   public static Handler prefix(String path, Handler handler) {
