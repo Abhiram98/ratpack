@@ -21,7 +21,7 @@ import org.ratpackframework.groovy.Request;
 import org.ratpackframework.handler.ClosureHandlerAdapter;
 import org.ratpackframework.handler.ErrorHandler;
 import org.ratpackframework.handler.ErroredHttpServerRequest;
-import org.ratpackframework.http.ContentType;
+import org.ratpackframework.http.MediaType;
 import org.ratpackframework.session.Session;
 import org.ratpackframework.session.internal.RequestSessionManager;
 import org.vertx.java.core.Handler;
@@ -37,7 +37,7 @@ import java.util.Map;
 public class DefaultRequest implements Request {
 
   private final RequestSessionManager sessionManager;
-  private ContentType contentType;
+  private MediaType contentType;
 
   private final HttpServerRequest vertxRequest;
   private final ErrorHandler errorHandler;
@@ -155,9 +155,9 @@ public class DefaultRequest implements Request {
   }
 
   @Override
-  public ContentType getContentType() {
+  public MediaType getContentType() {
     if (contentType == null) {
-      contentType = new ContentType(vertxRequest.headers().get("content-type"));
+      contentType = new MediaType(vertxRequest.headers().get("content-type"));
     }
     return contentType;
   }
