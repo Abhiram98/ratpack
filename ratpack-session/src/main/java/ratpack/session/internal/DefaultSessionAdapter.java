@@ -48,7 +48,7 @@ public class DefaultSessionAdapter implements SessionAdapter {
   private final SessionValueSerializer defaultSerializer;
 
   boolean needsLoad = true;
-  private final SyncSession sync = new Sync();
+  private final SyncSession data = new Sync();
 
   private static class Data implements Serializable {
     Map<String, String> strings;
@@ -78,10 +78,10 @@ public class DefaultSessionAdapter implements SessionAdapter {
         } finally {
           data.release();
         }
-        return sync;
+        return this.data;
       });
     } else {
-      return execControl().promiseOf(sync);
+      return execControl().promiseOf(data);
     }
   }
 
