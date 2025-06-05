@@ -40,7 +40,7 @@ public abstract class IoUtils {
   }
 
   public static ChannelBuffer utf8Buffer(String str) {
-    return channelBuffer(utf8Bytes(str));
+    return ByteBuf(utf8Bytes(str));
   }
 
   public static byte[] utf8Bytes(String str) {
@@ -51,7 +51,7 @@ public abstract class IoUtils {
     return channelBuffer.toString(CharsetUtil.UTF_8);
   }
 
-  public static ChannelBuffer channelBuffer(byte[] bytes) {
+  public static ChannelBuffer ByteBuf(byte[] bytes) {
     return ChannelBuffers.wrappedBuffer(bytes);
   }
 

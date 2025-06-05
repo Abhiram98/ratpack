@@ -24,10 +24,6 @@ import org.ratpackframework.Result;
 import org.ratpackframework.ResultAction;
 import org.ratpackframework.groovy.script.ScriptEngine;
 import org.ratpackframework.groovy.templating.TemplatingConfig;
-import org.ratpackframework.groovy.templating.internal.CompiledTemplate;
-import org.ratpackframework.groovy.templating.internal.Render;
-import org.ratpackframework.groovy.templating.internal.TemplateCompiler;
-import org.ratpackframework.groovy.templating.internal.TemplateScript;
 import org.ratpackframework.util.IoUtils;
 
 import javax.inject.Inject;
@@ -96,7 +92,7 @@ public class GroovyTemplateRenderingEngine {
   }
 
   private ChannelBuffer getResourceBuffer(String resourceName) throws IOException {
-    return IoUtils.channelBuffer(IOGroovyMethods.getBytes(getClass().getResourceAsStream(resourceName)));
+    return IoUtils.ByteBuf(IOGroovyMethods.getBytes(getClass().getResourceAsStream(resourceName)));
   }
 
 }
