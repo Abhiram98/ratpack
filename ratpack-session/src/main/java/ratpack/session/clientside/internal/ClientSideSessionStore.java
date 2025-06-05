@@ -66,7 +66,7 @@ public class ClientSideSessionStore implements SessionStore {
   @Override
   public Operation store(AsciiString sessionId, ByteBuf sessionData) {
     return execControl.operation(() -> {
-      int oldSessionCookiesCount = getSessionCookies().length;
+      int oldSessionCookiesCount = getCookies().length;
       String[] sessionCookiePartitions = serialize(sessionData);
       for (int i = 0; i < sessionCookiePartitions.length; i++) {
         addSessionCookie(config.getSessionCookieName() + "_" + i, sessionCookiePartitions[i]);
@@ -79,13 +79,13 @@ public class ClientSideSessionStore implements SessionStore {
 
   @Override
   public Promise<ByteBuf> load(AsciiString sessionId) {
-    return execControl.promiseFrom(() -> deserialize(getSessionCookies()));
+    return execControl.promiseFrom(() -> deserialize(getCookies()));
   }
 
   @Override
   public Operation remove(AsciiString sessionId) {
     return execControl.operation(() -> {
-      int oldSessionCookiesCount = getSessionCookies().length;
+      int oldSessionCookiesCount = getCookies().length;
       for (int i = 0; i < oldSessionCookiesCount; i++) {
         invalidateSessionCookie(config.getSessionCookieName() + "_" + i);
       }
@@ -189,7 +189,7 @@ public class ClientSideSessionStore implements SessionStore {
     }
   }
 
-  private Cookie[] getSessionCookies() {
+  private Cookie[] getCookies() {
     Set<Cookie> cookies = request.get().getCookies();
     if (cookies == null || cookies.size() == 0) {
       return new Cookie[0];
