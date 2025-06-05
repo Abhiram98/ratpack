@@ -35,7 +35,7 @@ public class ServerConfigData {
   private int threads = ServerConfig.DEFAULT_THREADS;
   private URI publicAddress;
   private SSLContext sslContext;
-  private boolean sslClientAuth;
+  private boolean requireClientSslAuth;
   private int maxContentLength = ServerConfig.DEFAULT_MAX_CONTENT_LENGTH;
 
   public ServerConfigData(ServerEnvironment serverEnvironment) {
@@ -113,11 +113,11 @@ public class ServerConfigData {
   }
 
   public boolean isSslClientAuth() {
-    return sslClientAuth;
+    return requireClientSslAuth;
   }
 
   public void setSslClientAuth(boolean sslClientAuth) {
-    this.sslClientAuth = sslClientAuth;
+    this.requireClientSslAuth = sslClientAuth;
   }
 
   public void setMaxContentLength(int maxContentLength) {
