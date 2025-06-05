@@ -216,12 +216,12 @@ public abstract class LaunchConfigFactory {
         }
       }
 
-      URI publicAddress = null;
+      URI uri = null;
       String publicAddressString = properties.getProperty(Property.PUBLIC_ADDRESS);
 
       if (publicAddressString != null) {
         try {
-          publicAddress = new URI(publicAddressString);
+          uri = new URI(publicAddressString);
         } catch (URISyntaxException ex) {
           throw new IllegalStateException("Failed to create URI from: " + publicAddressString, ex);
         }
@@ -253,7 +253,7 @@ public abstract class LaunchConfigFactory {
       return LaunchConfigBuilder.baseDir(baseDir)
         .port(port)
         .address(address)
-        .publicAddress(publicAddress)
+        .publicAddress(uri)
         .reloadable(reloadable)
         .mainThreads(mainThreads)
         .indexFiles(indexFiles)
