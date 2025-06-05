@@ -163,8 +163,8 @@ public abstract class Groovy {
       return app(false);
     }
 
-    public static Action<? super RatpackServerSpec> app(boolean staticCompile) {
-      return app(staticCompile, DEFAULT_APP_PATH, DEFAULT_APP_PATH.substring(0, 1).toUpperCase() + DEFAULT_APP_PATH.substring(1));
+    public static Action<? super RatpackServerSpec> app(boolean compileStatic) {
+      return app(compileStatic, DEFAULT_APP_PATH, DEFAULT_APP_PATH.substring(0, 1).toUpperCase() + DEFAULT_APP_PATH.substring(1));
     }
 
     public static Action<? super RatpackServerSpec> app(Path script) {
