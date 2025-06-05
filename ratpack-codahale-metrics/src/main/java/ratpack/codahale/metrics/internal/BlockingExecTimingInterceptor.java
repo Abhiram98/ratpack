@@ -21,12 +21,12 @@ import com.codahale.metrics.Timer;
 import ratpack.exec.ExecInterceptor;
 import ratpack.http.Request;
 
-public class BackgroundExecTimingInterceptor implements ExecInterceptor {
+public class BlockingExecTimingInterceptor implements ExecInterceptor {
 
   private final MetricRegistry metricRegistry;
   private final Request request;
 
-  public BackgroundExecTimingInterceptor(MetricRegistry metricRegistry, Request request) {
+  public BlockingExecTimingInterceptor(MetricRegistry metricRegistry, Request request) {
     this.metricRegistry = metricRegistry;
     this.request = request;
   }
