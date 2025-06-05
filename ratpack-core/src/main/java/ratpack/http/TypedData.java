@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-public interface RequestBody {
+public interface TypedData {
 
   /**
    * A structured representation of the "Content-Type" header value of the request.
