@@ -119,13 +119,13 @@ public class DefaultGroovyChain implements GroovyChain {
 
   @Override
   public GroovyChain handler(Handler handler) {
-    delegate.handler(handler);
+    delegate.all(handler);
     return this;
   }
 
   @Override
   public GroovyChain handler(Closure<?> handler) {
-    return handler(groovyHandler(handler));
+    return all(groovyHandler(handler));
   }
 
   @Override

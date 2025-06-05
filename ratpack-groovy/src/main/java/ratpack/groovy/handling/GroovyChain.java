@@ -30,7 +30,7 @@ import ratpack.registry.RegistrySpec;
  * The methods specific to this subclass create {@link ratpack.handling.Handler} instances from closures and
  * add them to the underlying chain.
  * <p>
- * These methods are generally shortcuts for {@link #handler(ratpack.handling.Handler)} on this underlying chain.
+ * These methods are generally shortcuts for {@link #all(ratpack.handling.Handler)} on this underlying chain.
  */
 public interface GroovyChain extends Chain {
 
@@ -189,7 +189,7 @@ public interface GroovyChain extends Chain {
    */
   @Override
   default GroovyChain handler(Class<? extends Handler> handler) {
-    return handler(getRegistry().get(handler));
+    return all(getRegistry().get(handler));
   }
 
   /**
@@ -294,7 +294,7 @@ public interface GroovyChain extends Chain {
   /**
    * Inserts the given nested handler chain.
    * <p>
-   * Shorter form of {@link #handler(Handler)} handler}({@link #chain(groovy.lang.Closure) chain}({@code closure}).
+   * Shorter form of {@link #all(Handler)} handler}({@link #chain(groovy.lang.Closure) chain}({@code closure}).
    *
    * @param closure the handler chain to insert
    * @return this

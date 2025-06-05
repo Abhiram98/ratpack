@@ -283,10 +283,10 @@ public interface Chain {
    * @param handler the handler to add
    * @return this
    */
-  Chain handler(Handler handler);
+  Chain all(Handler handler);
 
   default Chain handler(Class<? extends Handler> handler) {
-    return handler(getRegistry().get(handler));
+    return all(getRegistry().get(handler));
   }
 
   /**
@@ -381,7 +381,7 @@ public interface Chain {
   /**
    * Inserts the given nested handler chain.
    * <p>
-   * Shorter form of {@link #handler(Handler)} handler}({@link #chain(ratpack.func.Action) chain}({@code action}).
+   * Shorter form of {@link #all(Handler)} handler}({@link #chain(ratpack.func.Action) chain}({@code action}).
    *
    * @param action the handler chain to insert
    * @return this
