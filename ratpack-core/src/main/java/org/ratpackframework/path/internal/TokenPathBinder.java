@@ -33,7 +33,7 @@ public class TokenPathBinder implements PathBinder {
   public TokenPathBinder(String path, boolean exact) {
     Validations.noLeadingForwardSlash(path, "token path");
 
-    List<String> names = new LinkedList<String>();
+    List<String> namesBuilder = new LinkedList<String>();
     String pattern = Pattern.quote(path);
 
     Pattern placeholderPattern = Pattern.compile("(:\\w+)");
@@ -41,7 +41,7 @@ public class TokenPathBinder implements PathBinder {
     while (matchResult.find()) {
       String name = matchResult.group();
       pattern = pattern.replaceFirst(name, "\\\\E([^/?&#]+)\\\\Q");
-      names.add(name.substring(1));
+      namesBuilder.add(name.substring(1));
     }
 
     pattern = "(".concat(pattern).concat(")");
@@ -51,7 +51,7 @@ public class TokenPathBinder implements PathBinder {
       regex = Pattern.compile(pattern.concat("(?:/.*)?"));
     }
 
-    this.tokenNames = names;
+    this.tokenNames = namesBuilder;
   }
 
   public PathBinding bind(String path, PathBinding parentBinding) {
