@@ -75,7 +75,7 @@ import static ratpack.util.internal.Types.findImplParameterTypeAtIndex;
 abstract public class ParserSupport<T, P extends Parse<T>> implements Parser<T, P> {
 
   private final Class<P> parseType;
-  private final Class<T> parsedType;
+  private final Class<T> optsType;
   private final String contentType;
 
   /**
@@ -85,7 +85,7 @@ abstract public class ParserSupport<T, P extends Parse<T>> implements Parser<T, 
    */
   protected ParserSupport(String contentType) {
     this.contentType = contentType;
-    this.parsedType = findImplParameterTypeAtIndex(getClass(), ParserSupport.class, 0);
+    this.optsType = findImplParameterTypeAtIndex(getClass(), ParserSupport.class, 0);
     this.parseType = findImplParameterTypeAtIndex(getClass(), ParserSupport.class, 1);
   }
 
@@ -110,7 +110,7 @@ abstract public class ParserSupport<T, P extends Parse<T>> implements Parser<T, 
    */
   @Override
   public Class<T> getParsedType() {
-    return parsedType;
+    return optsType;
   }
 
 }
