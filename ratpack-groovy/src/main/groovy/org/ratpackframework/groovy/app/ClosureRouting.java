@@ -1,11 +1,11 @@
 package org.ratpackframework.groovy.app;
 
 import groovy.lang.Closure;
+import org.ratpackframework.Action;
 import org.ratpackframework.app.Routing;
 import org.ratpackframework.groovy.app.internal.RoutingScript;
-import org.ratpackframework.Handler;
 
-public class ClosureRouting implements Handler<Routing> {
+public class ClosureRouting implements Action<Routing> {
 
   private final Closure<?> closure;
 

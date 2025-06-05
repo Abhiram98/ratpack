@@ -2,7 +2,7 @@ package org.ratpackframework.groovy.error;
 
 import org.jboss.netty.handler.codec.http.HttpRequest;
 import org.jboss.netty.handler.codec.http.HttpResponseStatus;
-import org.ratpackframework.Handler;
+import org.ratpackframework.Action;
 import org.ratpackframework.error.FallbackErrorHandler;
 import org.ratpackframework.http.HttpExchange;
 import org.ratpackframework.routing.Routed;
@@ -12,7 +12,7 @@ import javax.inject.Inject;
 import java.util.HashMap;
 import java.util.Map;
 
-public class NotFoundHandler implements Handler<Routed<HttpExchange>> {
+public class NotFoundHandler implements Action<Routed<HttpExchange>> {
 
   private final TemplateRenderer templateCompiler;
 

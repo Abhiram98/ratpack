@@ -20,7 +20,7 @@ import org.codehaus.groovy.runtime.StackTraceUtils;
 import org.jboss.netty.buffer.ChannelBuffer;
 import org.jboss.netty.handler.codec.http.HttpRequest;
 import org.jboss.netty.handler.codec.http.HttpResponseStatus;
-import org.ratpackframework.Handler;
+import org.ratpackframework.Action;
 import org.ratpackframework.error.ContextualException;
 import org.ratpackframework.error.ErroredHttpExchange;
 import org.ratpackframework.error.FallbackErrorHandler;
@@ -36,7 +36,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @Singleton
-public class ErrorHandler implements Handler<ErroredHttpExchange> {
+public class ErrorHandler implements Action<ErroredHttpExchange> {
 
   private final Logger logger = Logger.getLogger(getClass().getName());
 

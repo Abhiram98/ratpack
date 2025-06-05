@@ -6,8 +6,8 @@ import org.jboss.netty.channel.Channel;
 import org.jboss.netty.channel.ChannelFactory;
 import org.jboss.netty.channel.ChannelPipelineFactory;
 import org.jboss.netty.channel.group.ChannelGroup;
+import org.ratpackframework.Action;
 import org.ratpackframework.bootstrap.RatpackServer;
-import org.ratpackframework.Handler;
 
 import java.net.InetSocketAddress;
 import java.util.logging.Level;
@@ -21,13 +21,13 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
   private InetSocketAddress boundAddress;
   private final ChannelFactory channelFactory;
   private final ChannelGroup channelGroup;
-  private final Handler<RatpackServer> init;
+  private final Action<RatpackServer> init;
   private final ChannelPipelineFactory channelPipelineFactory;
 
   public NettyRatpackServer(
       InetSocketAddress requestedAddress,
       ChannelFactory channelFactory, ChannelGroup channelGroup, ChannelPipelineFactory channelPipelineFactory,
-      Handler<RatpackServer> init
+      Action<RatpackServer> init
   ) {
     this.requestedAddress = requestedAddress;
     this.channelFactory = channelFactory;
