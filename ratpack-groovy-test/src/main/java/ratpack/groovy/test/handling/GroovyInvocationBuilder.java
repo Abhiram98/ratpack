@@ -24,13 +24,13 @@ import ratpack.launch.LaunchConfigBuilder;
 import ratpack.registry.RegistryBuilder;
 import ratpack.registry.RegistrySpec;
 import ratpack.test.handling.Invocation;
-import ratpack.test.handling.InvocationBuilder;
 import ratpack.test.handling.InvocationTimeoutException;
+import ratpack.test.handling.RequestFixture;
 
 import java.nio.file.Path;
 import java.util.Map;
 
-public interface GroovyInvocationBuilder extends InvocationBuilder {
+public interface GroovyInvocationBuilder extends RequestFixture {
 
   GroovyInvocationBuilder registry(@DelegatesTo(value = RegistryBuilder.class, strategy = Closure.DELEGATE_FIRST) Closure<?> closure);
 

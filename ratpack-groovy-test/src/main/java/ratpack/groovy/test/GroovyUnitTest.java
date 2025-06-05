@@ -25,8 +25,8 @@ import ratpack.groovy.test.handling.internal.DefaultGroovyInvocationBuilder;
 import ratpack.handling.Handler;
 import ratpack.test.UnitTest;
 import ratpack.test.handling.Invocation;
-import ratpack.test.handling.InvocationBuilder;
 import ratpack.test.handling.InvocationTimeoutException;
+import ratpack.test.handling.RequestFixture;
 
 public abstract class GroovyUnitTest {
 
@@ -63,12 +63,12 @@ public abstract class GroovyUnitTest {
    * @param handler The handler to unit test
    * @param closure The closure that configures the invocation builder
    * @return The result of the invocation
-   * @throws InvocationTimeoutException if the handler takes more than {@link InvocationBuilder#timeout(int)} seconds to send a response or call {@code next()} on the context
+   * @throws InvocationTimeoutException if the handler takes more than {@link RequestFixture#timeout(int)} seconds to send a response or call {@code next()} on the context
    */
   public static Invocation invoke(Handler handler, @DelegatesTo(GroovyInvocationBuilder.class) final Closure<?> closure) throws InvocationTimeoutException {
-    return UnitTest.invoke(handler, new Action<InvocationBuilder>() {
+    return UnitTest.invoke(handler, new Action<RequestFixture>() {
       @Override
-      public void execute(InvocationBuilder builder) throws Exception {
+      public void execute(RequestFixture builder) throws Exception {
         GroovyInvocationBuilder groovyBuilder = new DefaultGroovyInvocationBuilder(builder);
         ClosureUtil.configureDelegateFirst(groovyBuilder, closure);
       }
@@ -85,11 +85,11 @@ public abstract class GroovyUnitTest {
   }
 
   /**
-   * Create a Groovy invocation builder, for unit testing a {@link Handler}, by wrapping the given {@link InvocationBuilder}.
+   * Create a Groovy invocation builder, for unit testing a {@link Handler}, by wrapping the given {@link RequestFixture}.
    *
    * @return An invocation builder.
    */
-  public static GroovyInvocationBuilder invocationBuilder(InvocationBuilder invocationBuilder) {
+  public static GroovyInvocationBuilder invocationBuilder(RequestFixture invocationBuilder) {
     return new DefaultGroovyInvocationBuilder(invocationBuilder);
   }
 

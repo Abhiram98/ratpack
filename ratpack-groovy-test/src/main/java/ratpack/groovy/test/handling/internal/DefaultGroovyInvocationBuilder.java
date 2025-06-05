@@ -26,15 +26,15 @@ import ratpack.launch.LaunchConfigBuilder;
 import ratpack.registry.RegistryBuilder;
 import ratpack.registry.RegistrySpec;
 import ratpack.test.handling.Invocation;
-import ratpack.test.handling.InvocationBuilder;
 import ratpack.test.handling.InvocationTimeoutException;
+import ratpack.test.handling.RequestFixture;
 
 import java.nio.file.Path;
 import java.util.Map;
 
 public class DefaultGroovyInvocationBuilder implements GroovyInvocationBuilder {
 
-  private final InvocationBuilder delegate;
+  private final RequestFixture delegate;
 
   @Override
   public GroovyInvocationBuilder registry(@DelegatesTo(value = RegistryBuilder.class, strategy = Closure.DELEGATE_FIRST) Closure<?> closure) {
@@ -42,7 +42,7 @@ public class DefaultGroovyInvocationBuilder implements GroovyInvocationBuilder {
     return this;
   }
 
-  public DefaultGroovyInvocationBuilder(InvocationBuilder delegate) {
+  public DefaultGroovyInvocationBuilder(RequestFixture delegate) {
     this.delegate = delegate;
   }
 
