@@ -252,7 +252,7 @@ abstract class RequestActionSupport<T> implements RequestAction<T> {
 
   protected abstract RequestAction<T> buildRedirectRequestAction(Action<? super RequestSpec> redirectRequestConfig, URI locationUrl, int redirectCount);
 
-  protected abstract void addResponseHandlers(ChannelPipeline p, Fulfiller<? super T> fulfiller);
+  protected abstract void addResponseHandlers(ChannelPipeline p, Fulfiller<? super T> downstream);
 
   protected void success(Fulfiller<? super T> fulfiller, T value) {
     if (fired.compareAndSet(false, true)) {
