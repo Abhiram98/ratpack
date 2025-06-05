@@ -54,10 +54,10 @@ public interface Routing {
    * You can specify {@value #ALL_METHODS} for the method to match all methods.
    *
    * @param method The HTTP method the handler is for
-   * @param regex The regex pattern 
+   * @param pattern The regex pattern
    * @param endpoint The endpoint for the request
    */
-  void routeRe(String method, String regex, Endpoint endpoint);
+  void routeRe(String method, String pattern, Endpoint endpoint);
 
   /**
    * Delegates {@link #route(String, String, Endpoint)} with a method of "*"
