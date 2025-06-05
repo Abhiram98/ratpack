@@ -34,7 +34,7 @@ import static ratpack.util.ExceptionUtils.uncheck;
 
 public class Render {
 
-  private final ExecContext execContext;
+  private final ExecContext execControl;
   private final ByteBuf byteBuf;
   private final LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache;
   private final TemplateSource templateSource;
@@ -42,7 +42,7 @@ public class Render {
   private final Function<String, TemplateSource> includeTransformer;
 
   public Render(ExecContext execContext, ByteBuf byteBuf, LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache, TemplateSource templateSource, final Map<String, ?> model, Function<String, TemplateSource> includeTransformer) {
-    this.execContext = execContext;
+    this.execControl = execContext;
     this.byteBuf = byteBuf;
     this.compiledTemplateCache = compiledTemplateCache;
     this.templateSource = templateSource;
@@ -51,7 +51,7 @@ public class Render {
   }
 
   private Promise<ByteBuf> invoke() {
-    return execContext.promise(new Action<Fulfiller<ByteBuf>>() {
+    return execControl.promise(new Action<Fulfiller<ByteBuf>>() {
       @Override
       public void execute(Fulfiller<ByteBuf> fulfiller) throws Exception {
         try {
