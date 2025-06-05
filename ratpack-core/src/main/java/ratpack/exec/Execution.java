@@ -83,7 +83,7 @@ public interface Execution extends MutableRegistry {
   EventLoop getEventLoop();
 
   // TODO: this is not the right name.
-  void onCleanup(AutoCloseable autoCloseable);
+  void onCleanup(AutoCloseable closeable);
 
   /**
    * {@inheritDoc}
