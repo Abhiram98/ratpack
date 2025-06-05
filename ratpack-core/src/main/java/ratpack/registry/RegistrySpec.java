@@ -27,6 +27,6 @@ public interface RegistrySpec {
 
   <O> RegistrySpec add(O object);
 
-  <O> RegistrySpec add(Class<O> type, Factory<? extends O> object);
+  <O> RegistrySpec add(Class<O> type, Factory<? extends O> factory);
 
 }
