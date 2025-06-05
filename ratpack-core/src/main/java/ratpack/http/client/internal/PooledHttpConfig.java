@@ -22,7 +22,7 @@ public class PooledHttpConfig {
   public static final int DEFAULT_READ_TIMEOUT_MILLIS = 5000;
 
   private int connectionTimeoutMillis = DEFAULT_CONNECTION_TIMEOUT_MILLIS;
-  private int readTimeoutMillis = DEFAULT_READ_TIMEOUT_MILLIS;
+  private int readTimeoutNanos = DEFAULT_READ_TIMEOUT_MILLIS;
   private int maxConnections = DEFAULT_MAX_CONNECTIONS;
   private boolean decompressResponse = true;
 
@@ -35,11 +35,11 @@ public class PooledHttpConfig {
   }
 
   public int getReadTimeoutMillis() {
-    return readTimeoutMillis;
+    return readTimeoutNanos;
   }
 
   public void setReadTimeoutMillis(int readTimeoutMillis) {
-    this.readTimeoutMillis = readTimeoutMillis;
+    this.readTimeoutNanos = readTimeoutMillis;
   }
 
   public int getMaxConnections() {
