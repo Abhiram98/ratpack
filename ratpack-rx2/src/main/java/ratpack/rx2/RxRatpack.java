@@ -831,14 +831,14 @@ public abstract class RxRatpack {
    * }</pre>
    *
    * @param observable         the observable sequence to execute on a different compute thread
-   * @param doWithRegistrySpec an Action where objects can be inserted into the registry of the forked execution
+   * @param registrySpec an Action where objects can be inserted into the registry of the forked execution
    * @param <T>                the element type
    * @return an observable on the compute thread that <code>fork</code> was called from
    * @throws Exception
    * @see #fork(Observable)
    */
-  public static <T> Observable<T> fork(Observable<T> observable, Action<? super RegistrySpec> doWithRegistrySpec) throws Exception {
-    return observeEach(promise(observable).fork(execSpec -> execSpec.register(doWithRegistrySpec)));
+  public static <T> Observable<T> fork(Observable<T> observable, Action<? super RegistrySpec> registrySpec) throws Exception {
+    return observeEach(promise(observable).fork(execSpec -> execSpec.register(registrySpec)));
   }
 
 
