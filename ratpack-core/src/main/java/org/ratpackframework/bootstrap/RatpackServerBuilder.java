@@ -20,7 +20,7 @@ import java.util.concurrent.Executors;
 public class RatpackServerBuilder {
 
   public static final int DEFAULT_PORT = 5050;
-  private final CoreHttpHandlers coreHandlers;
+  private final CoreHttpHandlers handler;
 
   private int port = DEFAULT_PORT;
   private String host = null;
@@ -30,7 +30,7 @@ public class RatpackServerBuilder {
   private int maxIoThreads = Runtime.getRuntime().availableProcessors() * 2;
 
   public RatpackServerBuilder(CoreHttpHandlers coreHandlers) {
-    this.coreHandlers = coreHandlers;
+    this.handler = coreHandlers;
   }
 
   public int getPort() {
@@ -82,7 +82,7 @@ public class RatpackServerBuilder {
   }
 
   public CoreHttpHandlers getCoreHandlers() {
-    return coreHandlers;
+    return handler;
   }
 
   public RatpackServer build() {
@@ -105,7 +105,7 @@ public class RatpackServerBuilder {
   }
 
   protected SimpleChannelUpstreamHandler buildNettyAdapter() {
-    return new NettyRoutingAdapter(coreHandlers);
+    return new NettyRoutingAdapter(handler);
   }
 
   protected ChannelPipelineFactory buildChannelPipelineFactory(final SimpleChannelUpstreamHandler appHandler) {
