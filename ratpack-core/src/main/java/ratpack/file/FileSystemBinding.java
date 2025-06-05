@@ -16,6 +16,8 @@
 
 package ratpack.file;
 
+import ratpack.handling.GroovyChain;
+
 import java.io.File;
 
 /**
@@ -25,7 +27,7 @@ import java.io.File;
  * <p>
  * The file system binding is used by asset serving handlers, among other places.
  *
- * @see ratpack.handling.Chain#assets(String, String...)
+ * @see GroovyChain#assets(String, String...)
  */
 public interface FileSystemBinding {
 

@@ -17,7 +17,7 @@
 package ratpack.handling.internal;
 
 import ratpack.api.Nullable;
-import ratpack.handling.Chain;
+import ratpack.handling.GroovyChain;
 import ratpack.handling.Handler;
 import ratpack.launch.LaunchConfig;
 import ratpack.registry.Registry;
@@ -25,7 +25,7 @@ import ratpack.util.Transformer;
 
 import java.util.List;
 
-public class ChainActionTransformer implements Transformer<List<Handler>, Chain> {
+public class ChainActionTransformer implements Transformer<List<Handler>, GroovyChain> {
 
   private final LaunchConfig launchConfig;
   private final Registry registry;
@@ -35,7 +35,7 @@ public class ChainActionTransformer implements Transformer<List<Handler>, Chain>
     this.registry = registry;
   }
 
-  public Chain transform(List<Handler> handlers) {
+  public GroovyChain transform(List<Handler> handlers) {
     return new DefaultChain(handlers, launchConfig, registry);
   }
 

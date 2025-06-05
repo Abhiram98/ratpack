@@ -21,7 +21,7 @@ import com.google.inject.Module;
 import ratpack.guice.internal.DefaultGuiceBackedHandlerFactory;
 import ratpack.guice.internal.InjectorBackedRegistry;
 import ratpack.guice.internal.JustInTimeInjectorRegistry;
-import ratpack.handling.Chain;
+import ratpack.handling.GroovyChain;
 import ratpack.handling.Handler;
 import ratpack.launch.LaunchConfig;
 import ratpack.registry.Registry;
@@ -122,8 +122,8 @@ import static ratpack.handling.Handlers.chain;
  * </p>
  * <h5>Dependency Injected Handlers</h5>
  * <p>
- * The {@code handler()} methods used to create a Guice backed application take an {@link Action} that operates on a {@link Chain} instance.
- * This chain instance given to this action provides a Guice backed {@link Registry} via its {@link Chain#getRegistry()} method.
+ * The {@code handler()} methods used to create a Guice backed application take an {@link Action} that operates on a {@link GroovyChain} instance.
+ * This chain instance given to this action provides a Guice backed {@link Registry} via its {@link GroovyChain#getRegistry()} method.
  * This registry is able to retrieve objects that were explicitly bound (i.e. defined by a module), and bind objects “just in time”.
  * This means that it can be used to construct dependency injected {@link Handler} implementations.
  * </p>
@@ -174,9 +174,9 @@ public abstract class Guice {
    * @param launchConfig The launch config of the server
    * @param moduleConfigurer The configurer of the {@link ModuleRegistry} to back the created handler
    * @param chainConfigurer The configurer that builds the handler chain
-   * @return A handler that makes all Guice bound objects available to the handlers added to the {@link Chain} given to {@code chainConfigurer}.
+   * @return A handler that makes all Guice bound objects available to the handlers added to the {@link GroovyChain} given to {@code chainConfigurer}.
    */
-  public static Handler handler(LaunchConfig launchConfig, Action<? super ModuleRegistry> moduleConfigurer, final Action<? super Chain> chainConfigurer) {
+  public static Handler handler(LaunchConfig launchConfig, Action<? super ModuleRegistry> moduleConfigurer, final Action<? super GroovyChain> chainConfigurer) {
     return new DefaultGuiceBackedHandlerFactory(launchConfig).create(moduleConfigurer, newInjectorFactory(), new InjectorHandlerTransformer(launchConfig, chainConfigurer));
   }
 
@@ -189,7 +189,7 @@ public abstract class Guice {
    * @param launchConfig The launch config of the server
    * @param moduleConfigurer The configurer of the {@link ModuleRegistry} to back the created handler
    * @param injectorTransformer Takes the final {@link Injector} instance that was created from the modules and returns the {@link Handler} to use
-   * @return A handler that makes all Guice bound objects available to the handlers added to the {@link Chain} given to {@code chainConfigurer}.
+   * @return A handler that makes all Guice bound objects available to the handlers added to the {@link GroovyChain} given to {@code chainConfigurer}.
    */
   public static Handler handler(LaunchConfig launchConfig, Action<? super ModuleRegistry> moduleConfigurer, Transformer<? super Injector, ? extends Handler> injectorTransformer) {
     return new DefaultGuiceBackedHandlerFactory(launchConfig).create(moduleConfigurer, newInjectorFactory(), injectorTransformer);
@@ -208,9 +208,9 @@ public abstract class Guice {
    * @param parentInjector The injector to use as a parent of the injector to be created
    * @param moduleConfigurer The configurer of the {@link ModuleRegistry} to back the created handler
    * @param chainConfigurer The configurer that builds the handler chain
-   * @return A handler that makes all Guice bound objects available to the handlers added to the {@link Chain} given to {@code chainConfigurer}.
+   * @return A handler that makes all Guice bound objects available to the handlers added to the {@link GroovyChain} given to {@code chainConfigurer}.
    */
-  public static Handler handler(LaunchConfig launchConfig, Injector parentInjector, Action<? super ModuleRegistry> moduleConfigurer, final Action<? super Chain> chainConfigurer) {
+  public static Handler handler(LaunchConfig launchConfig, Injector parentInjector, Action<? super ModuleRegistry> moduleConfigurer, final Action<? super GroovyChain> chainConfigurer) {
     return new DefaultGuiceBackedHandlerFactory(launchConfig).create(moduleConfigurer, childInjectorFactory(parentInjector), new InjectorHandlerTransformer(launchConfig, chainConfigurer));
   }
 
@@ -224,7 +224,7 @@ public abstract class Guice {
    * @param parentInjector The injector to use as a parent of the injector to be created
    * @param moduleConfigurer The configurer of the {@link ModuleRegistry} to back the created handler
    * @param injectorTransformer Takes the final {@link Injector} instance that was created from the modules and returns the {@link Handler} to use
-   * @return A handler that makes all Guice bound objects available to the handlers added to the {@link Chain} given to {@code chainConfigurer}.
+   * @return A handler that makes all Guice bound objects available to the handlers added to the {@link GroovyChain} given to {@code chainConfigurer}.
    */
   public static Handler handler(LaunchConfig launchConfig, Injector parentInjector, Action<? super ModuleRegistry> moduleConfigurer, Transformer<? super Injector, ? extends Handler> injectorTransformer) {
     return new DefaultGuiceBackedHandlerFactory(launchConfig).create(moduleConfigurer, childInjectorFactory(parentInjector), injectorTransformer);
@@ -287,9 +287,9 @@ public abstract class Guice {
 
   private static class InjectorHandlerTransformer implements Transformer<Injector, Handler> {
     private final LaunchConfig launchConfig;
-    private final Action<? super Chain> action;
+    private final Action<? super GroovyChain> action;
 
-    public InjectorHandlerTransformer(LaunchConfig launchConfig, Action<? super Chain> action) {
+    public InjectorHandlerTransformer(LaunchConfig launchConfig, Action<? super GroovyChain> action) {
       this.launchConfig = launchConfig;
       this.action = action;
     }

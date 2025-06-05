@@ -22,9 +22,8 @@ import ratpack.guice.Guice
 import ratpack.guice.ModuleRegistry
 import ratpack.guice.internal.DefaultGuiceBackedHandlerFactory
 import ratpack.guice.internal.GuiceBackedHandlerFactory
-import ratpack.handling.Chain
+import ratpack.handling.GroovyChain
 import ratpack.handling.Handler
-import ratpack.handling.Handlers
 import ratpack.launch.HandlerFactory
 import ratpack.launch.LaunchConfig
 import ratpack.launch.LaunchConfigBuilder
@@ -47,7 +46,7 @@ abstract class DefaultRatpackSpec extends InternalRatpackSpec {
   List<Module> modules = []
   Map<String, String> other = [:]
 
-  void handlers(@DelegatesTo(Chain) Closure<?> configurer) {
+  void handlers(@DelegatesTo(GroovyChain) Closure<?> configurer) {
     this.handlersClosure = configurer
   }
 

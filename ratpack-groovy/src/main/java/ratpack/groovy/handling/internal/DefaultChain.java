@@ -20,8 +20,8 @@ import com.google.common.collect.ImmutableList;
 import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
 import ratpack.api.Nullable;
+import ratpack.groovy.handling.GroovyChain;
 import ratpack.groovy.internal.Util;
-import ratpack.groovy.handling.Chain;
 import ratpack.handling.Context;
 import ratpack.handling.Handler;
 import ratpack.handling.internal.ChainBuilder;
@@ -33,158 +33,158 @@ import java.util.List;
 
 import static ratpack.groovy.Groovy.asHandler;
 
-public class DefaultChain extends ratpack.handling.internal.DefaultChain implements Chain {
+public class DefaultChain extends ratpack.handling.internal.DefaultChain implements GroovyChain {
 
   public DefaultChain(List<Handler> handlers, LaunchConfig launchConfig, @Nullable Registry registry) {
     super(handlers, launchConfig, registry);
   }
 
   @Override
-  public Chain handler(Handler handler) {
-    return (Chain) super.handler(handler);
+  public GroovyChain handler(Handler handler) {
+    return (GroovyChain) super.handler(handler);
   }
 
-  public Chain handler(Closure<?> handler) {
+  public GroovyChain handler(Closure<?> handler) {
     return handler(asHandler(handler));
   }
 
-  public Chain prefix(String prefix, Closure<?> chain) {
+  public GroovyChain prefix(String prefix, Closure<?> chain) {
     return prefix(prefix, toHandlerList(chain));
   }
 
   @Override
-  public Chain prefix(String prefix, Handler... handlers) {
-    return (Chain) super.prefix(prefix, handlers);
+  public GroovyChain prefix(String prefix, Handler... handlers) {
+    return (GroovyChain) super.prefix(prefix, handlers);
   }
 
   @Override
-  public Chain prefix(String prefix, List<Handler> handlers) {
-    return (Chain) super.prefix(prefix, handlers);
+  public GroovyChain prefix(String prefix, List<Handler> handlers) {
+    return (GroovyChain) super.prefix(prefix, handlers);
   }
 
   @Override
-  public Chain prefix(String prefix, Action<? super ratpack.handling.Chain> builder) {
-    return (Chain) super.prefix(prefix, builder);
+  public GroovyChain prefix(String prefix, Action<? super ratpack.handling.GroovyChain> builder) {
+    return (GroovyChain) super.prefix(prefix, builder);
   }
 
-  public Chain handler(String path, Closure<?> handler) {
+  public GroovyChain handler(String path, Closure<?> handler) {
     return handler(path, asHandler(handler));
   }
 
   @Override
-  public Chain handler(String path, Handler handler) {
-    return (Chain) super.handler(path, handler);
+  public GroovyChain handler(String path, Handler handler) {
+    return (GroovyChain) super.handler(path, handler);
   }
 
-  public Chain get(String path, Closure<?> handler) {
+  public GroovyChain get(String path, Closure<?> handler) {
     return get(path, asHandler(handler));
   }
 
   @Override
-  public Chain get(String path, Handler handler) {
-    return (Chain) super.get(path, handler);
+  public GroovyChain get(String path, Handler handler) {
+    return (GroovyChain) super.get(path, handler);
   }
 
   @Override
-  public Chain get(Handler handler) {
-    return (Chain) super.get(handler);
+  public GroovyChain get(Handler handler) {
+    return (GroovyChain) super.get(handler);
   }
 
-  public Chain get(Closure<?> handler) {
+  public GroovyChain get(Closure<?> handler) {
     return get("", handler);
   }
 
   @Override
-  public Chain post(String path, Handler handler) {
-    return (Chain) super.post(path, handler);
+  public GroovyChain post(String path, Handler handler) {
+    return (GroovyChain) super.post(path, handler);
   }
 
-  public Chain post(String path, Closure<?> handler) {
+  public GroovyChain post(String path, Closure<?> handler) {
     return post(path, asHandler(handler));
   }
 
   @Override
-  public Chain post(Handler handler) {
-    return (Chain) super.post(handler);
+  public GroovyChain post(Handler handler) {
+    return (GroovyChain) super.post(handler);
   }
 
-  public Chain post(Closure<?> handler) {
+  public GroovyChain post(Closure<?> handler) {
     return post("", handler);
   }
 
-  public Chain put(String path, Closure<?> handler) {
+  public GroovyChain put(String path, Closure<?> handler) {
     return put(path, asHandler(handler));
   }
 
   @Override
-  public Chain put(String path, Handler handler) {
-    return (Chain) super.put(path, handler);
+  public GroovyChain put(String path, Handler handler) {
+    return (GroovyChain) super.put(path, handler);
   }
 
   @Override
-  public Chain put(Handler handler) {
-    return (Chain) super.put(handler);
+  public GroovyChain put(Handler handler) {
+    return (GroovyChain) super.put(handler);
   }
 
-  public Chain put(Closure<?> handler) {
+  public GroovyChain put(Closure<?> handler) {
     return put("", handler);
   }
 
-  public Chain delete(String path, Closure<?> handler) {
+  public GroovyChain delete(String path, Closure<?> handler) {
     return delete(path, asHandler(handler));
   }
 
   @Override
-  public Chain delete(String path, Handler handler) {
-    return (Chain) super.delete(path, handler);
+  public GroovyChain delete(String path, Handler handler) {
+    return (GroovyChain) super.delete(path, handler);
   }
 
   @Override
-  public Chain delete(Handler handler) {
-    return (Chain) super.delete(handler);
+  public GroovyChain delete(Handler handler) {
+    return (GroovyChain) super.delete(handler);
   }
 
-  public Chain delete(Closure<?> handler) {
+  public GroovyChain delete(Closure<?> handler) {
     return delete("", handler);
   }
 
   @Override
-  public Chain assets(String path, String... indexFiles) {
-    return (Chain) super.assets(path, indexFiles);
+  public GroovyChain assets(String path, String... indexFiles) {
+    return (GroovyChain) super.assets(path, indexFiles);
   }
 
-  public Chain register(Object service, Closure<?> handlers) {
+  public GroovyChain register(Object service, Closure<?> handlers) {
     return register(service, toHandlerList(handlers));
   }
 
   @Override
-  public Chain register(Object service, List<Handler> handlers) {
-    return (Chain) super.register(service, handlers);
+  public GroovyChain register(Object service, List<Handler> handlers) {
+    return (GroovyChain) super.register(service, handlers);
   }
 
-  public <T> Chain register(Class<? super T> type, T service, Closure<?> handlers) {
+  public <T> GroovyChain register(Class<? super T> type, T service, Closure<?> handlers) {
     return register(type, service, toHandlerList(handlers));
   }
 
   @Override
-  public <T> Chain register(Class<? super T> type, T service, List<Handler> handlers) {
-    return (Chain) super.register(type, service, handlers);
+  public <T> GroovyChain register(Class<? super T> type, T service, List<Handler> handlers) {
+    return (GroovyChain) super.register(type, service, handlers);
   }
 
   @Override
-  public Chain fileSystem(String path, List<Handler> handlers) {
-    return (Chain) super.fileSystem(path, handlers);
+  public GroovyChain fileSystem(String path, List<Handler> handlers) {
+    return (GroovyChain) super.fileSystem(path, handlers);
   }
 
-  public Chain fileSystem(String path, Closure<?> handlers) {
+  public GroovyChain fileSystem(String path, Closure<?> handlers) {
     return fileSystem(path, toHandlerList(handlers));
   }
 
-  public Chain header(String headerName, String headerValue, Handler handler) {
-    return (Chain) super.header(headerName, headerValue, handler);
+  public GroovyChain header(String headerName, String headerValue, Handler handler) {
+    return (GroovyChain) super.header(headerName, headerValue, handler);
   }
 
-  public Chain header(String headerName, String headerValue, @DelegatesTo(value = Context.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler) {
+  public GroovyChain header(String headerName, String headerValue, @DelegatesTo(value = Context.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler) {
     return header(headerName, headerValue, asHandler(handler));
   }
 

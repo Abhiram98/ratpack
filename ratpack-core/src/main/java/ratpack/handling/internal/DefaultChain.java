@@ -18,7 +18,7 @@ package ratpack.handling.internal;
 
 import com.google.common.collect.ImmutableList;
 import ratpack.api.Nullable;
-import ratpack.handling.Chain;
+import ratpack.handling.GroovyChain;
 import ratpack.handling.Handler;
 import ratpack.handling.Handlers;
 import ratpack.launch.LaunchConfig;
@@ -30,7 +30,7 @@ import java.util.List;
 import static com.google.common.collect.ImmutableList.copyOf;
 import static com.google.common.collect.ImmutableList.of;
 
-public class DefaultChain implements Chain {
+public class DefaultChain implements GroovyChain {
 
   private final List<Handler> handlers;
   private final LaunchConfig launchConfig;
@@ -42,72 +42,72 @@ public class DefaultChain implements Chain {
     this.registry = registry;
   }
 
-  public Chain handler(Handler handler) {
+  public GroovyChain handler(Handler handler) {
     handlers.add(handler);
     return this;
   }
 
-  public Chain prefix(String prefix, Handler... handlers) {
+  public GroovyChain prefix(String prefix, Handler... handlers) {
     return handler(Handlers.prefix(prefix, ImmutableList.copyOf(handlers)));
   }
 
-  public Chain prefix(String prefix, List<Handler> handlers) {
+  public GroovyChain prefix(String prefix, List<Handler> handlers) {
     return handler(Handlers.prefix(prefix, handlers));
   }
 
-  public Chain prefix(String prefix, Action<? super Chain> builder) {
+  public GroovyChain prefix(String prefix, Action<? super GroovyChain> builder) {
     return handler(Handlers.prefix(prefix, Handlers.chainList(launchConfig, getRegistry(), builder)));
   }
 
-  public Chain handler(String path, Handler handler) {
+  public GroovyChain handler(String path, Handler handler) {
     return handler(Handlers.path(path, of(handler)));
   }
 
-  public Chain get(String path, Handler handler) {
+  public GroovyChain get(String path, Handler handler) {
     return handler(Handlers.path(path, of(Handlers.get(), handler)));
   }
 
-  public Chain get(Handler handler) {
+  public GroovyChain get(Handler handler) {
     return get("", handler);
   }
 
-  public Chain post(String path, Handler handler) {
+  public GroovyChain post(String path, Handler handler) {
     return handler(Handlers.path(path, of(Handlers.post(), handler)));
   }
 
-  public Chain post(Handler handler) {
+  public GroovyChain post(Handler handler) {
     return post("", handler);
   }
 
-  public Chain put(String path, Handler handler) {
+  public GroovyChain put(String path, Handler handler) {
     return handler(Handlers.path(path, of(Handlers.put(), handler)));
   }
 
-  public Chain put(Handler handler) {
+  public GroovyChain put(Handler handler) {
     return put("", handler);
   }
 
-  public Chain delete(String path, Handler handler) {
+  public GroovyChain delete(String path, Handler handler) {
     return handler(Handlers.path(path, of(Handlers.delete(), handler)));
   }
 
-  public Chain delete(Handler handler) {
+  public GroovyChain delete(Handler handler) {
     return delete("", handler);
   }
 
-  public Chain assets(String path, String... indexFiles) {
+  public GroovyChain assets(String path, String... indexFiles) {
     return handler(Handlers.assets(path, indexFiles.length == 0 ? launchConfig.getIndexFiles() : copyOf(indexFiles)));
   }
 
-  public Chain register(Object service, List<Handler> handlers) {
+  public GroovyChain register(Object service, List<Handler> handlers) {
     return handler(Handlers.register(service, handlers));
   }
 
-  public <T> Chain register(Class<? super T> type, T service, List<Handler> handlers) {
+  public <T> GroovyChain register(Class<? super T> type, T service, List<Handler> handlers) {
     return handler(Handlers.register(type, service, handlers));
   }
 
-  public Chain fileSystem(String path, List<Handler> handlers) {
+  public GroovyChain fileSystem(String path, List<Handler> handlers) {
     return handler(Handlers.fileSystem(path, handlers));
   }
 
@@ -119,7 +119,7 @@ public class DefaultChain implements Chain {
     return launchConfig;
   }
 
-  public Chain header(String headerName, String headerValue, Handler handler) {
+  public GroovyChain header(String headerName, String headerValue, Handler handler) {
     return handler(Handlers.header(headerName, headerValue, handler));
   }
 

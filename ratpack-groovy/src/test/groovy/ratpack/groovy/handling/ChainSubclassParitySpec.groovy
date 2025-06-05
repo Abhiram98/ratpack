@@ -16,13 +16,14 @@
 
 package ratpack.groovy.handling
 
+import ratpack.handling.GroovyChain
 import ratpack.handling.Handler
 import spock.lang.Specification
 
 class ChainSubclassParitySpec extends Specification {
 
-  def javaType = ratpack.handling.Chain
-  def groovyType = Chain
+  def javaType = GroovyChain
+  def groovyType = ratpack.groovy.handling.GroovyChain
 
   def "groovy chain subclass overrides universally overrides return type"() {
     /*
@@ -56,7 +57,7 @@ class ChainSubclassParitySpec extends Specification {
         def paramList = it.parameterTypes.toList()
         paramList[paramList.size() - 1] = Closure
         def override = groovyType.getDeclaredMethod(it.name, (Class[]) paramList.toArray())
-        assert override.returnType == Chain
+        assert override.returnType == ratpack.groovy.handling.GroovyChain
         assert override.returnType == groovyType
       } catch (NoSuchMethodException ignore) {
         throw new AssertionError("Chain method $it is not overridden in groovy subclass")

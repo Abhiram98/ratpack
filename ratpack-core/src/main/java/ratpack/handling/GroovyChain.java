@@ -80,7 +80,7 @@ import java.util.List;
  * See the {@code ratpack-groovy} library for details.
  * </p>
  */
-public interface Chain {
+public interface GroovyChain {
 
   /**
    * Adds the given {@code Handler} to this {@code Chain}.
@@ -88,7 +88,7 @@ public interface Chain {
    * @param handler the {@code Handler} to add
    * @return this {@code Chain}
    */
-  Chain handler(Handler handler);
+  GroovyChain handler(Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given handlers if the
@@ -131,38 +131,38 @@ public interface Chain {
    * @param handlers the handlers to delegate to
    * @return this {@code Chain}
    */
-  Chain prefix(String prefix, Handler... handlers);
+  GroovyChain prefix(String prefix, Handler... handlers);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given handlers if the
    * relative path starts with the given {@code prefix}.
    * <p>
-   * See {@link Chain#prefix(String, Handler...)} for more details.
+   * See {@link GroovyChain#prefix(String, Handler...)} for more details.
    *
    * @param prefix the relative path to match on
    * @param handlers the handlers to delegate to
    * @return this {@code Chain}
    */
-  Chain prefix(String prefix, List<Handler> handlers);
+  GroovyChain prefix(String prefix, List<Handler> handlers);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given chain if the
    * relative path starts with the given {@code prefix}.
    * <p>
-   * See {@link Chain#prefix(String, Handler...)} for more details.
+   * See {@link GroovyChain#prefix(String, Handler...)} for more details.
    *
    * @param prefix the relative path to match on
    * @param builder the definition of the chain to delegate to
    * @return this {@code Chain}
    */
-  Chain prefix(String prefix, Action<? super Chain> builder);
+  GroovyChain prefix(String prefix, Action<? super GroovyChain> builder);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler} if the relative {@code path}
    * matches the given {@code path} exactly.
    * <p>
    * Nesting {@code path} handlers will not work due to the exact matching, use a combination of {@code path}
-   * and {@code prefix} instead.  See {@link Chain#prefix(String, Handler...)} for details.
+   * and {@code prefix} instead.  See {@link GroovyChain#prefix(String, Handler...)} for details.
    * <pre>
    *   // this will not work
    *   path("person/:id") {
@@ -184,12 +184,12 @@ public interface Chain {
    * @param path the relative path to match exactly on
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#post(String, Handler)
-   * @see Chain#get(String, Handler)
-   * @see Chain#put(String, Handler)
-   * @see Chain#delete(String, Handler)
+   * @see GroovyChain#post(String, Handler)
+   * @see GroovyChain#get(String, Handler)
+   * @see GroovyChain#put(String, Handler)
+   * @see GroovyChain#delete(String, Handler)
    */
-  Chain handler(String path, Handler handler);
+  GroovyChain handler(String path, Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler}
@@ -200,12 +200,12 @@ public interface Chain {
    * @param path the relative path to match on
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#post(String, Handler)
-   * @see Chain#put(String, Handler)
-   * @see Chain#delete(String, Handler)
-   * @see Chain#handler(String, Handler)
+   * @see GroovyChain#post(String, Handler)
+   * @see GroovyChain#put(String, Handler)
+   * @see GroovyChain#delete(String, Handler)
+   * @see GroovyChain#handler(String, Handler)
    */
-  Chain get(String path, Handler handler);
+  GroovyChain get(String path, Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler}
@@ -214,11 +214,11 @@ public interface Chain {
    *
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#post(Handler)
-   * @see Chain#put(Handler)
-   * @see Chain#delete(Handler)
+   * @see GroovyChain#post(Handler)
+   * @see GroovyChain#put(Handler)
+   * @see GroovyChain#delete(Handler)
    */
-  Chain get(Handler handler);
+  GroovyChain get(Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler} if
@@ -229,12 +229,12 @@ public interface Chain {
    * @param path the relative path to match on
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#get(String, Handler)
-   * @see Chain#put(String, Handler)
-   * @see Chain#delete(String, Handler)
-   * @see Chain#handler(String, Handler)
+   * @see GroovyChain#get(String, Handler)
+   * @see GroovyChain#put(String, Handler)
+   * @see GroovyChain#delete(String, Handler)
+   * @see GroovyChain#handler(String, Handler)
    */
-  Chain post(String path, Handler handler);
+  GroovyChain post(String path, Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler} if
@@ -243,11 +243,11 @@ public interface Chain {
    *
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#get(Handler)
-   * @see Chain#put(Handler)
-   * @see Chain#delete(Handler)
+   * @see GroovyChain#get(Handler)
+   * @see GroovyChain#put(Handler)
+   * @see GroovyChain#delete(Handler)
    */
-  Chain post(Handler handler);
+  GroovyChain post(Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler} if
@@ -257,12 +257,12 @@ public interface Chain {
    * @param path the relative path to match on
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#get(String, Handler)
-   * @see Chain#post(String, Handler)
-   * @see Chain#delete(String, Handler)
-   * @see Chain#handler(String, Handler)
+   * @see GroovyChain#get(String, Handler)
+   * @see GroovyChain#post(String, Handler)
+   * @see GroovyChain#delete(String, Handler)
+   * @see GroovyChain#handler(String, Handler)
    */
-  Chain put(String path, Handler handler);
+  GroovyChain put(String path, Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler} if
@@ -270,11 +270,11 @@ public interface Chain {
    *
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#get(Handler)
-   * @see Chain#post(Handler)
-   * @see Chain#delete(Handler)
+   * @see GroovyChain#get(Handler)
+   * @see GroovyChain#post(Handler)
+   * @see GroovyChain#delete(Handler)
    */
-  Chain put(Handler handler);
+  GroovyChain put(Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler} if
@@ -284,12 +284,12 @@ public interface Chain {
    * @param path the relative path to match on
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#get(String, Handler)
-   * @see Chain#post(String, Handler)
-   * @see Chain#put(String, Handler)
-   * @see Chain#handler(String, Handler)
+   * @see GroovyChain#get(String, Handler)
+   * @see GroovyChain#post(String, Handler)
+   * @see GroovyChain#put(String, Handler)
+   * @see GroovyChain#handler(String, Handler)
    */
-  Chain delete(String path, Handler handler);
+  GroovyChain delete(String path, Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that delegates to the given {@code Handler} if
@@ -297,11 +297,11 @@ public interface Chain {
    *
    * @param handler the handler to delegate to
    * @return this {@code Chain}
-   * @see Chain#get(Handler)
-   * @see Chain#post(Handler)
-   * @see Chain#put(Handler)
+   * @see GroovyChain#get(Handler)
+   * @see GroovyChain#post(Handler)
+   * @see GroovyChain#put(Handler)
    */
-  Chain delete(Handler handler);
+  GroovyChain delete(Handler handler);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that serves static assets at the given file system path,
@@ -323,7 +323,7 @@ public interface Chain {
    * @param indexFiles the index files to try if the request is for a directory
    * @return this {@code Chain}
    */
-  Chain assets(String path, String... indexFiles);
+  GroovyChain assets(String path, String... indexFiles);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that inserts the given handlers with the given {@code service} addition.
@@ -335,9 +335,9 @@ public interface Chain {
    * @param service the object to add to the service for the handlers
    * @param handlers the handlers to register the service with
    * @return this {@code Chain}
-   * @see Chain#register(Class, Object, java.util.List)
+   * @see GroovyChain#register(Class, Object, java.util.List)
    */
-  Chain register(Object service, List<Handler> handlers);
+  GroovyChain register(Object service, List<Handler> handlers);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that inserts the given handlers with the given {@code service} addition.
@@ -351,9 +351,9 @@ public interface Chain {
    * @param handlers the handlers to register the service with
    * @param <T> the concrete type of the service addition
    * @return this {@code Chain}
-   * @see Chain#register(Object, java.util.List)
+   * @see GroovyChain#register(Object, java.util.List)
    */
-  <T> Chain register(Class<? super T> type, T service, List<Handler> handlers);
+  <T> GroovyChain register(Class<? super T> type, T service, List<Handler> handlers);
 
   /**
    * Adds a {@code Handler} to this {@code Chain} that changes the {@link ratpack.file.FileSystemBinding}
@@ -365,7 +365,7 @@ public interface Chain {
    * @param handlers the definition of the handler chain
    * @return this {@code Chain}
    */
-  Chain fileSystem(String path, List<Handler> handlers);
+  GroovyChain fileSystem(String path, List<Handler> handlers);
 
   /**
    * The registry that backs this {@code Chain}.
@@ -401,6 +401,6 @@ public interface Chain {
    * @param handler the handler to delegate to
    * @return this {@code Chain}
    */
-  Chain header(String headerName, String headerValue, Handler handler);
+  GroovyChain header(String headerName, String headerValue, Handler handler);
 
 }

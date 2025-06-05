@@ -38,7 +38,7 @@ import ratpack.api.NonBlocking;
  * The {@link Context} that the handler operates on provides the {@link Context#next()} method that passes control to the next handler in the chain.
  * The last handler in the chain is always the “404” handler in that it returns an empty body 404 response to the client.
  * <p>
- * Handler chains are built using the {@link Chain} type, typically during application bootstrapping.
+ * Handler chains are built using the {@link GroovyChain} type, typically during application bootstrapping.
  * <h3>Types of handlers</h3>
  * <p>
  * Handlers do not necessarily generate a response to the request, though they can.
@@ -129,7 +129,7 @@ import ratpack.api.NonBlocking;
  * </pre>
  *
  * @see Handlers
- * @see Chain
+ * @see GroovyChain
  * @see ratpack.registry.Registry
  */
 public interface Handler {

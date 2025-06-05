@@ -78,7 +78,7 @@ public abstract class Handlers {
    * @param action The chain definition
    * @return A handler
    */
-  public static Handler chain(LaunchConfig launchConfig, Action<? super Chain> action) {
+  public static Handler chain(LaunchConfig launchConfig, Action<? super GroovyChain> action) {
     return chain(launchConfig, null, action);
   }
 
@@ -90,7 +90,7 @@ public abstract class Handlers {
    * @param action The chain building action.
    * @return A handler
    */
-  public static Handler chain(LaunchConfig launchConfig, @Nullable Registry registry, Action<? super Chain> action) {
+  public static Handler chain(LaunchConfig launchConfig, @Nullable Registry registry, Action<? super GroovyChain> action) {
     return ChainBuilder.INSTANCE.buildHandler(new ChainActionTransformer(launchConfig, registry), action);
   }
 
@@ -104,7 +104,7 @@ public abstract class Handlers {
    * @return The handlers added by the chain action
    */
   @SuppressWarnings("UnusedDeclaration")
-  public static List<Handler> chainList(LaunchConfig launchConfig, Action<? super Chain> action) {
+  public static List<Handler> chainList(LaunchConfig launchConfig, Action<? super GroovyChain> action) {
     return chainList(launchConfig, null, action);
   }
 
@@ -118,7 +118,7 @@ public abstract class Handlers {
    * @param registry The registry to back the chain with
    * @return The handlers added by the chain action
    */
-  public static List<Handler> chainList(LaunchConfig launchConfig, @Nullable Registry registry, Action<? super Chain> action) {
+  public static List<Handler> chainList(LaunchConfig launchConfig, @Nullable Registry registry, Action<? super GroovyChain> action) {
     return ChainBuilder.INSTANCE.buildList(new ChainActionTransformer(launchConfig, registry), action);
   }
 
