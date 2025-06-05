@@ -27,7 +27,7 @@ import static ratpack.stream.Streams.throttle;
 
 public class MulticastPublisher<T> implements Publisher<T> {
 
-  private final ConcurrentLinkedDeque<Subscriber<? super T>> throttledSubscribers = new ConcurrentLinkedDeque<>();
+  private final ConcurrentLinkedDeque<Subscriber<? super T>> bufferedSubscribers = new ConcurrentLinkedDeque<>();
   private final Publisher<T> upstreamPublisher;
   private final AtomicBoolean requestedUpstream;
   private final AtomicBoolean upstreamFinished;
@@ -49,7 +49,7 @@ public class MulticastPublisher<T> implements Publisher<T> {
           s.onSubscribe(new Subscription() {
             @Override
             public void request(long n) {
-              throttledSubscribers.add(s);
+              bufferedSubscribers.add(s);
               tryUpstreamSubscribe();
             }
 
@@ -57,7 +57,7 @@ public class MulticastPublisher<T> implements Publisher<T> {
             public void cancel() {
               // throttle will deal with cancelling this subscription if the downstream subscriber cancels or throws an exception.
               // The downstream subscriber will be "unsubscribed" from this publisher.
-              throttledSubscribers.remove(s);
+              bufferedSubscribers.remove(s);
             }
           });
         }
@@ -78,7 +78,7 @@ public class MulticastPublisher<T> implements Publisher<T> {
 
         @Override
         public void onNext(T t) {
-          for (Subscriber<? super T> subscriber : throttledSubscribers) {
+          for (Subscriber<? super T> subscriber : bufferedSubscribers) {
             subscriber.onNext(t);
           }
         }
@@ -86,7 +86,7 @@ public class MulticastPublisher<T> implements Publisher<T> {
         @Override
         public void onError(Throwable t) {
           upstreamFinished.set(true);
-          for (Subscriber<? super T> subscriber : throttledSubscribers) {
+          for (Subscriber<? super T> subscriber : bufferedSubscribers) {
             subscriber.onError(t);
           }
         }
@@ -94,7 +94,7 @@ public class MulticastPublisher<T> implements Publisher<T> {
         @Override
         public void onComplete() {
           upstreamFinished.set(true);
-          for (Subscriber<? super T> subscriber : throttledSubscribers) {
+          for (Subscriber<? super T> subscriber : bufferedSubscribers) {
             subscriber.onComplete();
           }
         }
