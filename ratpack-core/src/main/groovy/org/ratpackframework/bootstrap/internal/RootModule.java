@@ -35,7 +35,7 @@ import org.ratpackframework.routing.internal.DefaultResponseFactory;
 import org.ratpackframework.routing.internal.DefaultRoutingBuilderFactory;
 import org.ratpackframework.routing.internal.RoutingBuilderFactory;
 import org.ratpackframework.session.DefaultSessionIdGenerator;
-import org.ratpackframework.session.SessionConfig;
+import org.ratpackframework.session.SessionManager;
 import org.ratpackframework.session.SessionIdGenerator;
 import org.ratpackframework.session.SessionListener;
 import org.ratpackframework.session.internal.DefaultSessionConfig;
@@ -83,7 +83,7 @@ public class RootModule extends AbstractModule {
 
     bind(SessionIdGenerator.class).to(DefaultSessionIdGenerator.class);
     bind(SessionListener.class).to(NoopSessionListener.class);
-    bind(SessionConfig.class).to(DefaultSessionConfig.class);
+    bind(SessionManager.class).to(DefaultSessionConfig.class);
 
     bind(ChannelFactory.class).toProvider(ChannelFactoryProvider.class);
     bind(ChannelPipelineFactory.class).toProvider(ChannelPipelineFactoryProvider.class);
