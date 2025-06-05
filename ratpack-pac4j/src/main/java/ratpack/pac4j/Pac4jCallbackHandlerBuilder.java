@@ -68,12 +68,12 @@ public class Pac4jCallbackHandlerBuilder {
    * </code>
    * </pre>
    *
-   * @param handleProfileFunction the handler function
+   * @param onError the handler function
    * @return the builder
    */
   @SuppressWarnings("unused")
-  public Pac4jCallbackHandlerBuilder handleProfile(BiConsumer<Context, UserProfile> handleProfileFunction) {
-    this.handleProfileFunction = handleProfileFunction;
+  public Pac4jCallbackHandlerBuilder handleProfile(BiConsumer<Context, UserProfile> onError) {
+    this.handleProfileFunction = onError;
     return this;
   }
 
