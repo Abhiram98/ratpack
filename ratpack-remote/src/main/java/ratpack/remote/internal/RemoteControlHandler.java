@@ -36,10 +36,10 @@ public class RemoteControlHandler implements Handler {
   public static final String RESPONSE_CONTENT_TYPE = "application/groovy-remote-control-result";
   public static final String REQUEST_CONTENT_TYPE = "application/groovy-remote-control-command";
 
-  private Injector injector;
+  private Injector registry;
 
   public RemoteControlHandler(Injector injector) {
-    this.injector = injector;
+    this.registry = injector;
   }
 
   private boolean validContentType(Request request) {
@@ -55,7 +55,7 @@ public class RemoteControlHandler implements Handler {
       context.respond(context.getByContent().type(RESPONSE_CONTENT_TYPE, new Runnable() {
         @Override
         public void run() {
-          Registry registry = RegistryBuilder.join(context, Guice.justInTimeRegistry(injector));
+          Registry registry = RegistryBuilder.join(context, Guice.justInTimeRegistry(RemoteControlHandler.this.registry));
           Receiver receiver = new Receiver(ImmutableMap.of("registry", registry));
 
           ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
