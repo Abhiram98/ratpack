@@ -20,7 +20,7 @@ import java.util.Map;
 
 public interface TemplateRenderer {
 
-  void render(Map<String, ?> model, String templateId);
+  void render(Map<String, ?> model, String templateName);
 
   void render(String templateId);
 
