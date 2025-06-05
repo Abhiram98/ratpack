@@ -25,14 +25,14 @@ import org.ratpackframework.handling.Handler;
 import java.io.File;
 import java.util.List;
 
-public class FileSystemContextHandler implements Handler {
+public class FileSystemBindingHandler implements Handler {
 
   private final File file;
   private final List<Handler> delegate;
   private final boolean absolute;
   private final FileSystemBinding absoluteContext;
 
-  public FileSystemContextHandler(File file, ImmutableList<Handler> delegate) {
+  public FileSystemBindingHandler(File file, ImmutableList<Handler> delegate) {
     this.file = file;
     this.delegate = delegate;
     this.absolute = file.isAbsolute();

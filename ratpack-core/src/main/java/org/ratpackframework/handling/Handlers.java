@@ -19,7 +19,7 @@ package org.ratpackframework.handling;
 import com.google.common.collect.ImmutableList;
 import org.ratpackframework.file.internal.DirectoryStaticAssetRequestHandler;
 import org.ratpackframework.file.internal.FileStaticAssetRequestHandler;
-import org.ratpackframework.file.internal.FileSystemContextHandler;
+import org.ratpackframework.file.internal.FileSystemBindingHandler;
 import org.ratpackframework.file.internal.TargetFileStaticAssetRequestHandler;
 import org.ratpackframework.handling.internal.*;
 import org.ratpackframework.http.internal.MethodHandler;
@@ -166,7 +166,7 @@ public abstract class Handlers {
    * @return A handler
    */
   public static Handler fileSystem(String path, List<Handler> handlers) {
-    return new FileSystemContextHandler(new File(path), ImmutableList.copyOf(handlers));
+    return new FileSystemBindingHandler(new File(path), ImmutableList.copyOf(handlers));
   }
 
   /**
