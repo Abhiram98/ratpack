@@ -415,11 +415,11 @@ public interface Context extends Registry {
    * will be returned to the client. Otherwise, the given runnable will be executed (it should send a response)
    * and the "Last-Modified" header will be set by this method.
    *
-   * @param date The effective last modified date of the response
+   * @param lastModified The effective last modified date of the response
    * @param runnable The response sending action if the response needs to be sent
    */
   @NonBlocking
-  void lastModified(Date date, Runnable runnable);
+  void lastModified(Date lastModified, Runnable runnable);
 
   /**
    * Parse the request into the given type, using no options (or more specifically an instance of {@link ratpack.parse.NullParseOpts} as the options).
