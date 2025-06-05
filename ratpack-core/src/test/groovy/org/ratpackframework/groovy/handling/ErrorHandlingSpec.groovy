@@ -21,7 +21,6 @@ import org.ratpackframework.handling.Exchange
 import org.ratpackframework.test.DefaultRatpackSpec
 
 import static ClosureHandlers.get
-import static ClosureHandlers.service
 
 class ErrorHandlingSpec extends DefaultRatpackSpec {
 
