@@ -79,7 +79,7 @@ public class ErrorHandler implements Handler<ErroredHttpServerRequest> {
   }
 
   void renderException(Exception exception, HttpServerRequest request, AsyncResultHandler<Buffer> handler) {
-    DecodedStackTrace decodedStackTrace = decodeStackTrace(exception);
+    StackTrace decodedStackTrace = decodeStackTrace(exception);
     Map<String, Object> model = new LinkedHashMap<String, Object>();
     model.put("title", exception.getClass().getName());
     model.put("message", exception.getMessage());
@@ -95,17 +95,17 @@ public class ErrorHandler implements Handler<ErroredHttpServerRequest> {
     templateRenderer.renderError(model, handler);
   }
 
-  private static class DecodedStackTrace {
+  private static class StackTrace {
     final String html;
     final StackTraceElement rootCause;
 
-    DecodedStackTrace(String html, StackTraceElement rootCause) {
+    StackTrace(String html, StackTraceElement rootCause) {
       this.html = html;
       this.rootCause = rootCause;
     }
   }
 
-  protected static DecodedStackTrace decodeStackTrace(Exception exception) {
+  protected static StackTrace decodeStackTrace(Exception exception) {
     StringBuilder html = new StringBuilder();
     html.append(exception.toString()).append("\n");
     StackTraceElement rootCause = null;
@@ -121,7 +121,7 @@ public class ErrorHandler implements Handler<ErroredHttpServerRequest> {
       }
     }
 
-    return new DecodedStackTrace(html.toString(), rootCause);
+    return new StackTrace(html.toString(), rootCause);
   }
 
 
