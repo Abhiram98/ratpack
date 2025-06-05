@@ -148,11 +148,11 @@ public interface Registry {
    * Returns the first object whose declared type is assignment compatible with the given type and who satisfies the given predicate.
    *
    * @param type the type of object to search for
-   * @param predicate a predicate to check objects against
+   * @param function a predicate to check objects against
    * @param <T> the type of the object to search for
    * @return An optional of the object of the specified type that satisfied the specified predicate
    */
-  <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate);
+  <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function);
 
   /**
    * Returns all of the objects whose declared type is assignment compatible with the given type and who satisfy the given predicate.
