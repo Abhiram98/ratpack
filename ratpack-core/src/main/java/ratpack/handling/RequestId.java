@@ -48,10 +48,10 @@ public interface RequestId {
     /**
      * Generate a request ID with a “unique” ID value.
      *
-     * @param context the handling context
+     * @param request the handling context
      * @return a unique request ID
      */
-    RequestId generate(Context context);
+    RequestId generate(Context request);
   }
 
   /**

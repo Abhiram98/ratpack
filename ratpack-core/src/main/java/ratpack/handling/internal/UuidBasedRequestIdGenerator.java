@@ -28,7 +28,7 @@ public class UuidBasedRequestIdGenerator implements RequestId.Generator {
   public static final RequestId.Generator INSTANCE = new UuidBasedRequestIdGenerator();
 
   @Override
-  public RequestId generate(Context context) {
+  public RequestId generate(Context request) {
     Random random = ThreadLocalRandom.current();
     return new DefaultRequestId(new UUID(random.nextLong(), random.nextLong()).toString());
   }
