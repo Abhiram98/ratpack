@@ -29,19 +29,19 @@ import java.util.Map;
 
 public class ContentNegotiationHandler implements Handler {
 
-  private final Map<String, Block> blocks;
+  private final Map<String, Block> handlers;
   private final Handler noMatchHandler;
   private final Handler unspecifiedHandler;
 
   public ContentNegotiationHandler(Map<String, Block> blocks, Handler noMatchHandler, Handler unspecifiedHandler) {
-    this.blocks = blocks;
+    this.handlers = blocks;
     this.noMatchHandler = noMatchHandler;
     this.unspecifiedHandler = unspecifiedHandler;
   }
 
   @Override
   public void handle(Context context) throws Exception {
-    if (blocks.isEmpty()) {
+    if (handlers.isEmpty()) {
       noMatchHandler.handle(context);
       return;
     }
@@ -50,13 +50,13 @@ public class ContentNegotiationHandler implements Handler {
     if (Strings.isNullOrEmpty(acceptHeader)) {
       unspecifiedHandler.handle(context);
     } else {
-      List<String> types = ImmutableList.copyOf(blocks.keySet()).reverse();
+      List<String> types = ImmutableList.copyOf(handlers.keySet()).reverse();
       String winner = MimeParse.bestMatch(types, acceptHeader);
       if (Strings.isNullOrEmpty(winner)) {
         noMatchHandler.handle(context);
       } else {
         context.getResponse().contentType(winner);
-        blocks.get(winner).execute();
+        handlers.get(winner).execute();
       }
     }
   }
