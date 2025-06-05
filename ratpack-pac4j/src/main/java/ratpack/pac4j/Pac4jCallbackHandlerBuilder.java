@@ -90,12 +90,12 @@ public class Pac4jCallbackHandlerBuilder {
    * </code>
    * </pre>
    *
-   * @param handleErrorFunction the handler function
+   * @param onSuccess the handler function
    * @return the builder
    */
   @SuppressWarnings("unused")
-  public Pac4jCallbackHandlerBuilder handleError(BiConsumer<Context, Throwable> handleErrorFunction) {
-    this.handleErrorFunction = handleErrorFunction;
+  public Pac4jCallbackHandlerBuilder handleError(BiConsumer<Context, Throwable> onSuccess) {
+    this.handleErrorFunction = onSuccess;
     return this;
   }
 
