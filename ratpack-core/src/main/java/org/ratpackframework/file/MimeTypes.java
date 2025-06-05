@@ -29,9 +29,9 @@ public interface MimeTypes {
   /**
    * Calculate the mime type for the given file.
    *
-   * @param file The file to calculate the mime type for.
+   * @param name The file to calculate the mime type for.
    * @return The mime type for the file.
    */
-  String getContentType(File file);
+  String getContentType(File name);
 
 }
