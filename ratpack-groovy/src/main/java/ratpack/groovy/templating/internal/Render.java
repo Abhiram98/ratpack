@@ -33,7 +33,7 @@ import static ratpack.util.ExceptionUtils.uncheck;
 public class Render {
 
   private final ExecControl execControl;
-  private final ByteBuf byteBuf;
+  private final ByteBuf bufferAllocator;
   private final LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache;
   private final TemplateSource templateSource;
   private final Map<String, ?> model;
@@ -41,7 +41,7 @@ public class Render {
 
   public Render(ExecControl execControl, ByteBuf byteBuf, LoadingCache<TemplateSource, CompiledTemplate> compiledTemplateCache, TemplateSource templateSource, final Map<String, ?> model, Function<String, TemplateSource> includeTransformer) {
     this.execControl = execControl;
-    this.byteBuf = byteBuf;
+    this.bufferAllocator = byteBuf;
     this.compiledTemplateCache = compiledTemplateCache;
     this.templateSource = templateSource;
     this.model = model;
@@ -52,8 +52,8 @@ public class Render {
     return execControl.promise(f -> {
         try {
           CompiledTemplate fromCache = getFromCache(compiledTemplateCache, templateSource);
-          Render.this.execute(fromCache, model, byteBuf);
-          f.success(byteBuf);
+          Render.this.execute(fromCache, model, bufferAllocator);
+          f.success(bufferAllocator);
         } catch (Throwable e) {
           f.error(e);
         }
