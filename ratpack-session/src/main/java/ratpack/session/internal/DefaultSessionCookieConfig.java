@@ -16,9 +16,9 @@
 
 package ratpack.session.internal;
 
-import ratpack.session.SessionCookieConfig;
+import ratpack.session.SessionIdCookieConfig;
 
-public class DefaultSessionCookieConfig implements SessionCookieConfig {
+public class DefaultSessionCookieConfig implements SessionIdCookieConfig {
 
   private final int expiresMins;
   private final String domain;

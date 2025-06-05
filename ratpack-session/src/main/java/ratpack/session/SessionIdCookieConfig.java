@@ -16,7 +16,7 @@
 
 package ratpack.session;
 
-public interface SessionCookieConfig {
+public interface SessionIdCookieConfig {
 
   int getExpiresMins();
   String getDomain();

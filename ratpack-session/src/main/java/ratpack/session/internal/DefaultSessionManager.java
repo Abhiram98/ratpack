@@ -17,7 +17,7 @@
 package ratpack.session.internal;
 
 import com.google.inject.Singleton;
-import ratpack.session.SessionCookieConfig;
+import ratpack.session.SessionIdCookieConfig;
 import ratpack.session.SessionIdGenerator;
 import ratpack.session.SessionListener;
 import ratpack.session.SessionManager;
@@ -31,10 +31,10 @@ public class DefaultSessionManager implements SessionManager {
 
   private final SessionIdGenerator idGenerator;
   private final List<SessionListener> sessionListeners = new ArrayList<SessionListener>(1);
-  private final SessionCookieConfig sessionCookieConfig;
+  private final SessionIdCookieConfig sessionCookieConfig;
 
   @Inject
-  public DefaultSessionManager(SessionIdGenerator idGenerator, SessionCookieConfig sessionCookieConfig) {
+  public DefaultSessionManager(SessionIdGenerator idGenerator, SessionIdCookieConfig sessionCookieConfig) {
     this.idGenerator = idGenerator;
     this.sessionCookieConfig = sessionCookieConfig;
   }
