@@ -36,10 +36,10 @@ public class TemplateCompiler {
   }
 
   public void renderFile(String templateFileName, final AsyncResultHandler<CompiledTemplate> handler) {
-    renderFile(templateFileName, Collections.emptyMap(), handler);
+    compileFileTemplate(templateFileName, Collections.emptyMap(), handler);
   }
 
-  public void renderFile(String templateFileName, final Map<Object, Object> model, final AsyncResultHandler<CompiledTemplate> handler) {
+  public void compileFileTemplate(String templateFileName, final Map<Object, Object> model, final AsyncResultHandler<CompiledTemplate> handler) {
     vertx.fileSystem().readFile(getTemplatePath(templateFileName), new AsyncResultHandler<Buffer>() {
       @Override
       public void handle(AsyncResult<Buffer> event) {
