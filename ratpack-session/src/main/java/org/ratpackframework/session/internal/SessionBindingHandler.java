@@ -39,7 +39,7 @@ public class SessionBindingHandler implements Handler {
     Registry<Object> registry = new LazyChildRegistry<>(context, Session.class, new Factory<Session>() {
       public Session create() {
         SessionManager sessionManager = context.get(SessionManager.class);
-        final ExchangeSessionManager exchangeSessionManager = new ExchangeSessionManager(context, sessionManager);
+        final RequestSessionManager exchangeSessionManager = new RequestSessionManager(context, sessionManager);
         return exchangeSessionManager.getSession();
       }
     });
