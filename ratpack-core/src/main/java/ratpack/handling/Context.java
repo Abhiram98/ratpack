@@ -330,10 +330,10 @@ public interface Context extends Registry {
   /**
    * Sends a temporary redirect response (i.e. statusCode 302) to the client using the specified redirect location URL.
    *
-   * @param location the redirect location URL
+   * @param to the redirect location URL
    * @throws NotInRegistryException if there is no {@link Redirector} in the current service but one is provided by default
    */
-  void redirect(String location) throws NotInRegistryException;
+  void redirect(String to) throws NotInRegistryException;
 
   /**
    * Sends a redirect response location URL and status code (which should be in the 3xx range).
