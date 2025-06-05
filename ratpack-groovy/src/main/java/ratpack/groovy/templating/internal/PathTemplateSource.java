@@ -22,13 +22,13 @@ import ratpack.util.internal.IoUtils;
 import java.io.File;
 import java.io.IOException;
 
-class FileTemplateSource implements TemplateSource {
+class PathTemplateSource implements TemplateSource {
 
   private final File file;
   private final String name;
   private final String id;
 
-  public FileTemplateSource(File file, String name, boolean reloadable) {
+  public PathTemplateSource(File file, String name, boolean reloadable) {
     this.file = file;
     this.name = name;
     this.id = file.getAbsolutePath() + File.separator + (reloadable ? file.lastModified() : 0);
@@ -51,7 +51,7 @@ class FileTemplateSource implements TemplateSource {
       return false;
     }
 
-    FileTemplateSource that = (FileTemplateSource) o;
+    PathTemplateSource that = (PathTemplateSource) o;
 
     if (!id.equals(that.id)) {
       return false;

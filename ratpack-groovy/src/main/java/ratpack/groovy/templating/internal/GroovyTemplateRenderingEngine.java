@@ -66,13 +66,13 @@ public class GroovyTemplateRenderingEngine {
 
   public void renderTemplate(ByteBuf buffer, final String templateId, final Map<String, ?> model, final Action<Result<ByteBuf>> handler) throws Exception {
     final File templateFile = getTemplateFile(templateId);
-    render(buffer, new FileTemplateSource(templateFile, templateId, reloadable), model, handler);
+    render(buffer, new PathTemplateSource(templateFile, templateId, reloadable), model, handler);
   }
 
   public void renderError(ByteBuf buffer, Map<String, ?> model, Action<Result<ByteBuf>> handler) throws Exception {
     final File errorTemplate = getTemplateFile(ERROR_TEMPLATE);
     if (errorTemplate.exists()) {
-      render(buffer, new FileTemplateSource(errorTemplate, ERROR_TEMPLATE, reloadable), model, handler);
+      render(buffer, new PathTemplateSource(errorTemplate, ERROR_TEMPLATE, reloadable), model, handler);
     } else {
       render(buffer, new ResourceTemplateSource(ERROR_TEMPLATE, byteBufAllocator), model, handler);
     }
@@ -82,7 +82,7 @@ public class GroovyTemplateRenderingEngine {
     try {
       new Render(buffer, compiledTemplateCache, templateSource, model, handler, new Transformer<String, TemplateSource>() {
         public TemplateSource transform(String templateName) {
-          return new FileTemplateSource(new File(templateDir, templateName), templateName, reloadable);
+          return new PathTemplateSource(new File(templateDir, templateName), templateName, reloadable);
         }
       });
     } catch (Exception e) {
