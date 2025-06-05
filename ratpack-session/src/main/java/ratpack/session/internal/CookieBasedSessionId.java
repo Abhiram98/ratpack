@@ -79,7 +79,7 @@ public class CookieBasedSessionId implements SessionId {
     return id;
   }
 
-  private void setCookie(String value, int expiryMins) {
+  private void setCookie(String value, int expiration) {
     DefaultCookie cookie = new DefaultCookie(COOKIE_NAME, value);
 
     String cookieDomain = cookieConfig.getDomain();
@@ -92,8 +92,8 @@ public class CookieBasedSessionId implements SessionId {
       cookie.setPath(cookiePath);
     }
 
-    if (expiryMins > 0) {
-      cookie.setMaxAge(expiryMins * 60);
+    if (expiration > 0) {
+      cookie.setMaxAge(expiration * 60);
     }
 
     response.getCookies().add(cookie);
