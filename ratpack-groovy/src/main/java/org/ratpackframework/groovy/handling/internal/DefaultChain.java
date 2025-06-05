@@ -49,7 +49,7 @@ public class DefaultChain implements Chain {
     add(Handlers.path(path, chainBuildingHandler(handlers)));
   }
 
-  public void handler(String path, @DelegatesTo(value = Exchange.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler) {
+  public void prefix(String path, @DelegatesTo(value = Exchange.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler) {
     add(Handlers.handler(path, ClosureHandlers.handler(handler)));
   }
 
