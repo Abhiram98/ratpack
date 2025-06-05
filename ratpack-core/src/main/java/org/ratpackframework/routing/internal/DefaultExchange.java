@@ -18,7 +18,7 @@ package org.ratpackframework.routing.internal;
 
 import io.netty.channel.ChannelHandlerContext;
 import org.ratpackframework.context.Context;
-import org.ratpackframework.context.internal.ObjectHoldingContext;
+import org.ratpackframework.context.internal.ObjectHoldingHierarchicalContext;
 import org.ratpackframework.error.ErrorHandlingContext;
 import org.ratpackframework.file.FileSystemContext;
 import org.ratpackframework.routing.Exchange;
@@ -88,12 +88,12 @@ public class DefaultExchange implements Exchange {
 
   @Override
   public void nextWithContext(Object object, Handler... handlers) {
-    doNext(new ObjectHoldingContext(this.context, object), CollectionUtils.toList(handlers), next);
+    doNext(new ObjectHoldingHierarchicalContext(this.context, object), CollectionUtils.toList(handlers), next);
   }
 
   @Override
   public void nextWithContext(Object object, Iterable<Handler> handlers) {
-    doNext(new ObjectHoldingContext(this.context, object), CollectionUtils.toList(handlers), next);
+    doNext(new ObjectHoldingHierarchicalContext(this.context, object), CollectionUtils.toList(handlers), next);
   }
 
   @Override

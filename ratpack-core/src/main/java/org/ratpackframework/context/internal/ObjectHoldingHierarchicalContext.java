@@ -19,11 +19,11 @@ package org.ratpackframework.context.internal;
 import org.ratpackframework.context.Context;
 import org.ratpackframework.context.ContextSupport;
 
-public class ObjectHoldingContext extends ContextSupport {
+public class ObjectHoldingHierarchicalContext extends ContextSupport {
 
   private final Object value;
 
-  public ObjectHoldingContext(Context parent, Object value) {
+  public ObjectHoldingHierarchicalContext(Context parent, Object value) {
     super(parent);
     this.value = value;
   }
