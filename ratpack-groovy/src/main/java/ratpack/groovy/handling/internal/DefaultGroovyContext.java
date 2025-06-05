@@ -84,10 +84,10 @@ public class DefaultGroovyContext implements GroovyContext {
   @Override
   public void byMethod(Closure<?> closure) {
     ByMethodHandler handler = getByMethod();
-    GroovyByMethodHandler groovyHandler = new DefaultGroovyByMethodHandler(this, handler);
-    ClosureUtil.configureDelegateFirst(groovyHandler, closure);
+    GroovyByMethodHandler spec = new DefaultGroovyByMethodHandler(this, handler);
+    ClosureUtil.configureDelegateFirst(spec, closure);
     try {
-      groovyHandler.handle(this);
+      spec.handle(this);
     } catch (Exception e) {
       delegate.error(e);
     }
