@@ -30,9 +30,9 @@ public class JavaSerializationSessionValueSerializer implements SessionValueSeri
   }
 
   @Override
-  public <T> T deserialize(Class<T> type, InputStream inputStream) throws IOException {
+  public <T> T deserialize(Class<T> type, InputStream in) throws IOException {
     try {
-      ObjectInputStream objectInputStream = new ObjectInputStream(inputStream);
+      ObjectInputStream objectInputStream = new ObjectInputStream(in);
       Object value = objectInputStream.readObject();
       if (type.isInstance(value)) {
         return type.cast(value);

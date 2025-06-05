@@ -23,5 +23,5 @@ import java.io.OutputStream;
 public interface SessionValueSerializer {
   <T> void serialize(Class<T> type, T value, OutputStream out) throws IOException;
 
-  <T> T deserialize(Class<T> type, InputStream inputStream) throws IOException;
+  <T> T deserialize(Class<T> type, InputStream in) throws IOException;
 }
