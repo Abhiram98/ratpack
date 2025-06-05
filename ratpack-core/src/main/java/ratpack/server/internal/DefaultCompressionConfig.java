@@ -23,7 +23,7 @@ public class DefaultCompressionConfig implements CompressionConfig {
 
   private final boolean compressResponses;
   private final long compressionMinSize;
-  private final ImmutableSet<String> compressionMimeTypeWhiteList;
+  private final ImmutableSet<String> mimeTypeWhiteList;
   private final ImmutableSet<String> compressionMimeTypeBlackList;
 
   public DefaultCompressionConfig(
@@ -34,7 +34,7 @@ public class DefaultCompressionConfig implements CompressionConfig {
   ) {
     this.compressResponses = compressResponses;
     this.compressionMinSize = compressionMinSize;
-    this.compressionMimeTypeWhiteList = compressionMimeTypeWhiteList;
+    this.mimeTypeWhiteList = compressionMimeTypeWhiteList;
     this.compressionMimeTypeBlackList = compressionMimeTypeBlackList;
   }
 
@@ -50,7 +50,7 @@ public class DefaultCompressionConfig implements CompressionConfig {
 
   @Override
   public ImmutableSet<String> getCompressionMimeTypeWhiteList() {
-    return compressionMimeTypeWhiteList;
+    return mimeTypeWhiteList;
   }
 
   @Override
