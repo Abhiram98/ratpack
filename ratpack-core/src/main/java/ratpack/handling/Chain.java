@@ -152,10 +152,10 @@ public interface Chain {
    * See {@link Chain#prefix(String, Handler...)} for more details.
    *
    * @param prefix the relative path to match on
-   * @param builder the definition of the chain to delegate to
+   * @param action the definition of the chain to delegate to
    * @return this {@code GroovyChain}
    */
-  Chain prefix(String prefix, Action<? super Chain> builder);
+  Chain prefix(String prefix, Action<? super Chain> action);
 
   /**
    * Adds a {@code Handler} to this {@code GroovyChain} that delegates to the given {@code Handler} if the relative {@code path}
