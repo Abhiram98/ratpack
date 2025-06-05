@@ -50,7 +50,7 @@ public interface Chain {
 
   Chain prefix(String prefix, List<Handler> handlers);
 
-  Chain prefix(String prefix, Action<? super Chain> chainAction);
+  Chain prefix(String prefix, Action<? super Chain> builder);
 
   /**
    * Add a path handler to the chain being constructed for the given path.
