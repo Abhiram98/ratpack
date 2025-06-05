@@ -19,14 +19,14 @@ package ratpack.groovy.handling.internal;
 import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
 import ratpack.api.NonBlocking;
-import ratpack.groovy.handling.GroovyByMethodHandler;
+import ratpack.groovy.handling.GroovyByMethodSpec;
 import ratpack.groovy.handling.GroovyContext;
 import ratpack.handling.ByMethodHandler;
 import ratpack.handling.Context;
 
 import static ratpack.groovy.internal.ClosureUtil.delegateFirstRunnable;
 
-public class DefaultGroovyByMethodHandler implements GroovyByMethodHandler {
+public class DefaultGroovyByMethodHandler implements GroovyByMethodSpec {
 
   private final GroovyContext groovyContext;
   private final ByMethodHandler delegate;
@@ -37,37 +37,37 @@ public class DefaultGroovyByMethodHandler implements GroovyByMethodHandler {
   }
 
   @Override
-  public GroovyByMethodHandler get(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByMethodSpec get(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     get(delegateFirstRunnable(groovyContext, groovyContext, closure));
     return this;
   }
 
   @Override
-  public GroovyByMethodHandler post(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByMethodSpec post(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     post(delegateFirstRunnable(groovyContext, groovyContext, closure));
     return this;
   }
 
   @Override
-  public GroovyByMethodHandler put(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByMethodSpec put(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     put(delegateFirstRunnable(groovyContext, groovyContext, closure));
     return this;
   }
 
   @Override
-  public GroovyByMethodHandler patch(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByMethodSpec patch(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     patch(delegateFirstRunnable(groovyContext, groovyContext, closure));
     return this;
   }  
 
   @Override
-  public GroovyByMethodHandler delete(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByMethodSpec delete(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     delete(delegateFirstRunnable(groovyContext, groovyContext, closure));
     return this;
   }
 
   @Override
-  public GroovyByMethodHandler named(String methodName, @DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByMethodSpec named(String methodName, @DelegatesTo(GroovyContext.class) Closure<?> closure) {
     named(methodName, delegateFirstRunnable(groovyContext, groovyContext, closure));
     return this;
   }

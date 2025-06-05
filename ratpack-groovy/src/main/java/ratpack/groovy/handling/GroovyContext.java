@@ -37,7 +37,7 @@ public interface GroovyContext extends Context {
    *
    * @param closure defines the action to take for different HTTP methods
    */
-  void byMethod(@DelegatesTo(GroovyByMethodHandler.class) Closure<?> closure);
+  void byMethod(@DelegatesTo(GroovyByMethodSpec.class) Closure<?> closure);
 
   /**
    * Responds based on the client's preferred response content type (i.e. content negotiation).
