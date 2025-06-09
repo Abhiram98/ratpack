@@ -8,16 +8,16 @@ class CookiesSpec extends DefaultRatpackSpec {
     given:
     routing {
       get("/get/:name") {
-        text request.oneCookie(request.urlParams.name)
+        text request.oneCookie(request.getPathParams.name)
       }
 
       get("/set/:name/:value") {
-        cookie(it.urlParams.name, it.urlParams.value)
+        cookie(it.getPathParams.name, it.getPathParams.value)
         end()
       }
 
       get("/clear/:name") {
-        expireCookie(it.urlParams.name)
+        expireCookie(it.getPathParams.name)
         end()
       }
     }

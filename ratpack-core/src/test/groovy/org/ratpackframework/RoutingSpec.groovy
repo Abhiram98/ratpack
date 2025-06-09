@@ -46,10 +46,10 @@ class RoutingSpec extends DefaultRatpackSpec {
     given:
     routing {
       getRe("/a(.+)") {
-        text "a:" + request.urlParams
+        text "a:" + request.getPathParams
       }
       getRe("/b(.+)") {
-        text "b:" + request.urlParams
+        text "b:" + request.getPathParams
       }
     }
 
