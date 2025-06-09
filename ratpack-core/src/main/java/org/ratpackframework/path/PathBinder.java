@@ -20,6 +20,6 @@ import org.ratpackframework.api.Nullable;
 
 public interface PathBinder {
 
-  PathBinding bind(String path, @Nullable PathBinding pathBinding);
+  PathBinding bind(String path, @Nullable PathBinding parentBinding);
 
 }
