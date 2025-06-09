@@ -35,7 +35,7 @@ class ThrottleSpec extends Specification {
 
   def "can use throttle"() {
     def t = Throttle.ofSize(1)
-    def v = execHarness.execute {
+    def v = execHarness.yield {
       execHarness.control.promise { it.success("foo") }.throttled(t)
     }
 

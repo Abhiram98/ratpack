@@ -33,8 +33,7 @@ public class DefaultExecHarness implements ExecHarness {
     this.controller = controller;
   }
 
-  @Override
-  public <T> ExecResult<T> execute(final Function<Execution, Promise<T>> func) throws Exception {
+  public <T> ExecResult<T> yield(final Function<Execution, Promise<T>> func) throws Exception {
     final AtomicReference<ExecResult<T>> reference = new AtomicReference<>();
     final CountDownLatch latch = new CountDownLatch(1);
 

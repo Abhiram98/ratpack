@@ -45,10 +45,10 @@ public interface ExecHarness extends AutoCloseable {
    * @return the result of the execution
    * @throws Exception any thrown by the function, or the promise failure exception
    */
-  public <T> ExecResult<T> execute(Function<Execution, Promise<T>> func) throws Exception;
+  public <T> ExecResult<T> yield(Function<Execution, Promise<T>> func) throws Exception;
 
   /**
-   * Creates an exec harness, {@link #execute(ratpack.func.Function) executes} the given function with it before closing it, then returning execution result.
+   * Creates an exec harness, {@link #yield(ratpack.func.Function) executes} the given function with it before closing it, then returning execution result.
    *
    * @param func a function that exercises some code that returns a promise
    * @param <T> the type of promised value
@@ -57,7 +57,7 @@ public interface ExecHarness extends AutoCloseable {
    */
   static public <T> ExecResult<T> yield(Function<Execution, Promise<T>> func) throws Exception {
     try (ExecHarness harness = UnitTest.execHarness()) {
-      return harness.execute(func);
+      return harness.yield(func);
     }
   }
 
