@@ -59,7 +59,7 @@ public class JustInTimeExecControl implements ExecControl {
 
   @Override
   public ExecStarter exec() {
-    return getDelegate().exec();
+    return getDelegate().fork();
   }
 
   @Override

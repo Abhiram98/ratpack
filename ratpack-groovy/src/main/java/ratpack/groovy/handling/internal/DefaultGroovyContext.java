@@ -202,7 +202,7 @@ public class DefaultGroovyContext implements GroovyContext {
 
   @Override
   public ExecStarter exec() {
-    return delegate.exec();
+    return delegate.fork();
   }
 
   @Override

@@ -249,7 +249,7 @@ public interface ExecHarness extends ExecControl, AutoCloseable {
    * {@inheritDoc}
    */
   default ExecStarter exec() {
-    return getControl().exec();
+    return getControl().fork();
   }
 
   /**

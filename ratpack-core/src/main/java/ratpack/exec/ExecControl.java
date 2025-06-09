@@ -252,7 +252,7 @@ public interface ExecControl {
    *
    * @return an execution starter that can be used to configure and start a new execution.
    */
-  ExecStarter exec();
+  ExecStarter fork();
 
   /**
    * Process streams of data asynchronously with non-blocking back pressure.

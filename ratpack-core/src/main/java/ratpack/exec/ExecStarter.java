@@ -24,7 +24,7 @@ import ratpack.registry.RegistrySpec;
 /**
  * Effectively a builder for a new {@link Execution}.
  *
- * @see ExecControl#exec()
+ * @see ExecControl#fork()
  */
 public interface ExecStarter {
 
