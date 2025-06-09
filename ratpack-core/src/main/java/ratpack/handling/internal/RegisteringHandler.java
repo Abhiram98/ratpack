@@ -18,6 +18,7 @@ package ratpack.handling.internal;
 
 import ratpack.handling.Context;
 import ratpack.handling.Handler;
+import ratpack.registry.Registries;
 import ratpack.registry.Registry;
 
 import static ratpack.registry.Registries.registry;
@@ -34,7 +35,7 @@ public class RegisteringHandler implements Handler {
 
   public <T> RegisteringHandler(Class<? super T> type, T object, Handler handler) {
     this.handler = handler;
-    this.registry = registry(type, object);
+    this.registry = Registries.just(type, object);
   }
 
   public void handle(Context context) {

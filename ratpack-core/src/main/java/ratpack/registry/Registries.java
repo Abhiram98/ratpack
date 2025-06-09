@@ -37,7 +37,7 @@ public abstract class Registries {
    * @return a new single entry registry
    * @see RegistryBuilder#add(Class, Object)
    */
-  public static <T> Registry registry(Class<? super T> publicType, T implementation) {
+  public static <T> Registry just(Class<? super T> publicType, T implementation) {
     return registry().add(publicType, implementation).build();
   }
 
