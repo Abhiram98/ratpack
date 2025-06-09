@@ -158,7 +158,7 @@ public class DefaultHttpUriBuilder implements HttpUriBuilder {
   }
 
   @Override
-  public URI build() {
+  public URI getURL() {
     String string = toString();
 
     try {

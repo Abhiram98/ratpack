@@ -27,12 +27,12 @@ class DefaultHttpUriBuilderSpec extends RatpackGroovyDslSpec {
   String build(@DelegatesTo(HttpUriBuilder) Closure<?> closure) {
     def builder = new DefaultHttpUriBuilder()
     ClosureUtil.configureDelegateFirst(builder, closure)
-    builder.build().toString()
+    builder.getURL().toString()
   }
 
   String build(String string) {
     def builder = new DefaultHttpUriBuilder(new URI(string))
-    builder.build().toString()
+    builder.getURL().toString()
   }
 
   def "empty builder"() {

@@ -39,6 +39,6 @@ public interface HttpUriBuilder {
 
   HttpUriBuilder params(Multimap<String, String> params);
 
-  URI build();
+  URI getURL();
 
 }
