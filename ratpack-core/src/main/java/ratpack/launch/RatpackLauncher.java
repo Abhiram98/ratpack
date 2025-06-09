@@ -164,7 +164,7 @@ public abstract class RatpackLauncher {
    * @return this
    * @throws Exception if the spec errors when being applied.
    */
-  public abstract RatpackLauncher bindings(Action<? super RegistrySpec> action) throws Exception;
+  public abstract RatpackLauncher registry(Action<? super RegistrySpec> action) throws Exception;
 
   private static class DefaultRatpackLauncher extends RatpackLauncher {
 
@@ -187,7 +187,7 @@ public abstract class RatpackLauncher {
     }
 
     @Override
-    public RatpackLauncher bindings(Action<? super RegistrySpec> action) throws Exception {
+    public RatpackLauncher registry(Action<? super RegistrySpec> action) throws Exception {
       userRegistry = Registries.registry(action);
       return this;
     }
