@@ -230,7 +230,7 @@ public abstract class Guice {
     List<Module> modules = Lists.newLinkedList();
 
     BindingsSpec bindings = new DefaultBindingsSpec(baseRegistry.get(ServerConfig.class), binderActions, modules);
-    bindings.add(new RatpackBaseRegistryModule(baseRegistry));
+    bindings.module(new RatpackBaseRegistryModule(baseRegistry));
 
     try {
       bindingsAction.execute(bindings);

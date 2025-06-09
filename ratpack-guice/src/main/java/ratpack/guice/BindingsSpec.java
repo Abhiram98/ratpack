@@ -60,7 +60,7 @@ public interface BindingsSpec {
    * @param module module whose bindings should be added
    * @return this
    */
-  BindingsSpec add(Module module);
+  BindingsSpec module(Module module);
 
   /**
    * Adds the bindings from the given module.

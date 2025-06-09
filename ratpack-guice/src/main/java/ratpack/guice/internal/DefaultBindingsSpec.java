@@ -42,13 +42,13 @@ public class DefaultBindingsSpec implements BindingsSpec {
   }
 
   @Override
-  public BindingsSpec add(Module module) {
+  public BindingsSpec module(Module module) {
     this.modules.add(module);
     return this;
   }
 
   public BindingsSpec add(Class<? extends Module> moduleClass) {
-    return add(createModule(moduleClass));
+    return module(createModule(moduleClass));
   }
 
   private <T extends Module> T createModule(Class<T> clazz) {
@@ -62,7 +62,7 @@ public class DefaultBindingsSpec implements BindingsSpec {
   @Override
   public <C> BindingsSpec add(ConfigurableModule<C> module, Action<? super C> configurer) {
     module.configure(configurer);
-    return add(module);
+    return module(module);
   }
 
   @Override

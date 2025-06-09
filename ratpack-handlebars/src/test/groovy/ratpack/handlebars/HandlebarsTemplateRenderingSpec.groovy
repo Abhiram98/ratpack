@@ -86,7 +86,7 @@ class HandlebarsTemplateRenderingSpec extends RatpackGroovyDslSpec {
     dir('handlebars')
 
     bindings {
-      add new HandlebarsModule()
+      module new HandlebarsModule()
     }
     handlers {
       get {
@@ -107,7 +107,7 @@ class HandlebarsTemplateRenderingSpec extends RatpackGroovyDslSpec {
 
     when:
     bindings {
-      add new HandlebarsModule()
+      module new HandlebarsModule()
       bind TestHelper
     }
     handlers {
@@ -128,7 +128,7 @@ class HandlebarsTemplateRenderingSpec extends RatpackGroovyDslSpec {
 
     when:
     bindings {
-      add new HandlebarsModule()
+      module new HandlebarsModule()
     }
     handlers {
       handler {
