@@ -196,7 +196,7 @@ public interface GroovyChain extends Chain {
    * {@inheritDoc}
    */
   @Override
-  GroovyChain handler(String path, Handler handler);
+  GroovyChain path(String path, Handler path);
 
   /**
    * {@inheritDoc}
@@ -218,7 +218,7 @@ public interface GroovyChain extends Chain {
    * Adds a {@code Handler} to this {@code GroovyChain} that delegates to the given {@code Closure} as a {@code Handler} if the
    * relative {@code path} matches the given {@code path} exactly.
    * <p>
-   * See {@link GroovyChain#handler(String, ratpack.handling.Handler)} for more details.
+   * See {@link GroovyChain#path(String, ratpack.handling.Handler)} for more details.
    *
    * @param path the relative path to match exactly on
    * @param handler the handler to delegate to

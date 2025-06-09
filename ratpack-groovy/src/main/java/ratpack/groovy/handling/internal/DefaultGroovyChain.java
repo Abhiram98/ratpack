@@ -130,12 +130,12 @@ public class DefaultGroovyChain implements GroovyChain {
 
   @Override
   public GroovyChain handler(String path, Closure<?> handler) {
-    return handler(path, groovyHandler(handler));
+    return path(path, groovyHandler(handler));
   }
 
   @Override
-  public GroovyChain handler(String path, Handler handler) {
-    delegate.handler(path, handler);
+  public GroovyChain path(String path, Handler path) {
+    delegate.handler(path, path);
     return this;
   }
 
