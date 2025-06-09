@@ -185,7 +185,7 @@ public class DefaultExecController implements ExecController {
     }
 
     @Override
-    public <T> void subscribe(Publisher<T> publisher, final Subscriber<T> subscriber) {
+    public <T> void stream(Publisher<T> publisher, final Subscriber<T> subscriber) {
       publisher.subscribe(new Subscriber<T>() {
         final Execution execution = getExecution();
 
@@ -271,7 +271,7 @@ public class DefaultExecController implements ExecController {
 
     @Override
     public <T> void subscribe(Publisher<T> publisher, Subscriber<T> subscriber) {
-      control.subscribe(publisher, subscriber);
+      control.stream(publisher, subscriber);
     }
 
     @Override
