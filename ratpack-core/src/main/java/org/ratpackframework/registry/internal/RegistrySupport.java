@@ -33,7 +33,7 @@ public abstract class RegistrySupport<T> implements Registry<T> {
     .build(new CacheLoader<Class<?>, List<T>>() {
       public List<T> load(Class<?> key) throws Exception {
         @SuppressWarnings("unchecked") Class<T> castKey = (Class<T>) key;
-        return doGetAll(castKey);
+        return getAll(castKey);
       }
     });
 
@@ -62,7 +62,7 @@ public abstract class RegistrySupport<T> implements Registry<T> {
     return found;
   }
 
-  protected <O extends T> List<O> doGetAll(Class<O> type) {
+  protected <O extends T> List<O> getAll(Class<O> type) {
     O object = maybeGet(type);
     if (object == null) {
       return ImmutableList.of();
