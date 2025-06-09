@@ -111,7 +111,7 @@ public interface RequestFixture {
    * @throws Exception any thrown by {@code chainAction}
    */
   @SuppressWarnings("overloads")
-  HandlingResult handle(Action<? super Chain> chainAction) throws Exception;
+  HandlingResult handleChain(Action<? super Chain> chainAction) throws Exception;
 
   /**
    * Set a request header value.

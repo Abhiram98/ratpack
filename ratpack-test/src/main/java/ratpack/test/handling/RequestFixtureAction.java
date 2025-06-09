@@ -71,7 +71,7 @@ public abstract class RequestFixtureAction implements Action<RequestFixture>, Re
    */
   @Override
   public HandlingResult handle(Action<? super Chain> chainAction) throws Exception {
-    return getRequestFixture().handle(chainAction);
+    return getRequestFixture().handleChain(chainAction);
   }
 
   /**
