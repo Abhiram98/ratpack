@@ -37,28 +37,28 @@ public abstract class ClosureHandlers {
     };
   }
 
-  public static Handler context(final Object context, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) final Closure<?> routes) {
-    return Handlers.context(context, routes(routes));
+  public static Handler context(final Object context, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) final Closure<?> handlers) {
+    return Handlers.context(context, handlers(handlers));
   }
 
-  private static Action<Routing> routes(@DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routes) {
+  private static Action<Routing> handlers(@DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routes) {
     return Closures.action(Routing.class, routes);
   }
 
   public static Handler fsContext(String path, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
-    return Handlers.fsContext(path, routes(routing));
+    return Handlers.fsContext(path, handlers(routing));
   }
 
   public static Handler path(String path, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
-    return Handlers.path(path, routes(routing));
+    return Handlers.path(path, handlers(routing));
   }
 
   public static Handler exactPath(String path, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
-    return Handlers.exactPath(path, routes(routing));
+    return Handlers.exactPath(path, handlers(routing));
   }
 
   public static Handler method(Collection<String> methods, @DelegatesTo(value = Routing.class, strategy = Closure.DELEGATE_FIRST) Closure<?> routing) {
-    return Handlers.method(methods, routes(routing));
+    return Handlers.method(methods, handlers(routing));
   }
 
   public static Handler handler(String path, @DelegatesTo(value = Exchange.class, strategy = Closure.DELEGATE_FIRST) final Closure<?> closure) {
