@@ -35,7 +35,7 @@ class PromiseAwaitSpec extends Specification {
     when:
     def r = execHarness.yield {
       it.blocking {
-        async(Result.success(2)).await()
+        async(Result.success(2)).block()
       }
     }
 
@@ -47,7 +47,7 @@ class PromiseAwaitSpec extends Specification {
     when:
     def r = execHarness.yield {
       it.blocking {
-        execHarness.promiseOf(2).await()
+        execHarness.promiseOf(2).block()
       }
     }
 
@@ -59,7 +59,7 @@ class PromiseAwaitSpec extends Specification {
     when:
     def r = execHarness.yield {
       it.blocking {
-        async(Result.error(new RuntimeException("!"))).await()
+        async(Result.error(new RuntimeException("!"))).block()
       }
     }.throwable
 
@@ -73,10 +73,10 @@ class PromiseAwaitSpec extends Specification {
     def r = execHarness.yield { e ->
       execHarness.blocking {
         execHarness.blocking {
-          async(Result.success(2)).map { it * 2 }.await()
+          async(Result.success(2)).map { it * 2 }.block()
         }.map {
           it * 2
-        }.await()
+        }.block()
       }
     }.valueOrThrow
 

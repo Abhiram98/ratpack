@@ -79,7 +79,7 @@ public class DefaultPromise<T> implements Promise<T> {
   }
 
   @Override
-  public T await() throws Exception {
+  public T block() throws Exception {
     ExecutionBacking backing = ExecutionBacking.require();
     CountDownLatch latch = new CountDownLatch(1);
     AtomicReference<Result<T>> result = new AtomicReference<>();
