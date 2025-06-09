@@ -65,7 +65,7 @@ class ResponseStreamingSpec extends RatpackGroovyDslSpec {
     given:
     handlers {
       handler {
-        response.sendServerSentEventStream(context, new SseStreamer())
+        response.sendStream(context, new SseStreamer())
       }
     }
 
@@ -85,7 +85,7 @@ class ResponseStreamingSpec extends RatpackGroovyDslSpec {
     given:
     handlers {
       handler {
-        response.sendServerSentEventStream(context, new Publisher<ServerSentEvent>() {
+        response.sendStream(context, new Publisher<ServerSentEvent>() {
           @Override
           void subscribe(Subscriber<ServerSentEvent> s) {
             s.onSubscribe(new Subscription() {

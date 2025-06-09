@@ -221,5 +221,5 @@ public interface Response {
   void sendFile(ExecControl execContext, BasicFileAttributes attributes, Path file) throws Exception;
 
   @NonBlocking
-  void sendServerSentEventStream(ExecControl execContext, Publisher<ServerSentEvent> stream);
+  void sendStream(ExecControl execContext, Publisher<ServerSentEvent> stream);
 }

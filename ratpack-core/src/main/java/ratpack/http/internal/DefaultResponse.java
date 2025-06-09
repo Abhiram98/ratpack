@@ -236,7 +236,7 @@ public class DefaultResponse implements Response {
   }
 
   @Override
-  public void sendServerSentEventStream(ExecControl execContext, Publisher<ServerSentEvent> stream) {
+  public void sendStream(ExecControl execContext, Publisher<ServerSentEvent> stream) {
     setCookieHeader();
     serverSentEventTransmitter.transmit(execContext, stream);
   }
