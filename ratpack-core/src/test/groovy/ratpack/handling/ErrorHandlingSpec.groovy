@@ -21,8 +21,6 @@ import ratpack.error.ServerErrorHandler
 import ratpack.render.Renderer
 import ratpack.test.internal.RatpackGroovyDslSpec
 
-import static ratpack.registry.Registry.just
-
 class ErrorHandlingSpec extends RatpackGroovyDslSpec {
 
   def "handles 404"() {

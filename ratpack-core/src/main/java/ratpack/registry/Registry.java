@@ -330,7 +330,7 @@ public interface Registry {
    * @return a new single entry registry
    * @see RegistryBuilder#addLazy(Class, Supplier)
    */
-  static <T> Registry just(Class<T> publicType, Supplier<? extends T> supplier) {
+  static <T> Registry single(Class<T> publicType, Supplier<? extends T> supplier) {
     return registry().addLazy(publicType, supplier).build();
   }
 

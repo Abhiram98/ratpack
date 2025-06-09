@@ -18,8 +18,6 @@ package ratpack.registry
 
 import spock.lang.Specification
 
-import static ratpack.registry.Registry.just
-
 class RegistryBuilderSpec extends Specification {
 
   def "can retrieve successfully"() {
