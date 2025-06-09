@@ -415,5 +415,5 @@ public interface Context extends Registry {
 
   <T> T parse(Parse<T> parse);
 
-  void onResponseComplete(Action<ContextComplete> callback);
+  void onClose(Action<ContextComplete> callback);
 }

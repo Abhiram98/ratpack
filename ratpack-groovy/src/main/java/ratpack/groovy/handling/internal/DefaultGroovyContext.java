@@ -231,8 +231,8 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public void onResponseComplete(Action<ContextComplete> callback) {
-    delegate.onResponseComplete(callback);
+  public void onClose(Action<ContextComplete> callback) {
+    delegate.onClose(callback);
   }
 
   @Override
