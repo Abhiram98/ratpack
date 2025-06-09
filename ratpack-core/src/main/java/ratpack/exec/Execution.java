@@ -70,7 +70,7 @@ public interface Execution extends MutableRegistry {
   }
 
   static ExecStarter fork() throws UnmanagedThreadException {
-    return ExecController.require().exec();
+    return ExecController.require().fork();
   }
 
   /**

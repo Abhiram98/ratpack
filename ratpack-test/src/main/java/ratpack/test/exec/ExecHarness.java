@@ -102,7 +102,7 @@ public interface ExecHarness extends AutoCloseable {
   }
 
   default ExecStarter exec() {
-    return getController().exec();
+    return getController().fork();
   }
 
   ExecController getController();
