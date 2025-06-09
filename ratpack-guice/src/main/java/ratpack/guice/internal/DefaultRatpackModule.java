@@ -46,7 +46,7 @@ public class DefaultRatpackModule extends AbstractModule {
   }
 
   @Provides
-  Background background(LaunchConfig launchConfig) {
+  Background execController(LaunchConfig launchConfig) {
     return launchConfig.getBackground();
   }
 
