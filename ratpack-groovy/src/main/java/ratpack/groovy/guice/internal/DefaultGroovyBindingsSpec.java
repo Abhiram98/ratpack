@@ -72,7 +72,7 @@ public class DefaultGroovyBindingsSpec implements GroovyBindingsSpec {
   }
 
   @Override
-  public <T> GroovyBindingsSpec bind(Class<? super T> publicType, T instance) {
+  public <T> GroovyBindingsSpec bindInstance(Class<? super T> publicType, T instance) {
     delegate.bind(publicType, instance);
     return this;
   }
