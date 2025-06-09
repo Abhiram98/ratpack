@@ -30,6 +30,7 @@ import ratpack.guice.internal.GuiceUtil;
 import ratpack.guice.internal.JustInTimeInjectorRegistry;
 import ratpack.handling.Chain;
 import ratpack.handling.Handler;
+import ratpack.handling.Handlers;
 import ratpack.launch.LaunchConfig;
 import ratpack.registry.Registries;
 import ratpack.registry.Registry;
@@ -182,14 +183,14 @@ public abstract class Guice {
    * @param chainConfigurer The configurer that builds the handler chain
    * @return A handler that makes all Guice bound objects available to the handlers added to the {@link Chain} given to {@code chainConfigurer}.
    */
-  public static Handler handler(LaunchConfig launchConfig, Action<? super BindingsSpec> moduleConfigurer, final Action<? super Chain> chainConfigurer) throws Exception {
+  public static Handler chain(LaunchConfig launchConfig, Action<? super BindingsSpec> moduleConfigurer, final Action<? super Chain> chainConfigurer) throws Exception {
     return new DefaultGuiceBackedHandlerFactory(launchConfig).create(moduleConfigurer, newInjectorFactory(launchConfig), new InjectorHandlerTransformer(launchConfig, chainConfigurer));
   }
 
   /**
    * Creates a handler that can be used as the entry point for a Guice backed Ratpack app.
    * <p>
-   * This is a lower level version of {@link #handler(ratpack.launch.LaunchConfig, ratpack.func.Action, ratpack.func.Action)}
+   * This is a lower level version of {@link #chain(ratpack.launch.LaunchConfig, ratpack.func.Action, ratpack.func.Action)}
    * that supports a custom final {@link Handler} creation strategy.
    *
    * @param launchConfig The launch config of the server
@@ -204,7 +205,7 @@ public abstract class Guice {
   /**
    * Creates a handler that can be used as the entry point for a Guice backed Ratpack app.
    * <p>
-   * Similar to {@link #handler(ratpack.launch.LaunchConfig, ratpack.func.Action, ratpack.func.Action)},
+   * Similar to {@link #chain(ratpack.launch.LaunchConfig, ratpack.func.Action, ratpack.func.Action)},
    * but provides the opportunity to use a <i>parent</i> injector when creating the injector to use for the application.
    * See Guice documentation for the semantics of parent/child injectors.
    * <p>
@@ -310,7 +311,7 @@ public abstract class Guice {
     }
 
     public Handler apply(Injector injector) throws Exception {
-      return chain(launchConfig, justInTimeRegistry(injector), action);
+      return Handlers.chain(launchConfig, justInTimeRegistry(injector), action);
     }
   }
 
