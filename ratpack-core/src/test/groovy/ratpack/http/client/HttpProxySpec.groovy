@@ -112,7 +112,7 @@ bar
       get { HttpClient httpClient ->
         httpClient.requestStream(otherAppUrl("foo")) {
         } then { StreamedResponse responseStream ->
-          responseStream.send(response) {MutableHeaders headers ->
+          responseStream.forwardTo(response) { MutableHeaders headers ->
             headers.remove("x-foo-header")
             headers.add("x-bar-header", "bar")
           }
