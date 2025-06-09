@@ -43,11 +43,11 @@ public class Render {
     try {
       execute(template, model, buffer);
     } catch (Exception e) {
-      handler.handle(new Result<ChannelBuffer>(e));
+      handler.execute(new Result<ChannelBuffer>(e));
       return;
     }
 
-    handler.handle(new Result<ChannelBuffer>(buffer));
+    handler.execute(new Result<ChannelBuffer>(buffer));
   }
 
 

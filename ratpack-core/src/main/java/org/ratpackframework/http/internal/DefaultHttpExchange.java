@@ -120,7 +120,7 @@ public class DefaultHttpExchange implements HttpExchange {
 
   @Override
   public void error(Exception e) {
-    errorHandler.handle(new ErroredHttpExchange(this, e));
+    errorHandler.execute(new ErroredHttpExchange(this, e));
   }
 
   @Override

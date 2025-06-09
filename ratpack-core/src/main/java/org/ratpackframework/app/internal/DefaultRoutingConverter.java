@@ -23,7 +23,7 @@ public class DefaultRoutingConverter implements RoutingConverter {
   public Handler<Routed<HttpExchange>> build(Handler<Routing> routingHandler) {
     List<Handler<Routed<HttpExchange>>> routers = new LinkedList<>();
     Routing routing = routingFactory.create(routers);
-    routingHandler.handle(routing);
+    routingHandler.execute(routing);
     return new CompositeRouter<>(routers);
   }
 

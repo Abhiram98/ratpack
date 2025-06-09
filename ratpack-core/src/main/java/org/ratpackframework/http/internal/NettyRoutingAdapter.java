@@ -40,7 +40,7 @@ public class NettyRoutingAdapter extends SimpleChannelUpstreamHandler {
           exchange.end(HttpResponseStatus.NOT_FOUND);
         }
       });
-      coreHttpHandlers.getAppHandler().handle(routedHttpExchange);
+      coreHttpHandlers.getAppHandler().execute(routedHttpExchange);
     } catch (Exception e) {
       exchange.error(e);
     }

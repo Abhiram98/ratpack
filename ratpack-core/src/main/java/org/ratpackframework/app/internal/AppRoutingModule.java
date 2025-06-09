@@ -44,7 +44,7 @@ public class AppRoutingModule extends AbstractModule {
   @Override
   protected void configure() {
     LinkedBindingBuilder<Handler<Routing>> bindingBuilder = bind(ROUTING_HANDLER).annotatedWith(Names.named(MAIN_ROUTING_HANDLER));
-    routingHandlerBindingHandler.handle(bindingBuilder);
+    routingHandlerBindingHandler.execute(bindingBuilder);
   }
 
   @Provides

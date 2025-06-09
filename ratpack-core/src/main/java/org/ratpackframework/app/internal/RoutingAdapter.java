@@ -43,7 +43,7 @@ public class RoutingAdapter implements Handler<Routed<HttpExchange>> {
   }
 
   @Override
-  public void handle(Routed<HttpExchange> routedHttpExchange) {
+  public void execute(Routed<HttpExchange> routedHttpExchange) {
     HttpExchange exchange = routedHttpExchange.get();
     HttpRequest request = exchange.getRequest();
     if (methods.isEmpty() || methods.contains(request.getMethod().getName())) {

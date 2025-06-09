@@ -86,7 +86,7 @@ public class GroovyTemplateRenderer implements TemplateRenderer {
       });
       new Render(templateCompiler, compiledTemplateCache, templateDir, compiledTemplate, model, handler);
     } catch (ExecutionException e) {
-      handler.handle(new Result<ChannelBuffer>(e));
+      handler.execute(new Result<ChannelBuffer>(e));
     }
   }
 

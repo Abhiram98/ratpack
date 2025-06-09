@@ -46,7 +46,7 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
     boundAddress = ((InetSocketAddress) channel.getLocalAddress());
     channelGroup.add(channel);
 
-    init.handle(this);
+    init.execute(this);
 
     if (logger.isLoggable(Level.INFO)) {
       logger.info(String.format("Ratpack started for http://%s:%s", getBindHost(), getBindPort()));

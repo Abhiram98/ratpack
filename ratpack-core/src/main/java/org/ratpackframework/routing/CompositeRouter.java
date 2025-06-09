@@ -45,7 +45,7 @@ public class CompositeRouter<T> implements Handler<Routed<T>> {
           next(remaining, event, original);
         }
       });
-      router.handle(forwarding);
+      router.execute(forwarding);
     }
   }
 

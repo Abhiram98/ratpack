@@ -37,7 +37,7 @@ public class DefaultModuleRegistry implements ModuleRegistry {
   @Override
   public <T> T get(Class<T> moduleType, Handler<? super T> configurer) {
     T configObject = get(moduleType);
-    configurer.handle(configObject);
+    configurer.execute(configObject);
     return configObject;
   }
 

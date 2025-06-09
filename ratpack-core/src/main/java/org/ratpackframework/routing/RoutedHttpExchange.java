@@ -36,7 +36,7 @@ public class RoutedHttpExchange implements Routed<HttpExchange> {
 
   @Override
   public void next() {
-    next.handle(this);
+    next.execute(this);
   }
 
   @Override
