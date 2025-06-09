@@ -48,7 +48,7 @@ class ResponseBodyReleaseSpec extends RatpackGroovyDslSpec {
   void executionCompletionReportingHandler(@DelegatesTo(value = GroovyContext, strategy = Closure.DELEGATE_FIRST) Closure<?> handler) {
     handlers {
       all({
-        execution.onCleanup { requestExecutionCompleted.countDown() }
+        execution.onComplete { requestExecutionCompleted.countDown() }
       } << handler)
     }
   }

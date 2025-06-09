@@ -53,7 +53,7 @@ public class DefaultExecution extends SimpleMutableRegistry implements Execution
   }
 
   @Override
-  public void onCleanup(AutoCloseable autoCloseable) {
+  public void onComplete(AutoCloseable autoCloseable) {
     closeables.add(autoCloseable);
   }
 

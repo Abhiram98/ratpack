@@ -165,7 +165,7 @@ class ExecutionSpec extends Specification {
         }
       }
 
-      outerExec.onCleanup {
+      outerExec.onComplete {
         Execution.fork().start { e2 ->
           p.then {
             assert Execution.current() == e2
