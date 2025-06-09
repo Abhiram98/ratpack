@@ -160,7 +160,7 @@ public class DefaultContext implements Context {
 
   @Override
   public <T> void subscribe(Publisher<T> publisher, Subscriber<T> subscriber) {
-    requestConstants.applicationConstants.execControl.subscribe(publisher, subscriber);
+    requestConstants.applicationConstants.execControl.stream(publisher, subscriber);
   }
 
   @Override
