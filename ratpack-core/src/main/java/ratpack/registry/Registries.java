@@ -86,16 +86,16 @@ public abstract class Registries {
   }
 
   /**
-   * Creates a single lazily created entry registry, using {@link RegistryBuilder#add(Class, Factory)}.
+   * Creates a single lazily created entry registry, using {@link RegistryBuilder#addLazy(Class, Factory)}.
    *
    * @param publicType the public type of the entry
    * @param factory the factory for the object
    * @param <T> the public type of the entry
    * @return a new single entry registry
-   * @see RegistryBuilder#add(Class, Factory)
+   * @see RegistryBuilder#addLazy(Class, Factory)
    */
   public static <T> Registry just(Class<T> publicType, Factory<? extends T> factory) {
-    return registry().add(publicType, factory).build();
+    return registry().addLazy(publicType, factory).build();
   }
 
   /**

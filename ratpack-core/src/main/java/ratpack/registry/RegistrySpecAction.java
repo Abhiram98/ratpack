@@ -90,8 +90,8 @@ public abstract class RegistrySpecAction implements Action<RegistrySpec>, Regist
    * {@inheritDoc}
    */
   @Override
-  public <O> RegistrySpec add(Class<O> type, Factory<? extends O> factory) {
-    return getRegistrySpec().add(type, factory);
+  public <O> RegistrySpec addLazy(Class<O> type, Factory<? extends O> factory) {
+    return getRegistrySpec().addLazy(type, factory);
   }
 
   /**
