@@ -63,8 +63,8 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public Supplier getSupplier() {
-    return delegate.getSupplier();
+  public Supplier getExecution() {
+    return delegate.getExecution();
   }
 
   @Override

@@ -161,7 +161,7 @@ public class DefaultHandlingResult implements HandlingResult {
       @Override
       public void run() {
         try {
-          launchConfig.getExecController().exec(context.getSupplier(), new Action<ExecContext>() {
+          launchConfig.getExecController().exec(context.getExecution(), new Action<ExecContext>() {
             @Override
             public void execute(ExecContext thing) throws Exception {
               context.next();

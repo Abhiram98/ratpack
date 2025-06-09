@@ -88,8 +88,7 @@ public interface Context extends ExecContext, Registry {
   /**
    * {@inheritDoc}
    */
-  @Override
-  Supplier getSupplier();
+  Supplier getExecution();
 
   LaunchConfig getLaunchConfig();
 

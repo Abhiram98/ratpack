@@ -205,7 +205,7 @@ public class NettyHandlerAdapter extends SimpleChannelInboundHandler<FullHttpReq
     );
 
     final Context context = new DefaultContext(requestConstants, registry, handlers, 0, return404);
-    execController.exec(context.getSupplier(), new Action<ExecContext>() {
+    execController.exec(context.getExecution(), new Action<ExecContext>() {
       @Override
       public void execute(ExecContext thing) throws Exception {
         context.next();
