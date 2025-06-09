@@ -153,7 +153,7 @@ public class WiretapPublisher<T> implements Publisher<T> {
 
     @Nullable
     @Override
-    public Throwable getError() {
+    public Throwable getThrowable() {
       return null;
     }
 
