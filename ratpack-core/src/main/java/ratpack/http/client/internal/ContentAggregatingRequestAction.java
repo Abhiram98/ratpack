@@ -48,10 +48,10 @@ class ContentAggregatingRequestAction extends RequestActionSupport<ReceivedRespo
   }
 
   @Override
-  protected void disposeChannel(ChannelPipeline channelPipeline, boolean forceClose) {
+  protected void doDispose(ChannelPipeline channelPipeline, boolean forceClose) {
     channelPipeline.remove(AGGREGATOR_HANDLER_NAME);
     channelPipeline.remove(RESPONSE_HANDLER_NAME);
-    super.disposeChannel(channelPipeline, forceClose);
+    super.doDispose(channelPipeline, forceClose);
   }
 
   @Override
@@ -61,7 +61,7 @@ class ContentAggregatingRequestAction extends RequestActionSupport<ReceivedRespo
 
       @Override
       protected void channelRead0(ChannelHandlerContext ctx, FullHttpResponse msg) throws Exception {
-        disposeChannel(ctx.pipeline(), !HttpUtil.isKeepAlive(msg));
+        doDispose(ctx.pipeline(), !HttpUtil.isKeepAlive(msg));
 
         ByteBuf content = msg.content();
         execution.onComplete(() -> {
@@ -74,7 +74,7 @@ class ContentAggregatingRequestAction extends RequestActionSupport<ReceivedRespo
 
       @Override
       public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-        disposeChannel(ctx.pipeline(), true);
+        doDispose(ctx.pipeline(), true);
         error(downstream, cause);
       }
     });

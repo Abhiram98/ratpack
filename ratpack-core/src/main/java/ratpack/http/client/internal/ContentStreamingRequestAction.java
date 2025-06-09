@@ -55,7 +55,7 @@ public class ContentStreamingRequestAction extends RequestActionSupport<Streamed
   protected void disposeChannel(ChannelPipeline channelPipeline, boolean forceClose) {
     channelPipeline.remove(HANDLER_NAME);
 
-    super.disposeChannel(channelPipeline, forceClose);
+    super.doDispose(channelPipeline, forceClose);
   }
 
   @Override
@@ -91,7 +91,7 @@ public class ContentStreamingRequestAction extends RequestActionSupport<Streamed
         channelPipeline.channel().config().setAutoRead(false);
         execution.onComplete(() -> {
           if (write == null) {
-            disposeChannel(ctx.pipeline(), true);
+            doDispose(ctx.pipeline(), true);
           }
         });
         success(downstream, new DefaultStreamedResponse(channelPipeline));
@@ -103,7 +103,7 @@ public class ContentStreamingRequestAction extends RequestActionSupport<Streamed
           }
           received.add(httpContent);
           if (httpObject instanceof LastHttpContent) {
-            disposeChannel(ctx.pipeline(), HttpUtil.isKeepAlive(response));
+            doDispose(ctx.pipeline(), HttpUtil.isKeepAlive(response));
           }
         } else {
           if (httpContent.content().readableBytes() > 0) {
@@ -113,7 +113,7 @@ public class ContentStreamingRequestAction extends RequestActionSupport<Streamed
           }
           if (httpObject instanceof LastHttpContent) {
             write.complete();
-            disposeChannel(ctx.pipeline(), !HttpUtil.isKeepAlive(response));
+            doDispose(ctx.pipeline(), !HttpUtil.isKeepAlive(response));
           } else {
             if (write.getRequested() > 0) {
               ctx.read();
@@ -125,7 +125,7 @@ public class ContentStreamingRequestAction extends RequestActionSupport<Streamed
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-      disposeChannel(ctx.pipeline(), true);
+      doDispose(ctx.pipeline(), true);
       error(downstream, cause);
     }
 
@@ -181,7 +181,7 @@ public class ContentStreamingRequestAction extends RequestActionSupport<Streamed
 
             @Override
             public void cancel() {
-              disposeChannel(channelPipeline, true);
+              doDispose(channelPipeline, true);
             }
           };
         });

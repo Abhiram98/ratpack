@@ -115,7 +115,7 @@ abstract class RequestActionSupport<T> implements Upstream<T> {
     });
   }
 
-  protected void disposeChannel(ChannelPipeline channelPipeline, boolean forceClose) {
+  protected void doDispose(ChannelPipeline channelPipeline, boolean forceClose) {
     channelPipeline.remove(READ_TIMEOUT_HANDLER_NAME);
     channelPipeline.remove(REDIRECT_HANDLER_NAME);
     if (channelPipeline.get(DECOMPRESS_HANDLER_NAME) != null) {
@@ -167,7 +167,7 @@ abstract class RequestActionSupport<T> implements Upstream<T> {
       public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
         if (cause instanceof ReadTimeoutException) {
           if (ctx.isRemoved()) {
-            disposeChannel(ctx.pipeline(), true);
+            doDispose(ctx.pipeline(), true);
           } else {
             error(downstream, cause);
           }
@@ -215,7 +215,7 @@ abstract class RequestActionSupport<T> implements Upstream<T> {
               onRedirect(locationUrl, redirectCount + 1, redirectRequestConfig).connect(downstream);
 
               redirected = true;
-              disposeChannel(ctx.pipeline(), !HttpUtil.isKeepAlive(response));
+              doDispose(ctx.pipeline(), !HttpUtil.isKeepAlive(response));
             }
           }
         }
