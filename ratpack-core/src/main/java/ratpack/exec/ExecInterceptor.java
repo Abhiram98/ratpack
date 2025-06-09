@@ -22,7 +22,7 @@ package ratpack.exec;
  * The interception methods <i>wrap</i> the rest of the execution.
  * They receive a <i>continuation</i> (as a {@link Runnable}) that <b>must</b> be called in order for processing to proceed.
  * <p>
- * Request handling execution can be intercepted by the {@link ratpack.handling.Context#addExecInterceptor(ExecInterceptor, ratpack.func.Action)} method.
+ * Request handling execution can be intercepted by the {@link ratpack.handling.Context#addInterceptor(ExecInterceptor, ratpack.func.Action)} method.
  * <pre class="java">
  * import ratpack.launch.LaunchConfig;
  * import ratpack.launch.LaunchConfigBuilder;

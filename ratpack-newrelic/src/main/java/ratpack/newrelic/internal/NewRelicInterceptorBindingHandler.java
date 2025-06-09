@@ -34,7 +34,7 @@ public class NewRelicInterceptorBindingHandler implements Handler {
   @Override
   public void handle(Context context) throws Exception {
     context.getRequest().register(NewRelicTransaction.class, new DefaultNewRelicTransaction(context));
-    context.addExecInterceptor(new NewRelicExecInterceptor(context), new Action<Context>() {
+    context.addInterceptor(new NewRelicExecInterceptor(context), new Action<Context>() {
       @Override
       public void execute(Context context) throws Exception {
         context.insert(delegate);

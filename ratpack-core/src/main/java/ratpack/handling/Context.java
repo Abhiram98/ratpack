@@ -899,7 +899,7 @@ public interface Context extends ExecControl, Registry {
   @Override
   <O> Iterable<? extends O> getAll(TypeToken<O> type);
 
-  void addExecInterceptor(ExecInterceptor execInterceptor, Action<? super Context> action) throws Exception;
+  void addInterceptor(ExecInterceptor execInterceptor, Action<? super Context> action) throws Exception;
 
   /**
    * {@inheritDoc}

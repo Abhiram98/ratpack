@@ -84,8 +84,8 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public void addExecInterceptor(ExecInterceptor execInterceptor, Action<? super Context> action) throws Exception {
-    delegate.addExecInterceptor(execInterceptor, action);
+  public void addInterceptor(ExecInterceptor execInterceptor, Action<? super Context> action) throws Exception {
+    delegate.addInterceptor(execInterceptor, action);
   }
 
   @Override
