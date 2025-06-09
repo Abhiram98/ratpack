@@ -13,7 +13,7 @@ public class ConfigModule extends AbstractModule {
 
   @Override
   protected void configure() {
-    bind(LayoutConfig.class).toInstance(config.getLayout());
+    bind(LayoutConfig.class).toInstance(config.getBaseDir());
     bind(DeploymentConfig.class).toInstance(config.getDeployment());
     bind(StaticAssetsConfig.class).toInstance(config.getStaticAssets());
     bind(TemplatingConfig.class).toInstance(config.getTemplating());

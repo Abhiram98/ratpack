@@ -58,7 +58,7 @@ class RatpackSpec extends Specification {
 
   def startApp() {
     app = new RatpackServerFactory().create(config)
-    config.layout.baseDir = temporaryFolder.root
+    config.baseDir.baseDir = temporaryFolder.root
     app.start()
 
   }

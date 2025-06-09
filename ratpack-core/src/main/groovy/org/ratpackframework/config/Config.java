@@ -22,7 +22,7 @@ import java.util.List;
 
 public interface Config {
 
-  LayoutConfig getLayout();
+  LayoutConfig getBaseDir();
 
   DeploymentConfig getDeployment();
 

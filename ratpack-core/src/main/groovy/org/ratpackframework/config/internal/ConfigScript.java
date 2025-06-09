@@ -31,8 +31,8 @@ public class ConfigScript extends Script implements Config {
   }
 
   @Override
-  public LayoutConfig getLayout() {
-    return config.getLayout();
+  public LayoutConfig getBaseDir() {
+    return config.getBaseDir();
   }
 
   @Override
