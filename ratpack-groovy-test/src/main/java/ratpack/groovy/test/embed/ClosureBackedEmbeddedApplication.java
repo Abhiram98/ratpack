@@ -89,8 +89,8 @@ public class ClosureBackedEmbeddedApplication extends LaunchConfigEmbeddedApplic
     });
   }
 
-  public void handlers(@DelegatesTo(value = GroovyChain.class, strategy = Closure.DELEGATE_FIRST) Closure<?> configurer) {
-    this.handlersClosure = configurer;
+  public void handlers(@DelegatesTo(value = GroovyChain.class, strategy = Closure.DELEGATE_FIRST) Closure<?> closure) {
+    this.handlersClosure = closure;
   }
 
   public void modules(@DelegatesTo(value = GroovyModuleRegistry.class, strategy = Closure.DELEGATE_FIRST) Closure<?> configurer) {
