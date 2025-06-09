@@ -79,8 +79,8 @@ class HttpUrlSpecBackingSpec extends Specification {
 
   def "path segments"() {
     expect:
-    build { pathSegment("f o/b r") } == "http://localhost/f%20o%2Fb%20r"
-    build { pathSegment("f o/b r").path("b z") } == "http://localhost/f%20o%2Fb%20r/b%20z"
+    build { segment("f o/b r") } == "http://localhost/f%20o%2Fb%20r"
+    build { segment("f o/b r").path("b z") } == "http://localhost/f%20o%2Fb%20r/b%20z"
   }
 
   def "params from string"() {
