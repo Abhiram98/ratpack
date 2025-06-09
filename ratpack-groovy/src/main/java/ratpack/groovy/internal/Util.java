@@ -25,8 +25,8 @@ public abstract class Util {
   private Util() {
   }
 
-  public static <T, R> R configureDelegateOnly(@DelegatesTo.Target T object, @DelegatesTo(strategy = Closure.DELEGATE_ONLY) Closure<R> configurer) {
-    return configure(object, configurer, Closure.DELEGATE_ONLY);
+  public static <T, R> R configureDelegateOnly(@DelegatesTo.Target T delegate, @DelegatesTo(strategy = Closure.DELEGATE_ONLY) Closure<R> configurer) {
+    return configure(delegate, configurer, Closure.DELEGATE_ONLY);
   }
 
   public static <T, R> R configureDelegateFirst(@DelegatesTo.Target T object, @DelegatesTo(strategy = Closure.DELEGATE_FIRST) Closure<R> configurer) {
