@@ -34,7 +34,7 @@ public class ResultBackedExecResult<T> implements ExecResult<T> {
 
   @Override
   public Throwable getFailure() {
-    return result.getFailure();
+    return result.getThrowable();
   }
 
   @Override
