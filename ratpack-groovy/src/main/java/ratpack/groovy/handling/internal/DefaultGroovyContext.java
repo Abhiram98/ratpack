@@ -197,8 +197,8 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public ScheduledExecutorService getForegroundExecutorService() {
-    return delegate.getForegroundExecutorService();
+  public ScheduledExecutorService getForeground() {
+    return delegate.getForeground();
   }
 
   @Override

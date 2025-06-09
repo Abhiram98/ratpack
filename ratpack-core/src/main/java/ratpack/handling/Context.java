@@ -423,7 +423,7 @@ public interface Context extends Registry {
    *
    * @return the executor that managed foreground (i.e. request handling) threads.
    */
-  ScheduledExecutorService getForegroundExecutorService();
+  ScheduledExecutorService getForeground();
 
   /**
    * Sends a temporary redirect response (i.e. statusCode 302) to the client using the specified redirect location URL.
