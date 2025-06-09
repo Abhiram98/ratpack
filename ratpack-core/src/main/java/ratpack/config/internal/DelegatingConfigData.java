@@ -30,7 +30,7 @@ public class DelegatingConfigData implements ConfigData {
 
   @Override
   public <O> O get(String pointer, Class<O> type) {
-    return delegate.get(pointer, type);
+    return delegate.getAsConfigObject(pointer, type);
   }
 
   @Override

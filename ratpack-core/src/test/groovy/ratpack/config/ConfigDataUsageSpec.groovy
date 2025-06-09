@@ -53,8 +53,8 @@ class ConfigDataUsageSpec extends BaseConfigSpec {
     |""".stripMargin()
     when:
     def config = ConfigData.of().yaml(yamlFile).build()
-    def serverConfig = config.get("/server", TestServerConfig)
-    def dbConfig = config.get("/db", TestDatabaseConfig)
+    def serverConfig = config.getAsConfigObject("/server", TestServerConfig)
+    def dbConfig = config.getAsConfigObject("/db", TestDatabaseConfig)
 
     then:
     serverConfig.port == 7654

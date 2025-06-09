@@ -36,7 +36,7 @@ public class DefaultServerConfig extends DelegatingConfigData implements ServerC
 
   public DefaultServerConfig(ConfigData configData) {
     super(configData);
-    this.serverConfigData = get("/server", ServerConfigData.class);
+    this.serverConfigData = getAsConfigObject("/server", ServerConfigData.class);
     baseDir = Optional.ofNullable(serverConfigData.getBaseDir()).map(DefaultFileSystemBinding::new);
   }
 

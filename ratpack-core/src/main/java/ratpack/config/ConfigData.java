@@ -160,7 +160,7 @@ public interface ConfigData extends ReloadInformant, Service {
    * @param <O> the type to bind to
    * @return an instance of the specified type with bound configuration data
    */
-  <O> O get(String pointer, Class<O> type);
+  <O> O getAsConfigObject(String pointer, Class<O> type);
 
   /**
    * Binds the root of the configuration data to the specified type.
@@ -170,7 +170,7 @@ public interface ConfigData extends ReloadInformant, Service {
    * @return an instance of the specified type with bound configuration data
    */
   default <O> O get(Class<O> type) {
-    return get(null, type);
+    return getAsConfigObject(null, type);
   }
 
 }

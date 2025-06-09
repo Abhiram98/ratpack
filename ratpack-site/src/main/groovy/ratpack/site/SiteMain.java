@@ -51,7 +51,7 @@ public class SiteMain {
                 .module(new CodaHaleMetricsModule(), c ->
                     c.csv(csv -> csv.enable(false))
                 )
-                .moduleConfig(SiteModule.class, serverConfig.get("/github", SiteModule.GitHubConfig.class))
+                .moduleConfig(SiteModule.class, serverConfig.getAsConfigObject("/github", SiteModule.GitHubConfig.class))
                 .module(MarkupTemplateModule.class, conf -> {
                   conf.setAutoNewLine(true);
                   conf.setUseDoubleQuotes(true);

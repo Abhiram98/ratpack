@@ -45,7 +45,7 @@ public class DefaultConfigData implements ConfigData {
   }
 
   @Override
-  public <O> O get(String pointer, Class<O> type) {
+  public <O> O getAsConfigObject(String pointer, Class<O> type) {
     JsonNode node = pointer != null ? rootNode.at(pointer) : rootNode;
     if (node.isMissingNode()) {
       node = emptyNode;

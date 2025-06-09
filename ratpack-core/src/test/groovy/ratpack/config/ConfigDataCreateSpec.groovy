@@ -53,7 +53,7 @@ class ConfigDataCreateSpec extends RatpackGroovyDslSpec {
       it.props(props)
     }
     bindings {
-      bindInstance(MyAppConfig, serverConfig.get("/app", MyAppConfig))
+      bindInstance(MyAppConfig, serverConfig.getAsConfigObject("/app", MyAppConfig))
     }
     handlers {
       handler {
