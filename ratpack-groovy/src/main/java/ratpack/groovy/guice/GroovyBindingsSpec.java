@@ -58,8 +58,7 @@ public interface GroovyBindingsSpec extends BindingsSpec {
   /**
    * {@inheritDoc}
    */
-  @Override
-  <C, T extends ConfigurableModule<C>> GroovyBindingsSpec add(Class<T> moduleClass, C config, Action<? super C> configurer);
+  <C, T extends ConfigurableModule<C>> GroovyBindingsSpec addConfig(Class<T> moduleClass, C config, Action<? super C> configurer);
 
   /**
    * {@inheritDoc}
