@@ -60,7 +60,7 @@ public class DefaultExecController implements ExecControllerInternal {
   }
 
   @Override
-  public void setDefaultInterceptors(ImmutableList<? extends ExecInterceptor> interceptors) {
+  public void setInterceptors(ImmutableList<? extends ExecInterceptor> interceptors) {
     this.interceptors = interceptors;
   }
 

@@ -65,7 +65,7 @@ public abstract class ServerRegistry {
     Registry userRegistry = buildUserRegistry(userRegistryFactory, baseRegistry);
 
     ImmutableList<? extends ExecInterceptor> interceptors = ImmutableList.copyOf(userRegistry.getAll(ExecInterceptor.class));
-    execController.setDefaultInterceptors(interceptors);
+    execController.setInterceptors(interceptors);
 
     return baseRegistry.join(userRegistry);
   }
