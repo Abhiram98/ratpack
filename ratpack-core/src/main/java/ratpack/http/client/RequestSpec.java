@@ -115,7 +115,7 @@ public interface RequestSpec {
    */
   RequestSpec decompressResponse(boolean shouldDecompress);
 
-  URI getUrl();
+  URI getUri();
 
   /**
    * Sets the socket connection timeout to the given value in seconds.

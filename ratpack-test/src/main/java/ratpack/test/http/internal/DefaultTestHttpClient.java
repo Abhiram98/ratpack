@@ -249,7 +249,7 @@ public class DefaultTestHttpClient implements TestHttpClient {
   }
 
   private void applyCookies(RequestSpec requestSpec) {
-    List<Cookie> requestCookies = getCookies(requestSpec.getUrl().getPath());
+    List<Cookie> requestCookies = getCookies(requestSpec.getUri().getPath());
     String encodedCookie = requestCookies.isEmpty() ? "" : ClientCookieEncoder.STRICT.encode(requestCookies);
     requestSpec.getHeaders().add(HttpHeaderConstants.COOKIE, encodedCookie);
   }

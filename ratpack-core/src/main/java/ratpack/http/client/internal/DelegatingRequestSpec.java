@@ -87,8 +87,8 @@ public class DelegatingRequestSpec implements RequestSpec {
   }
 
   @Override
-  public URI getUrl() {
-    return delegate.getUrl();
+  public URI getUri() {
+    return delegate.getUri();
   }
 
   @Override
