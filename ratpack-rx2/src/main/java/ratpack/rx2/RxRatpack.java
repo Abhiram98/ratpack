@@ -61,7 +61,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * <p>
  * Conveniently, the {@link #initialize()} method installs an RxJava extension that provides a default error handling strategy for observables that integrates with Ratpack's execution model.
  * <p>
- * To test observable based services that use Ratpack's execution semantics, use the {@code ExecHarness} and convert the observable back to a promise with {@link #promise(Observable)}.
+ * To test observable based services that use Ratpack's execution semantics, use the {@code ExecHarness} and convert the observable back to a promise with {@link #promiseAll(Observable)}.
  * <p>
  * The methods in this class are also provided as <a href="http://docs.groovy-lang.org/latest/html/documentation/#_extension_modules">Groovy Extensions</a>.
  * When using Groovy, each static method in this class is able to act as an instance-level method against the {@link Observable} type.
@@ -370,7 +370,7 @@ public abstract class RxRatpack {
    * @throws UnmanagedThreadException if called outside of an execution
    * @see #promiseSingle(Observable)
    */
-  public static <T> Promise<List<T>> promise(Observable<T> observable) throws UnmanagedThreadException {
+  public static <T> Promise<List<T>> promiseAll(Observable<T> observable) throws UnmanagedThreadException {
     return Promise.async(f -> observable.toList().subscribe(f::success, f::error));
   }
 
@@ -425,10 +425,10 @@ public abstract class RxRatpack {
    * @return a promise that returns all values from the observable
    * @throws UnmanagedThreadException if called outside of an execution
    * @see #promiseSingle(Observable)
-   * @see #promise(Observable)
+   * @see #promiseAll(Observable)
    */
   public static <T> Promise<List<T>> promise(ObservableOnSubscribe<T> onSubscribe) throws UnmanagedThreadException {
-    return promise(Observable.create(onSubscribe));
+    return promiseAll(Observable.create(onSubscribe));
   }
 
   /**
@@ -486,7 +486,7 @@ public abstract class RxRatpack {
    * }
    * }</pre>
    * <p>
-   * If it is expected that the observable may emit more than one element, use {@link #promise(Observable)}.
+   * If it is expected that the observable may emit more than one element, use {@link #promiseAll(Observable)}.
    * <p>
    * If the observable emits an error, the returned promise will fail with that error.
    * If the observable emits no items, the returned promise will fail with a {@link java.util.NoSuchElementException}.
@@ -497,7 +497,7 @@ public abstract class RxRatpack {
    * @param observable the observable
    * @param <T>        the type of the value observed
    * @return a promise that returns the sole value from the observable
-   * @see #promise(Observable)
+   * @see #promiseAll(Observable)
    * @see #promiseSingle(ObservableOnSubscribe)
    */
   public static <T> Promise<T> promiseSingle(Observable<T> observable) throws UnmanagedThreadException {
@@ -689,7 +689,7 @@ public abstract class RxRatpack {
    * Binds the given observable to the current execution, allowing integration of third-party asynchronous observables with Ratpack's execution model.
    * <p>
    * This method is useful when you want to consume an asynchronous observable within a Ratpack execution, as an observable.
-   * It is just a combination of {@link #promise(Observable)} and {@link #observeEach(Promise)}.
+   * It is just a combination of {@link #promiseAll(Observable)} and {@link #observeEach(Promise)}.
    * <p>
    * <pre class="java">{@code
    * import io.reactivex.Observable;
@@ -724,10 +724,10 @@ public abstract class RxRatpack {
    * @param <T>    the type of item observed
    * @return an observable stream equivalent to the given source
    * @see #observeEach(Promise)
-   * @see #promise(Observable)
+   * @see #promiseAll(Observable)
    */
   public static <T> Observable<T> bindExec(Observable<T> source) {
-    return Exceptions.uncheck(() -> promise(source).to(RxRatpack::observeEach));
+    return Exceptions.uncheck(() -> promiseAll(source).to(RxRatpack::observeEach));
   }
 
   /**
@@ -786,7 +786,7 @@ public abstract class RxRatpack {
    * @see #forkEach(Observable)
    */
   public static <T> Observable<T> fork(Observable<T> observable) {
-    return observeEach(promise(observable).fork());
+    return observeEach(promiseAll(observable).fork());
   }
 
   /**
@@ -838,7 +838,7 @@ public abstract class RxRatpack {
    * @see #fork(Observable)
    */
   public static <T> Observable<T> fork(Observable<T> observable, Action<? super RegistrySpec> doWithRegistrySpec) throws Exception {
-    return observeEach(promise(observable).fork(execSpec -> execSpec.register(doWithRegistrySpec)));
+    return observeEach(promiseAll(observable).fork(execSpec -> execSpec.register(doWithRegistrySpec)));
   }
 
 
@@ -1007,7 +1007,7 @@ public abstract class RxRatpack {
    * @param <T>
    * @return
    * @throws UnmanagedThreadException
-   * @see RxRatpack#promise(Observable)
+   * @see RxRatpack#promiseAll(Observable)
    */
   public static <T> Promise<List<T>> promise(Flowable<T> flowable) throws UnmanagedThreadException {
     return Promise.async(f -> flowable.toList().subscribe(f::success, f::error));

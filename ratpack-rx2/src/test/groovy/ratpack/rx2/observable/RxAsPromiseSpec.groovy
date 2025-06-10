@@ -52,7 +52,7 @@ class RxAsPromiseSpec extends Specification {
 
   def "can test async service"() {
     when:
-    def result = harness.yield { service.observe("foo").promise() }
+    def result = harness.yield { service.observe("foo").promiseAll() }
 
     then:
     result.valueOrThrow == ["foo"]
@@ -60,7 +60,7 @@ class RxAsPromiseSpec extends Specification {
 
   def "failed observable causes exception to be thrown"() {
     when:
-    harness.yield { service.fail().promise() }.valueOrThrow
+    harness.yield { service.fail().promiseAll() }.valueOrThrow
 
     then:
     def e = thrown RuntimeException
