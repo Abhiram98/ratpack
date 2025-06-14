@@ -21,7 +21,7 @@ import org.ratpackframework.api.Nullable;
 import org.ratpackframework.http.Request;
 import org.ratpackframework.http.Response;
 import org.ratpackframework.service.NotInServiceRegistryException;
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 
 import java.io.File;
 import java.util.List;
@@ -64,7 +64,7 @@ import java.util.Map;
  * for a portion of the application.
  * </p>
  */
-public interface Exchange extends ServiceRegistry {
+public interface Exchange extends Registry {
 
   /**
    * The HTTP request.
@@ -81,7 +81,7 @@ public interface Exchange extends ServiceRegistry {
   Response getResponse();
 
   /**
-   * Shorthand for {@link org.ratpackframework.service.ServiceRegistry#get(Class) getServiceRegistry().get(type)}.
+   * Shorthand for {@link Registry#get(Class) getServiceRegistry().get(type)}.
    * <p>
    * The service is dependent on processing that has happened prior in the handling pipeline.
    *
@@ -93,7 +93,7 @@ public interface Exchange extends ServiceRegistry {
   <T> T get(Class<T> type) throws NotInServiceRegistryException;
 
   /**
-   * Shorthand for {@link org.ratpackframework.service.ServiceRegistry#maybeGet(Class) getServiceRegistry().maybeGet(type)}.
+   * Shorthand for {@link Registry#maybeGet(Class) getServiceRegistry().maybeGet(type)}.
    * <p>
    * The service is dependent on processing that has happened prior in the handling pipeline.
    *
@@ -133,7 +133,7 @@ public interface Exchange extends ServiceRegistry {
    * @param handlers The handlers to insert
    */
   @NonBlocking
-  void insert(ServiceRegistry serviceRegistry, List<Handler> handlers);
+  void insert(Registry serviceRegistry, List<Handler> handlers);
 
   /**
    * Inserts some handlers into the pipeline to execute with the given service, then delegates to the first.

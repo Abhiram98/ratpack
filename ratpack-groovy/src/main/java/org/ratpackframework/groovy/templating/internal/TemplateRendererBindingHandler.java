@@ -22,7 +22,7 @@ import org.ratpackframework.groovy.templating.TemplateRenderer;
 import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.handling.internal.ClientErrorHandler;
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 import org.ratpackframework.service.internal.LazyHierarchicalServiceRegistry;
 import org.ratpackframework.util.internal.Factory;
 
@@ -41,7 +41,7 @@ public class TemplateRendererBindingHandler implements Handler {
   }
 
   public void handle(final Exchange exchange) {
-    ServiceRegistry serviceRegistry = new LazyHierarchicalServiceRegistry(exchange, TemplateRenderer.class, new Factory<TemplateRenderer>() {
+    Registry serviceRegistry = new LazyHierarchicalServiceRegistry(exchange, TemplateRenderer.class, new Factory<TemplateRenderer>() {
       public TemplateRenderer create() {
         GroovyTemplateRenderingEngine engine = exchange.get(GroovyTemplateRenderingEngine.class);
         File templateDirFile = exchange.get(FileSystemBinding.class).file(templateDir);

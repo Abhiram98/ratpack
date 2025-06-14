@@ -19,7 +19,7 @@ package org.ratpackframework.service;
 /**
  * Thrown when a request is made for an object that a service cannot provide.
  *
- * @see ServiceRegistry#get(Class)
+ * @see Registry#get(Class)
  */
 public class NotInServiceRegistryException extends RuntimeException {
 
@@ -31,7 +31,7 @@ public class NotInServiceRegistryException extends RuntimeException {
    * @param serviceRegistry The service registry that the object was requested of
    * @param type The requested type of the object
    */
-  public NotInServiceRegistryException(ServiceRegistry serviceRegistry, Class<?> type) {
+  public NotInServiceRegistryException(Registry serviceRegistry, Class<?> type) {
     super(String.format("No object for type '%s' in service registry: %s", type.getName(), serviceRegistry.toString()));
   }
 

@@ -16,7 +16,7 @@
 
 package org.ratpackframework.service.internal;
 
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 
 /**
  * A simple service that
@@ -27,11 +27,11 @@ public class ObjectHoldingHierarchicalServiceRegistry extends HierarchicalServic
   private final Class<?> type;
 
   @SuppressWarnings("unchecked")
-  public ObjectHoldingHierarchicalServiceRegistry(ServiceRegistry parent, Object value) {
+  public ObjectHoldingHierarchicalServiceRegistry(Registry parent, Object value) {
     this(parent, (Class<? super Object>) value.getClass(), value);
   }
 
-  public <T> ObjectHoldingHierarchicalServiceRegistry(ServiceRegistry parent, Class<? super T> type, T value) {
+  public <T> ObjectHoldingHierarchicalServiceRegistry(Registry parent, Class<? super T> type, T value) {
     super(parent);
     this.value = value;
     this.type = type;

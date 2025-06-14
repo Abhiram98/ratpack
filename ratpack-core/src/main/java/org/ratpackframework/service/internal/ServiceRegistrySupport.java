@@ -17,9 +17,9 @@
 package org.ratpackframework.service.internal;
 
 import org.ratpackframework.service.NotInServiceRegistryException;
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 
-public abstract class ServiceRegistrySupport implements ServiceRegistry {
+public abstract class ServiceRegistrySupport implements Registry {
 
   protected abstract <T> T doMaybeGet(Class<T> type);
 

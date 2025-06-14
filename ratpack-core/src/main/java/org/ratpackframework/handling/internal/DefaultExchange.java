@@ -20,7 +20,7 @@ import io.netty.channel.ChannelHandlerContext;
 import org.ratpackframework.handling.ByAcceptsResponder;
 import org.ratpackframework.handling.ByMethodResponder;
 import org.ratpackframework.server.RatpackServerSettings;
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 import org.ratpackframework.service.internal.ObjectHoldingHierarchicalServiceRegistry;
 import org.ratpackframework.error.ClientErrorHandler;
 import org.ratpackframework.error.ServerErrorHandler;
@@ -44,9 +44,9 @@ public class DefaultExchange implements Exchange {
   private final ChannelHandlerContext channelHandlerContext;
 
   private final Handler next;
-  private final ServiceRegistry serviceRegistry;
+  private final Registry serviceRegistry;
 
-  public DefaultExchange(Request request, Response response, RatpackServerSettings serverSettings, ChannelHandlerContext channelHandlerContext, ServiceRegistry serviceRegistry, Handler next) {
+  public DefaultExchange(Request request, Response response, RatpackServerSettings serverSettings, ChannelHandlerContext channelHandlerContext, Registry serviceRegistry, Handler next) {
     this.request = request;
     this.response = response;
     this.serverSettings = serverSettings;
@@ -79,7 +79,7 @@ public class DefaultExchange implements Exchange {
     doNext(this, serviceRegistry, handlers, 0, next);
   }
 
-  public void insert(ServiceRegistry serviceRegistry, List<Handler> handlers) {
+  public void insert(Registry serviceRegistry, List<Handler> handlers) {
     doNext(this, serviceRegistry, handlers, 0, next);
   }
 
@@ -132,7 +132,7 @@ public class DefaultExchange implements Exchange {
     return new DefaultByAcceptsResponder(this);
   }
 
-  protected void doNext(final Exchange parentExchange, final ServiceRegistry serviceRegistry, final List<Handler> handlers, final int index, final Handler exhausted) {
+  protected void doNext(final Exchange parentExchange, final Registry serviceRegistry, final List<Handler> handlers, final int index, final Handler exhausted) {
     assert serviceRegistry != null;
     if (index == handlers.size()) {
       try {

@@ -16,7 +16,7 @@
 
 package org.ratpackframework.service.internal;
 
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 import org.ratpackframework.util.internal.Factory;
 
 import java.util.concurrent.locks.Lock;
@@ -29,7 +29,7 @@ public class LazyHierarchicalServiceRegistry extends HierarchicalServiceRegistry
   private Object object;
   private Lock lock = new ReentrantLock();
 
-  public <T> LazyHierarchicalServiceRegistry(ServiceRegistry parent, Class<T> type, Factory<? extends T> factory) {
+  public <T> LazyHierarchicalServiceRegistry(Registry parent, Class<T> type, Factory<? extends T> factory) {
     super(parent);
     this.type = type;
     this.factory = factory;

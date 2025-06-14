@@ -23,7 +23,7 @@ import org.ratpackframework.groovy.handling.internal.GroovyDslChainActionTransfo
 import org.ratpackframework.guice.internal.InjectorBackedHierarchicalServiceRegistry;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.handling.internal.ChainBuilder;
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 import org.ratpackframework.service.internal.RootServiceRegistry;
 import org.ratpackframework.util.Action;
 import org.ratpackframework.util.Transformer;
@@ -37,7 +37,7 @@ public class InjectorHandlerTransformer implements Transformer<Injector, Handler
   }
 
   public Handler transform(Injector injector) {
-    final ServiceRegistry serviceRegistry = new InjectorBackedHierarchicalServiceRegistry(new RootServiceRegistry(), injector);
+    final Registry serviceRegistry = new InjectorBackedHierarchicalServiceRegistry(new RootServiceRegistry(), injector);
 
     Action<Chain> chainAction = new Action<Chain>() {
       public void execute(Chain chain) {

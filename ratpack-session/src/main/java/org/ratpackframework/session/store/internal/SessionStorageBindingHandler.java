@@ -17,7 +17,7 @@
 package org.ratpackframework.session.store.internal;
 
 import com.google.common.collect.ImmutableList;
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 import org.ratpackframework.service.internal.LazyHierarchicalServiceRegistry;
 import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
@@ -38,7 +38,7 @@ public class SessionStorageBindingHandler implements Handler {
 
   public void handle(final Exchange exchange) {
     final SessionStore sessionStore = exchange.get(SessionStore.class);
-    ServiceRegistry sessionServiceRegistry = new LazyHierarchicalServiceRegistry(exchange, SessionStorage.class, new Factory<SessionStorage>() {
+    Registry sessionServiceRegistry = new LazyHierarchicalServiceRegistry(exchange, SessionStorage.class, new Factory<SessionStorage>() {
       public SessionStorage create() {
         Session session = exchange.get(Session.class);
         final String id = session.getId();

@@ -16,13 +16,13 @@
 
 package org.ratpackframework.service.internal;
 
-import org.ratpackframework.service.ServiceRegistry;
+import org.ratpackframework.service.Registry;
 
 public abstract class HierarchicalServiceRegistrySupport extends ServiceRegistrySupport {
 
-  private final ServiceRegistry parent;
+  private final Registry parent;
 
-  protected HierarchicalServiceRegistrySupport(ServiceRegistry parent) {
+  protected HierarchicalServiceRegistrySupport(Registry parent) {
     this.parent = parent;
   }
 
