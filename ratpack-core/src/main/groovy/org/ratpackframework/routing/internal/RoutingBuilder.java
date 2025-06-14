@@ -29,14 +29,14 @@ import java.util.List;
 
 public class RoutingBuilder implements Routing {
 
-  private final Vertx vertx;
+  private final Vertx injector;
   private final HttpServer httpServer;
   private final List<Handler<RoutedRequest>> routers;
   private final ResponseFactory responseFactory;
   private final ServiceRegistry serviceRegistry;
 
   RoutingBuilder(Vertx vertx, HttpServer httpServer, ServiceRegistry serviceRegistry, List<Handler<RoutedRequest>> routers, ResponseFactory responseFactory) {
-    this.vertx = vertx;
+    this.injector = vertx;
     this.httpServer = httpServer;
     this.serviceRegistry = serviceRegistry;
     this.routers = routers;
@@ -50,7 +50,7 @@ public class RoutingBuilder implements Routing {
 
   @Override
   public Vertx getVertx() {
-    return vertx;
+    return injector;
   }
 
   @Override
