@@ -32,14 +32,14 @@ import java.net.URI;
 public class RequestSpecBacking {
 
   private final MutableHeaders headers;
-  private final ByteBuf body;
+  private final ByteBuf byteBufAllocator;
   private final HttpUrlSpecBacking httpUrlSpec;
 
   private String method = "GET";
 
   public RequestSpecBacking(MutableHeaders headers, ByteBuf body) {
     this.headers = headers;
-    this.body = body;
+    this.byteBufAllocator = body;
     this.httpUrlSpec = new HttpUrlSpecBacking();
   }
 
@@ -49,7 +49,7 @@ public class RequestSpecBacking {
 
   @Nullable
   public ByteBuf getBody() {
-    return body;
+    return byteBufAllocator;
   }
 
   public URI getUrl() {
@@ -98,7 +98,7 @@ public class RequestSpecBacking {
 
       @Override
       public Body stream(Action<? super OutputStream> action) throws Exception {
-        try (OutputStream outputStream = new ByteBufWriteThroughOutputStream(body.clear())) {
+        try (OutputStream outputStream = new ByteBufWriteThroughOutputStream(byteBufAllocator.clear())) {
           action.execute(outputStream);
         }
 
@@ -107,13 +107,13 @@ public class RequestSpecBacking {
 
       @Override
       public Body buffer(ByteBuf byteBuf) {
-        body.clear().writeBytes(byteBuf);
+        byteBufAllocator.clear().writeBytes(byteBuf);
         return this;
       }
 
       @Override
       public Body bytes(byte[] bytes) {
-        body.clear().writeBytes(bytes);
+        byteBufAllocator.clear().writeBytes(bytes);
         return this;
       }
     }
