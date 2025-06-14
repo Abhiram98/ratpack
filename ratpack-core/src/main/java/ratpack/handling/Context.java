@@ -90,7 +90,7 @@ public interface Context extends ExecControl, Registry {
    *
    * @return the execution of handling this request
    */
-  Execution getExecution();
+  ExecutionBacking getExecution();
 
   LaunchConfig getLaunchConfig();
 
@@ -591,7 +591,7 @@ public interface Context extends ExecControl, Registry {
    * @param action the initial execution segment
    */
   @Override
-  void fork(Action<? super Execution> action);
+  void fork(Action<? super ExecutionBacking> action);
 
   <T> void stream(Publisher<T> publisher, Subscriber<T> subscriber);
 

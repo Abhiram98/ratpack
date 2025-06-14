@@ -22,7 +22,7 @@ import com.google.inject.Provides;
 import io.netty.buffer.ByteBufAllocator;
 import ratpack.exec.ExecControl;
 import ratpack.exec.ExecController;
-import ratpack.exec.Execution;
+import ratpack.exec.ExecutionBacking;
 import ratpack.exec.ExecutionException;
 import ratpack.http.client.HttpClient;
 import ratpack.http.client.HttpClients;
@@ -62,11 +62,11 @@ public class DefaultRatpackModule extends AbstractModule {
   }
 
   @Provides
-  Execution execution(ExecController execController) {
+  ExecutionBacking execution(ExecController execController) {
     try {
       return execController.getExecution();
     } catch (ExecutionException e) {
-      throw new OutOfScopeException("Cannot provide an instance of " + Execution.class.getName() + " as none is bound to the current thread (are you outside of a managed thread?)");
+      throw new OutOfScopeException("Cannot provide an instance of " + ExecutionBacking.class.getName() + " as none is bound to the current thread (are you outside of a managed thread?)");
     }
   }
 

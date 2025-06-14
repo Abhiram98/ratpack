@@ -33,11 +33,11 @@ public class DefaultExecHarness implements ExecHarness {
   }
 
   @Override
-  public <T> T execute(final Function<Execution, Promise<T>> func) throws Throwable {
+  public <T> T execute(final Function<ExecutionBacking, Promise<T>> func) throws Throwable {
     final AtomicReference<Result<T>> reference = new AtomicReference<>();
     final CountDownLatch latch = new CountDownLatch(1);
 
-    controller.start(new Action<Execution>() {
+    controller.start(new Action<ExecutionBacking>() {
 
       private void fail(Throwable throwable) {
         reference.set(Result.<T>failure(throwable));
@@ -45,7 +45,7 @@ public class DefaultExecHarness implements ExecHarness {
       }
 
       @Override
-      public void execute(Execution execution) throws Exception {
+      public void execute(ExecutionBacking execution) throws Exception {
         execution.setErrorHandler(new Action<Throwable>() {
           @Override
           public void execute(Throwable throwable) throws Exception {

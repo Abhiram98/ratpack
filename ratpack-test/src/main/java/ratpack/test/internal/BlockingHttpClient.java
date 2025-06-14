@@ -17,7 +17,7 @@
 package ratpack.test.internal;
 
 import io.netty.buffer.UnpooledByteBufAllocator;
-import ratpack.exec.Execution;
+import ratpack.exec.ExecutionBacking;
 import ratpack.exec.Result;
 import ratpack.func.Action;
 import ratpack.http.client.HttpClients;
@@ -43,9 +43,9 @@ public class BlockingHttpClient {
   public ReceivedResponse request(Action<? super RequestSpec> action) throws Throwable {
     final RequestAction requestAction = new RequestAction(launchConfig, action);
 
-    launchConfig.getExecController().start(new Action<Execution>() {
+    launchConfig.getExecController().start(new Action<ExecutionBacking>() {
       @Override
-      public void execute(Execution execution) throws Exception {
+      public void execute(ExecutionBacking execution) throws Exception {
         execution.setErrorHandler(new Action<Throwable>() {
           @Override
           public void execute(Throwable throwable) throws Exception {
@@ -66,7 +66,7 @@ public class BlockingHttpClient {
     return requestAction.result.getValueOrThrow();
   }
 
-  private static class RequestAction implements Action<Execution> {
+  private static class RequestAction implements Action<ExecutionBacking> {
     private final LaunchConfig launchConfig;
     private final Action<? super RequestSpec> action;
 
@@ -84,7 +84,7 @@ public class BlockingHttpClient {
     }
 
     @Override
-    public void execute(Execution execution) throws Exception {
+    public void execute(ExecutionBacking execution) throws Exception {
       HttpClients.httpClient(launchConfig).request(action)
         .onError(new Action<Throwable>() {
           @Override

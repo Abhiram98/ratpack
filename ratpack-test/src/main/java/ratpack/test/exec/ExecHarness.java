@@ -17,7 +17,7 @@
 package ratpack.test.exec;
 
 import ratpack.exec.ExecControl;
-import ratpack.exec.Execution;
+import ratpack.exec.ExecutionBacking;
 import ratpack.exec.Promise;
 import ratpack.func.Function;
 
@@ -44,7 +44,7 @@ public interface ExecHarness extends AutoCloseable {
    * @return the promised value
    * @throws Throwable any thrown by the function, or the promise failure exception
    */
-  public <T> T execute(Function<Execution, Promise<T>> func) throws Throwable;
+  public <T> T execute(Function<ExecutionBacking, Promise<T>> func) throws Throwable;
 
   /**
    * The execution control for the harness.

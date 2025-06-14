@@ -24,7 +24,7 @@ import ratpack.error.ServerErrorHandler;
 import ratpack.event.internal.DefaultEventController;
 import ratpack.event.internal.EventController;
 import ratpack.exec.ExecControl;
-import ratpack.exec.Execution;
+import ratpack.exec.ExecutionBacking;
 import ratpack.file.internal.FileHttpTransmitter;
 import ratpack.func.Action;
 import ratpack.handling.Context;
@@ -155,9 +155,9 @@ public class DefaultHandlingResult implements HandlingResult {
 
     final LaunchConfig launchConfig = launchConfigBuilder.build();
 
-    launchConfig.getExecController().start(new Action<Execution>() {
+    launchConfig.getExecController().start(new Action<ExecutionBacking>() {
       @Override
-      public void execute(Execution execution) throws Exception {
+      public void execute(ExecutionBacking execution) throws Exception {
         Response response = new DefaultResponse(status, responseHeaders, fileHttpTransmitter, streamTransmitter, launchConfig.getBufferAllocator(), committer);
         DefaultContext.ApplicationConstants applicationConstants = new DefaultContext.ApplicationConstants(launchConfig, renderController);
         requestConstants = new DefaultContext.RequestConstants(

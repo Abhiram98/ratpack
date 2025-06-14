@@ -44,7 +44,7 @@ public class DefaultExecController implements ExecController {
 
   private final static Logger LOGGER = LoggerFactory.getLogger(DefaultExecController.class);
 
-  private final ThreadLocal<Execution> executionHolder = new ThreadLocal<>();
+  private final ThreadLocal<ExecutionBacking> executionHolder = new ThreadLocal<>();
 
   private final ListeningScheduledExecutorService computeExecutor;
   private final ListeningExecutorService blockingExecutor;
@@ -70,8 +70,8 @@ public class DefaultExecController implements ExecController {
   }
 
   @Override
-  public Execution getExecution() throws ExecutionException {
-    Execution execution = executionHolder.get();
+  public DefaultExecController.ExecutionBacking getExecution() throws ExecutionException {
+    ExecutionBacking execution = executionHolder.get();
     if (execution == null) {
       throw new ExecutionException("No execution is bound to the current thread (i.e. you are not on a Ratpack managed thread)");
     } else {
@@ -90,7 +90,7 @@ public class DefaultExecController implements ExecController {
   }
 
   @Override
-  public void start(final Action<? super ratpack.exec.Execution> action) {
+  public void start(final Action<? super ratpack.exec.ExecutionBacking> action) {
     if (!isManagedThread() || executionHolder.get() != null) {
       computeExecutor.submit(new Runnable() {
         @Override
@@ -99,15 +99,15 @@ public class DefaultExecController implements ExecController {
         }
       });
     } else {
-      new Execution(action);
+      new ExecutionBacking(action);
     }
   }
 
   private class FactoryBackedExecControl implements ExecControl {
 
-    private final Factory<Execution> executionFactory = new Factory<Execution>() {
+    private final Factory<ExecutionBacking> executionFactory = new Factory<ExecutionBacking>() {
       @Override
-      public Execution create() {
+      public DefaultExecController.ExecutionBacking create() {
         return getExecution();
       }
     };
@@ -117,25 +117,25 @@ public class DefaultExecController implements ExecController {
       return promise(new Action<Fulfiller<? super T>>() {
         @Override
         public void execute(final Fulfiller<? super T> fulfiller) throws Exception {
-          final Execution execution = getExecution();
+          final ExecutionBacking execution = getExecution();
           ListenableFuture<T> future = blockingExecutor.submit(new BlockingOperation(execution));
           Futures.addCallback(future, new ComputeResume(fulfiller), computeExecutor);
         }
 
         class BlockingOperation implements Callable<T> {
-          private final Execution execution;
+          private final ExecutionBacking execution;
           private Exception exception;
           private T result;
 
-          public BlockingOperation(Execution execution) {
+          public BlockingOperation(ExecutionBacking execution) {
             this.execution = execution;
           }
 
           @Override
           public T call() throws Exception {
-            execution.intercept(ExecInterceptor.ExecType.BLOCKING, execution.interceptors, new Action<Execution>() {
+            execution.intercept(ExecInterceptor.ExecType.BLOCKING, execution.interceptors, new Action<ExecutionBacking>() {
               @Override
-              public void execute(Execution execution) throws Exception {
+              public void execute(ExecutionBacking execution) throws Exception {
                 try {
                   result = blockingOperation.call();
                 } catch (Exception e) {
@@ -180,20 +180,20 @@ public class DefaultExecController implements ExecController {
     }
 
     @Override
-    public void fork(Action<? super ratpack.exec.Execution> action) {
+    public void fork(Action<? super ratpack.exec.ExecutionBacking> action) {
       start(action);
     }
 
     @Override
     public <T> void stream(Publisher<T> publisher, final Subscriber<T> subscriber) {
       publisher.subscribe(new Subscriber<T>() {
-        final Execution execution = getExecution();
+        final ExecutionBacking execution = getExecution();
 
         @Override
         public void onSubscribe(final Subscription subscription) {
-          this.execution.streamExecution(new Action<ratpack.exec.Execution>() {
+          this.execution.streamExecution(new Action<ratpack.exec.ExecutionBacking>() {
             @Override
-            public void execute(ratpack.exec.Execution execution) throws Exception {
+            public void execute(ratpack.exec.ExecutionBacking execution) throws Exception {
               subscriber.onSubscribe(subscription);
             }
           });
@@ -201,9 +201,9 @@ public class DefaultExecController implements ExecController {
 
         @Override
         public void onNext(final T element) {
-          this.execution.streamExecution(new Action<ratpack.exec.Execution>() {
+          this.execution.streamExecution(new Action<ratpack.exec.ExecutionBacking>() {
             @Override
-            public void execute(ratpack.exec.Execution execution) throws Exception {
+            public void execute(ratpack.exec.ExecutionBacking execution) throws Exception {
               subscriber.onNext(element);
             }
           });
@@ -211,9 +211,9 @@ public class DefaultExecController implements ExecController {
 
         @Override
         public void onComplete() {
-          this.execution.completeStreamExecution(new Action<ratpack.exec.Execution>() {
+          this.execution.completeStreamExecution(new Action<ratpack.exec.ExecutionBacking>() {
             @Override
-            public void execute(ratpack.exec.Execution execution) throws Exception {
+            public void execute(ratpack.exec.ExecutionBacking execution) throws Exception {
               subscriber.onComplete();
             }
           });
@@ -221,9 +221,9 @@ public class DefaultExecController implements ExecController {
 
         @Override
         public void onError(final Throwable cause) {
-          this.execution.completeStreamExecution(new Action<ratpack.exec.Execution>() {
+          this.execution.completeStreamExecution(new Action<ratpack.exec.ExecutionBacking>() {
             @Override
-            public void execute(ratpack.exec.Execution execution) throws Exception {
+            public void execute(ratpack.exec.ExecutionBacking execution) throws Exception {
               subscriber.onError(cause);
             }
           });
@@ -232,7 +232,7 @@ public class DefaultExecController implements ExecController {
     }
   }
 
-  public class Execution extends SimpleMutableRegistry implements ratpack.exec.Execution {
+  public class ExecutionBacking extends SimpleMutableRegistry implements ratpack.exec.ExecutionBacking {
     private final List<ExecInterceptor> interceptors = new LinkedList<>();
     private final Deque<Runnable> segments = new ConcurrentLinkedDeque<>();
     private final Queue<Runnable> onCompletes = new ConcurrentLinkedQueue<>();
@@ -249,7 +249,7 @@ public class DefaultExecController implements ExecController {
     private boolean waiting;
     private boolean done;
 
-    public Execution(Action<? super ratpack.exec.Execution> action) {
+    public ExecutionBacking(Action<? super ratpack.exec.ExecutionBacking> action) {
       segments.addLast(new UserCodeSegment(action));
       tryDrain();
     }
@@ -266,7 +266,7 @@ public class DefaultExecController implements ExecController {
     }
 
     @Override
-    public void fork(Action<? super ratpack.exec.Execution> action) {
+    public void fork(Action<? super ratpack.exec.ExecutionBacking> action) {
       control.fork(action);
     }
 
@@ -281,7 +281,7 @@ public class DefaultExecController implements ExecController {
     }
 
     @Override
-    public void addInterceptor(ExecInterceptor execInterceptor, Action<? super ratpack.exec.Execution> continuation) throws Exception {
+    public void addInterceptor(ExecInterceptor execInterceptor, Action<? super ratpack.exec.ExecutionBacking> continuation) throws Exception {
       interceptors.add(execInterceptor);
       intercept(ExecInterceptor.ExecType.COMPUTE, Collections.singletonList(execInterceptor), continuation);
     }
@@ -292,7 +292,7 @@ public class DefaultExecController implements ExecController {
     }
 
 
-    public void join(final Action<? super ratpack.exec.Execution> action) {
+    public void join(final Action<? super ratpack.exec.ExecutionBacking> action) {
       segments.addFirst(new UserCodeSegment(action));
       waiting = false;
       tryDrain();
@@ -308,13 +308,13 @@ public class DefaultExecController implements ExecController {
       });
     }
 
-    public void streamExecution(final Action<? super ratpack.exec.Execution> action) {
+    public void streamExecution(final Action<? super ratpack.exec.ExecutionBacking> action) {
       segments.add(new UserCodeSegment(action));
       streaming = true;
       tryDrain();
     }
 
-    public void completeStreamExecution(final Action<? super ratpack.exec.Execution> action) {
+    public void completeStreamExecution(final Action<? super ratpack.exec.ExecutionBacking> action) {
       segments.addLast(new UserCodeSegment(action));
       streaming = false;
       tryDrain();
@@ -389,11 +389,11 @@ public class DefaultExecController implements ExecController {
       }
     }
 
-    public void intercept(final ExecInterceptor.ExecType execType, final List<ExecInterceptor> interceptors, final Action<? super Execution> action) throws Exception {
+    public void intercept(final ExecInterceptor.ExecType execType, final List<ExecInterceptor> interceptors, final Action<? super ExecutionBacking> action) throws Exception {
       new InterceptedOperation(execType, interceptors) {
         @Override
         protected void performOperation() throws Exception {
-          action.execute(Execution.this);
+          action.execute(ExecutionBacking.this);
         }
       }.run();
     }
@@ -402,9 +402,9 @@ public class DefaultExecController implements ExecController {
      * An execution segment that executes “user code” (i.e. not execution management infrastructure)
      */
     private class UserCodeSegment implements Runnable {
-      private final Action<? super ratpack.exec.Execution> action;
+      private final Action<? super ratpack.exec.ExecutionBacking> action;
 
-      public UserCodeSegment(Action<? super ratpack.exec.Execution> action) {
+      public UserCodeSegment(Action<? super ratpack.exec.ExecutionBacking> action) {
         this.action = action;
       }
 
@@ -424,9 +424,9 @@ public class DefaultExecController implements ExecController {
               try {
                 errorHandler.execute(e);
               } catch (final Throwable e) {
-                segments.addFirst(new UserCodeSegment(new Action<ratpack.exec.Execution>() {
+                segments.addFirst(new UserCodeSegment(new Action<ratpack.exec.ExecutionBacking>() {
                   @Override
-                  public void execute(ratpack.exec.Execution execution) throws Exception {
+                  public void execute(ratpack.exec.ExecutionBacking execution) throws Exception {
                     throw e;
                   }
                 }));

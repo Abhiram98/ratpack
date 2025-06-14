@@ -16,7 +16,8 @@
 
 package ratpack.guice
 
-import ratpack.exec.Execution
+
+import ratpack.exec.ExecutionBacking
 import ratpack.handling.Context
 import ratpack.handling.InjectionHandler
 import ratpack.test.internal.RatpackGroovyDslSpec
@@ -26,10 +27,10 @@ import javax.inject.Inject
 class InjectableExecutionSpec extends RatpackGroovyDslSpec {
 
   static class InjectionScopeService {
-    final Execution execution
+    final ExecutionBacking execution
 
     @Inject
-    InjectionScopeService(Execution execution) {
+    InjectionScopeService(ExecutionBacking execution) {
       this.execution = execution
     }
   }

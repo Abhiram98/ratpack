@@ -38,7 +38,7 @@ class ExecutionSpec extends Specification {
     controller = LaunchConfigBuilder.noBaseDir().build().execController
   }
 
-  def exec(Action<? super Execution> action) {
+  def exec(Action<? super ExecutionBacking> action) {
     controller.start {
       it.onComplete {
         latch.countDown()

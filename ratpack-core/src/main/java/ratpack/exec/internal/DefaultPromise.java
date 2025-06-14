@@ -19,7 +19,7 @@ package ratpack.exec.internal;
 import ratpack.exec.Fulfiller;
 import ratpack.exec.Promise;
 import ratpack.exec.SuccessPromise;
-import ratpack.exec.internal.DefaultExecController.Execution;
+import ratpack.exec.internal.DefaultExecController.ExecutionBacking;
 import ratpack.func.Action;
 import ratpack.func.Factory;
 
@@ -27,9 +27,9 @@ import static ratpack.util.ExceptionUtils.toException;
 
 public class DefaultPromise<T> implements Promise<T> {
   private final Action<? super Fulfiller<T>> fulfillment;
-  private final Factory<Execution> execution;
+  private final Factory<DefaultExecController.ExecutionBacking> execution;
 
-  public DefaultPromise(Factory<Execution> execution, Action<? super Fulfiller<T>> fulfillment) {
+  public DefaultPromise(Factory<ExecutionBacking> execution, Action<? super Fulfiller<T>> fulfillment) {
     this.execution = execution;
     this.fulfillment = fulfillment;
   }

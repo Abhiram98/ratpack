@@ -94,12 +94,12 @@ public class DefaultContext implements Context {
     private final DirectChannelAccess directChannelAccess;
     private final EventRegistry<RequestOutcome> onCloseRegistry;
 
-    public Execution execution;
+    public ExecutionBacking execution;
     public Context context;
 
     public RequestConstants(
       ApplicationConstants applicationConstants, BindAddress bindAddress, Request request, Response response,
-      DirectChannelAccess directChannelAccess, EventRegistry<RequestOutcome> onCloseRegistry, Execution execution
+      DirectChannelAccess directChannelAccess, EventRegistry<RequestOutcome> onCloseRegistry, ExecutionBacking execution
     ) {
       this.applicationConstants = applicationConstants;
       this.bindAddress = bindAddress;
@@ -142,7 +142,7 @@ public class DefaultContext implements Context {
   }
 
   @Override
-  public Execution getExecution() {
+  public ExecutionBacking getExecution() {
     return requestConstants.execution;
   }
 
@@ -157,7 +157,7 @@ public class DefaultContext implements Context {
   }
 
   @Override
-  public void fork(Action<? super Execution> action) {
+  public void fork(Action<? super ExecutionBacking> action) {
     requestConstants.applicationConstants.execControl.fork(action);
   }
 
@@ -189,9 +189,9 @@ public class DefaultContext implements Context {
 
   @Override
   public void addExecInterceptor(final ExecInterceptor execInterceptor, final Action<? super Context> action) throws Exception {
-    requestConstants.execution.addInterceptor(execInterceptor, new Action<Execution>() {
+    requestConstants.execution.addInterceptor(execInterceptor, new Action<ExecutionBacking>() {
       @Override
-      public void execute(Execution execution) throws Exception {
+      public void execute(ExecutionBacking execution) throws Exception {
         action.execute(DefaultContext.this);
       }
     });

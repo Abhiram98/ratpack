@@ -136,10 +136,10 @@ package ratpack.exec;
  *   }
  * }
  * </pre>
- * For other types of executions (e.g. background jobs), the interceptor can be registered via {@link Execution#addInterceptor(ExecInterceptor, ratpack.func.Action)}.
+ * For other types of executions (e.g. background jobs), the interceptor can be registered via {@link ExecutionBacking#addInterceptor(ExecInterceptor, ratpack.func.Action)}.
  *
- * @see Execution
- * @see Execution#addInterceptor(ExecInterceptor, ratpack.func.Action)
+ * @see ExecutionBacking
+ * @see ExecutionBacking#addInterceptor(ExecInterceptor, ratpack.func.Action)
  */
 public interface ExecInterceptor {
 

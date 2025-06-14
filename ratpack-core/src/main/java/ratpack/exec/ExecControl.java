@@ -178,7 +178,7 @@ public interface ExecControl {
    *
    * @param action the initial execution segment
    */
-  void fork(Action<? super Execution> action);
+  void fork(Action<? super ExecutionBacking> action);
 
   /**
    * Process streams of data asynchronously with non-blocking back pressure.

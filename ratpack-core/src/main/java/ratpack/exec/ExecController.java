@@ -34,16 +34,16 @@ public interface ExecController extends AutoCloseable {
    * The action is guaranteed to be executed on a Ratpack event loop thread.
    * Therefore, it may not be executed in the calling thread.
    * <p>
-   * If the action raises an uncaught exception, it will be forwarded to the execution object's {@link Execution#setErrorHandler(ratpack.func.Action) error handler}.
-   * The default implementation just logs the error so it is usually a good idea to call the {@link Execution#setErrorHandler(ratpack.func.Action)} method
+   * If the action raises an uncaught exception, it will be forwarded to the execution object's {@link ExecutionBacking#setErrorHandler(ratpack.func.Action) error handler}.
+   * The default implementation just logs the error so it is usually a good idea to call the {@link ExecutionBacking#setErrorHandler(ratpack.func.Action)} method
    * with an error handler immediately in the action implementation.
    * <p>
-   * See {@link ratpack.exec.Execution} for more information about what an execution is in Ratpack.
+   * See {@link ExecutionBacking} for more information about what an execution is in Ratpack.
    *
    * @param action the initial execution segment of the new execution.
    */
   @NonBlocking
-  void start(Action<? super Execution> action);
+  void start(Action<? super ExecutionBacking> action);
 
   /**
    * Provides the current execution that is bound to the current thread.
@@ -58,7 +58,7 @@ public interface ExecController extends AutoCloseable {
    * @return the current context on the current thread
    * @throws ExecutionException if this method is called from a thread that is not performing request processing
    */
-  Execution getExecution() throws ExecutionException;
+  ExecutionBacking getExecution() throws ExecutionException;
 
   /**
    * Indicates whether the current thread is managed by <b>this</b> execution controller.

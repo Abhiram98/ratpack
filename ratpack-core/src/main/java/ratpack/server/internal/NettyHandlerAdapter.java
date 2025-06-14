@@ -30,7 +30,7 @@ import ratpack.error.internal.DefaultClientErrorHandler;
 import ratpack.error.internal.DefaultServerErrorHandler;
 import ratpack.event.internal.DefaultEventController;
 import ratpack.exec.ExecController;
-import ratpack.exec.Execution;
+import ratpack.exec.ExecutionBacking;
 import ratpack.file.FileRenderer;
 import ratpack.file.FileSystemBinding;
 import ratpack.file.MimeTypes;
@@ -263,9 +263,9 @@ public class NettyHandlerAdapter extends SimpleChannelInboundHandler<FullHttpReq
 
     final DirectChannelAccess directChannelAccess = new DefaultDirectChannelAccess(channel, subscribeHandler);
 
-    execController.start(new Action<Execution>() {
+    execController.start(new Action<ExecutionBacking>() {
       @Override
-      public void execute(Execution execution) throws Exception {
+      public void execute(ExecutionBacking execution) throws Exception {
         DefaultContext.RequestConstants requestConstants = new DefaultContext.RequestConstants(
           applicationConstants, bindAddress, request, response, directChannelAccess, requestOutcomeEventController.getRegistry(), execution
         );

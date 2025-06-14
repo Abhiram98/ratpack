@@ -24,7 +24,7 @@ import org.reactivestreams.Subscriber;
 import ratpack.api.NonBlocking;
 import ratpack.api.Nullable;
 import ratpack.exec.ExecInterceptor;
-import ratpack.exec.Execution;
+import ratpack.exec.ExecutionBacking;
 import ratpack.exec.Fulfiller;
 import ratpack.exec.Promise;
 import ratpack.func.Action;
@@ -69,7 +69,7 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public Execution getExecution() {
+  public ExecutionBacking getExecution() {
     return delegate.getExecution();
   }
 
@@ -199,7 +199,7 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public void fork(Action<? super Execution> action) {
+  public void fork(Action<? super ExecutionBacking> action) {
     delegate.fork(action);
   }
 

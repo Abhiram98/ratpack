@@ -25,7 +25,7 @@ import io.netty.channel.socket.nio.NioSocketChannel;
 import io.netty.handler.codec.http.*;
 import io.netty.handler.ssl.SslHandler;
 import ratpack.exec.ExecController;
-import ratpack.exec.Execution;
+import ratpack.exec.ExecutionBacking;
 import ratpack.exec.Fulfiller;
 import ratpack.exec.Promise;
 import ratpack.func.Action;
@@ -71,7 +71,7 @@ public class DefaultHttpClient implements HttpClient {
   public Promise<ReceivedResponse> request(final Action<? super RequestSpec> requestConfigurer) {
 
     final ExecController execController = launchConfig.getExecController();
-    final Execution execution = execController.getExecution();
+    final ExecutionBacking execution = execController.getExecution();
     final EventLoopGroup eventLoopGroup = execController.getEventLoopGroup();
     final ByteBufAllocator bufferAllocator = launchConfig.getBufferAllocator();
 
@@ -183,7 +183,7 @@ public class DefaultHttpClient implements HttpClient {
     });
   }
 
-  private static ByteBuf initBufferReleaseOnExecutionClose(final ByteBuf responseBuffer, Execution execution) {
+  private static ByteBuf initBufferReleaseOnExecutionClose(final ByteBuf responseBuffer, ExecutionBacking execution) {
     execution.onComplete(new Runnable() {
       @Override
       public void run() {
