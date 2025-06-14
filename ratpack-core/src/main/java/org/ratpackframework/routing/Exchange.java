@@ -21,7 +21,7 @@ public interface Exchange {
 
   void next(Iterable<Handler> handlers);
 
-  void nextWithContext(Object context, Handler... handlers);
+  void nextWithContext(Object object, Handler... handlers);
 
   void nextWithContext(Object context, Iterable<Handler> handlers);
 
