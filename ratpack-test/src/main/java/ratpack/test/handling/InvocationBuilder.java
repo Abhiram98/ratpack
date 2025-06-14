@@ -45,7 +45,7 @@ public interface InvocationBuilder {
 
   InvocationBuilder uri(String uri);
 
-  InvocationBuilder timeout(int timeout);
+  InvocationBuilder timeout(int timeoutSeconds);
 
   RegistrySpec getRegistry();
 

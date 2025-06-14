@@ -56,7 +56,7 @@ public interface GroovyInvocationBuilder extends InvocationBuilder {
   GroovyInvocationBuilder uri(String uri);
 
   @Override
-  GroovyInvocationBuilder timeout(int timeout);
+  GroovyInvocationBuilder timeout(int timeoutSeconds);
 
   @Override
   GroovyInvocationBuilder registry(Action<? super RegistrySpec> action) throws Exception;
