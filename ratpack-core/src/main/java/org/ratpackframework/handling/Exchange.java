@@ -37,7 +37,7 @@ public interface Exchange {
 
   void next();
 
-  void next(Handler... handlers);
+  void insert(Handler... handlers);
 
   void next(Iterable<Handler> handlers);
 

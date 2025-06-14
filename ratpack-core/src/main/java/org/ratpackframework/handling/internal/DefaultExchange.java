@@ -75,7 +75,7 @@ public class DefaultExchange implements Exchange {
     next.handle(this);
   }
 
-  public void next(Handler... handlers) {
+  public void insert(Handler... handlers) {
     doNext(context, CollectionUtils.toList(handlers), next);
   }
 
