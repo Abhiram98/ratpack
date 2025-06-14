@@ -38,7 +38,7 @@ public class DefaultRxBackground implements RxBackground {
   }
 
   @Override
-  public <T> Observable<T> exec(final Callable<T> callable) {
+  public <T> Observable<T> observeEach(final Callable<T> callable) {
     return Observable.create(new Observable.OnSubscribeFunc<T>() {
       @Override
       public Subscription onSubscribe(final Observer<? super T> observer) {
