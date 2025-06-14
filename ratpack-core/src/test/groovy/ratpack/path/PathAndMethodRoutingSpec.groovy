@@ -31,10 +31,10 @@ class PathAndMethodRoutingSpec extends RatpackGroovyDslSpec {
         path(":c/:d") {
           byMethod {
             post {
-              response.send new LinkedHashMap(allPathTokens).toString()
+              response.send new LinkedHashMap(pathBinding).toString()
             }
             put {
-              response.send allPathTokens.collectEntries { [it.key.toUpperCase(), it.value.toUpperCase()] }.toString()
+              response.send pathBinding.collectEntries { [it.key.toUpperCase(), it.value.toUpperCase()] }.toString()
             }
           }
         }

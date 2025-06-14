@@ -44,10 +44,10 @@ class BasicGroovyDslSpec extends RatpackGroovyDslSpec {
       }
       prefix(":first") {
         get(":second") {
-          response.send new LinkedHashMap<>(allPathTokens).toString()
+          response.send new LinkedHashMap<>(pathBinding).toString()
         }
         path("c/:second") {
-          response.send new LinkedHashMap<>(allPathTokens).toString()
+          response.send new LinkedHashMap<>(pathBinding).toString()
         }
       }
       files { dir "public" }

@@ -125,7 +125,7 @@ public class SiteMain {
                 .get(":version", ctx ->
                     ctx.render(
                       ctx.get(RatpackVersions.class).getAll()
-                        .map(all -> all.version(ctx.getAllPathTokens().get("version")))
+                        .map(all -> all.version(ctx.getPathBinding().get("version")))
                         .onNull(() -> ctx.clientError(404))
                         .flatMap(version -> ctx.get(GitHubData.class).closed(version).map(i -> Pair.of(version, i)))
                         .map(p -> groovyMarkupTemplate("version.gtpl", m -> m.put("version", p.left).put("issues", p.right)))
