@@ -31,12 +31,12 @@ import java.util.concurrent.ExecutorService;
 
 public class DefaultBackground implements Background {
 
-  private final ExecutorService foregroundExecutor;
+  private final ExecutorService foreground;
   private final ListeningExecutorService backgroundExecutor;
   private final ContextStorage contextStorage;
 
   public DefaultBackground(ExecutorService foregroundExecutor, ListeningExecutorService backgroundExecutor, ContextStorage contextStorage) {
-    this.foregroundExecutor = foregroundExecutor;
+    this.foreground = foregroundExecutor;
     this.backgroundExecutor = backgroundExecutor;
     this.contextStorage = contextStorage;
   }
@@ -53,7 +53,7 @@ public class DefaultBackground implements Background {
           public void run() {
             List<ProcessingInterceptor> interceptors = context.getAll(ProcessingInterceptor.class);
             ListenableFuture<T> future = backgroundExecutor.submit(new BackgroundOperation(interceptors));
-            Futures.addCallback(future, new ForegroundResume(interceptors, fulfiller), foregroundExecutor);
+            Futures.addCallback(future, new ForegroundResume(interceptors, fulfiller), foreground);
           }
         });
       }
