@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: org.jodd:jodd-lagarto:5.1.5" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.jodd" artifactId="jodd-lagarto" version="5.1.5" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jodd/jodd-lagarto/5.1.5/7864ac73663e06d8f42972383c866eaa45a1c4af/jodd-lagarto-5.1.5.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

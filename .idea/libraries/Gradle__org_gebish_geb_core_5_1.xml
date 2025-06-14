@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: org.gebish:geb-core:5.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.gebish" artifactId="geb-core" version="5.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.gebish/geb-core/5.1/8637870276fea3a03ffa2fd8f1700e2e221b09b3/geb-core-5.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

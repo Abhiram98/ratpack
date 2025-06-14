@@ -17,7 +17,7 @@
 package org.ratpackframework.file.internal;
 
 import com.google.common.collect.ImmutableList;
-import org.ratpackframework.context.Context;
+import org.ratpackframework.context.ServiceRegistry;
 import org.ratpackframework.file.FileSystemBinding;
 import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
@@ -40,7 +40,7 @@ public class FileSystemContextHandler implements Handler {
   }
 
   public void handle(Exchange exchange) {
-    Context currentContext = exchange.getContext();
+    ServiceRegistry currentContext = exchange.getContext();
     if (absolute) {
       exchange.insert(currentContext.plus(FileSystemBinding.class, absoluteContext), delegate);
     } else {

@@ -17,7 +17,7 @@
 package org.ratpackframework.file.internal;
 
 import com.google.common.collect.ImmutableList;
-import org.ratpackframework.context.Context;
+import org.ratpackframework.context.ServiceRegistry;
 import org.ratpackframework.file.FileSystemBinding;
 import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
@@ -67,7 +67,7 @@ public class TargetFileStaticAssetRequestHandler implements Handler {
     }
 
     FileSystemBinding newBinding = fileSystemBinding.binding(path);
-    Context newContext = exchange.getContext().plus(FileSystemBinding.class, newBinding);
+    ServiceRegistry newContext = exchange.getContext().plus(FileSystemBinding.class, newBinding);
     exchange.insert(newContext, delegate);
   }
 }

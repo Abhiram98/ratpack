@@ -18,8 +18,8 @@ package org.ratpackframework.handling;
 
 import org.ratpackframework.api.NonBlocking;
 import org.ratpackframework.api.Nullable;
-import org.ratpackframework.context.Context;
 import org.ratpackframework.context.NotInContextException;
+import org.ratpackframework.context.ServiceRegistry;
 import org.ratpackframework.http.Request;
 import org.ratpackframework.http.Response;
 
@@ -87,10 +87,10 @@ public interface Exchange {
    *
    * @return The current context of the exchange.
    */
-  Context getContext();
+  ServiceRegistry getContext();
 
   /**
-   * Shorthand for {@link Context#get(Class) getContext().get(type)}.
+   * Shorthand for {@link ServiceRegistry#get(Class) getContext().get(type)}.
    * <p>
    * The context is dependent on processing that has happened prior in the handling pipeline.
    *
@@ -102,7 +102,7 @@ public interface Exchange {
   <T> T get(Class<T> type) throws NotInContextException;
 
   /**
-   * Shorthand for {@link Context#maybeGet(Class) getContext().maybeGet(type)}.
+   * Shorthand for {@link ServiceRegistry#maybeGet(Class) getContext().maybeGet(type)}.
    * <p>
    * The context is dependent on processing that has happened prior in the handling pipeline.
    *
@@ -137,13 +137,13 @@ public interface Exchange {
    * The given context is only applicable to the inserted handlers.
    * <p>
    * Almost always, the context should be a super set of the current context. This can easily be achieved
-   * by using the {@link Context#plus(Class, Object)} method of {@link #getContext() this exchange's context}.
+   * by using the {@link ServiceRegistry#plus(Class, Object)} method of {@link #getContext() this exchange's context}.
    *
    * @param context The context for the inserted handlers
    * @param handlers The handlers to insert
    */
   @NonBlocking
-  void insert(Context context, List<Handler> handlers);
+  void insert(ServiceRegistry context, List<Handler> handlers);
 
   /**
    * A buildable processing chain for conditional processing based on the HTTP request method.

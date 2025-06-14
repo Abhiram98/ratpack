@@ -16,7 +16,7 @@
 
 package org.ratpackframework.context.internal;
 
-import org.ratpackframework.context.Context;
+import org.ratpackframework.context.ServiceRegistry;
 import org.ratpackframework.util.internal.Factory;
 
 public class LazyHierarchicalContext extends HierarchicalContextSupport {
@@ -25,7 +25,7 @@ public class LazyHierarchicalContext extends HierarchicalContextSupport {
   private final Factory<?> factory;
   private Object object;
 
-  public <T> LazyHierarchicalContext(Context parent, Class<T> type, Factory<? extends T> factory) {
+  public <T> LazyHierarchicalContext(ServiceRegistry parent, Class<T> type, Factory<? extends T> factory) {
     super(parent);
     this.type = type;
     this.factory = factory;

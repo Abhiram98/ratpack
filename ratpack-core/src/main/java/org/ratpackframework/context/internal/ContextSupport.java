@@ -16,10 +16,10 @@
 
 package org.ratpackframework.context.internal;
 
-import org.ratpackframework.context.Context;
 import org.ratpackframework.context.NotInContextException;
+import org.ratpackframework.context.ServiceRegistry;
 
-public abstract class ContextSupport implements Context {
+public abstract class ContextSupport implements ServiceRegistry {
 
   protected abstract <T> T doMaybeGet(Class<T> type);
 
@@ -46,11 +46,11 @@ public abstract class ContextSupport implements Context {
     return found;
   }
 
-  public Context plus(Object object) {
+  public ServiceRegistry plus(Object object) {
     return new ObjectHoldingHierarchicalContext(this, object);
   }
 
-  public <T> Context plus(Class<? super T> type, T object) {
+  public <T> ServiceRegistry plus(Class<? super T> type, T object) {
     return new ObjectHoldingHierarchicalContext(this, type, object);
   }
 }

@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: org.jodd:jodd-core:5.1.5" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.jodd" artifactId="jodd-core" version="5.1.5" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.jodd/jodd-core/5.1.5/ff9aade03781cb8eda8b6ab17a17fce05212ae11/jodd-core-5.1.5.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

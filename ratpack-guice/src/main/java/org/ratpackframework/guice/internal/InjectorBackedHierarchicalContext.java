@@ -19,14 +19,14 @@ package org.ratpackframework.guice.internal;
 import com.google.inject.Binding;
 import com.google.inject.Injector;
 import com.google.inject.Key;
-import org.ratpackframework.context.Context;
+import org.ratpackframework.context.ServiceRegistry;
 import org.ratpackframework.context.internal.HierarchicalContextSupport;
 
 public class InjectorBackedHierarchicalContext extends HierarchicalContextSupport {
 
   private final Injector injector;
 
-  public InjectorBackedHierarchicalContext(Context parent, Injector injector) {
+  public InjectorBackedHierarchicalContext(ServiceRegistry parent, Injector injector) {
     super(parent);
     this.injector = injector;
   }

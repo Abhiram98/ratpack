@@ -22,6 +22,6 @@
  *
  * This package
  *
- * @see org.ratpackframework.context.Context
+ * @see org.ratpackframework.context.ServiceRegistry
  */
 package org.ratpackframework.context;

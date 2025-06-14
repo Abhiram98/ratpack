@@ -17,7 +17,7 @@
 package org.ratpackframework.handling.internal;
 
 import io.netty.channel.ChannelHandlerContext;
-import org.ratpackframework.context.Context;
+import org.ratpackframework.context.ServiceRegistry;
 import org.ratpackframework.error.ClientErrorHandler;
 import org.ratpackframework.error.ServerErrorHandler;
 import org.ratpackframework.file.FileSystemBinding;
@@ -40,9 +40,9 @@ public class DefaultExchange implements Exchange {
   private final ChannelHandlerContext channelHandlerContext;
 
   private final Handler next;
-  private final Context context;
+  private final ServiceRegistry context;
 
-  public DefaultExchange(Request request, Response response, ChannelHandlerContext channelHandlerContext, Context context, Handler next) {
+  public DefaultExchange(Request request, Response response, ChannelHandlerContext channelHandlerContext, ServiceRegistry context, Handler next) {
     this.request = request;
     this.response = response;
     this.channelHandlerContext = channelHandlerContext;
@@ -58,7 +58,7 @@ public class DefaultExchange implements Exchange {
     return response;
   }
 
-  public Context getContext() {
+  public ServiceRegistry getContext() {
     return context;
   }
 
@@ -78,7 +78,7 @@ public class DefaultExchange implements Exchange {
     doNext(this, context, handlers, 0, next);
   }
 
-  public void insert(Context context, List<Handler> handlers) {
+  public void insert(ServiceRegistry context, List<Handler> handlers) {
     doNext(this, context, handlers, 0, next);
   }
 
@@ -119,7 +119,7 @@ public class DefaultExchange implements Exchange {
     return new DefaultByMethodChain(this);
   }
 
-  protected void doNext(final Exchange parentExchange, final Context context, final List<Handler> handlers, final int index, final Handler exhausted) {
+  protected void doNext(final Exchange parentExchange, final ServiceRegistry context, final List<Handler> handlers, final int index, final Handler exhausted) {
     assert context != null;
     if (index == handlers.size()) {
       try {

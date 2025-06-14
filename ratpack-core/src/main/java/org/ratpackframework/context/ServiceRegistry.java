@@ -27,7 +27,7 @@ import org.ratpackframework.api.Nullable;
  *
  * @see org.ratpackframework.handling.Exchange#getContext()
  */
-public interface Context {
+public interface ServiceRegistry {
 
   /**
    * Provides an object of the specified type, or throws an exception if no object of that type is available.
@@ -59,7 +59,7 @@ public interface Context {
    * @param object The object to add to the copy of this context
    * @return A new context with the given object in addition to the objects of this context
    */
-  Context plus(Object object);
+  ServiceRegistry plus(Object object);
 
   /**
    * Constructs a new context, which provides the given object (by the given type) in addition to the existing objects of this context.
@@ -75,6 +75,6 @@ public interface Context {
    * @param object The object to add to the copy of this context
    * @return A new context with the given object in addition to the objects of this context
    */
-  <T> Context plus(Class<? super T> type, T object);
+  <T> ServiceRegistry plus(Class<? super T> type, T object);
 
 }

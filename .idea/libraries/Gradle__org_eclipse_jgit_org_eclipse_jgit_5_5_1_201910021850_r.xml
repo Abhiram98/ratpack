@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: org.eclipse.jgit:org.eclipse.jgit:5.5.1.201910021850-r" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.eclipse.jgit" artifactId="org.eclipse.jgit" version="5.5.1.201910021850-r" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.eclipse.jgit/org.eclipse.jgit/5.5.1.201910021850-r/e0ba7a468e8c62da8521ca3a06a061d4dde95223/org.eclipse.jgit-5.5.1.201910021850-r.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

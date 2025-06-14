@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: org.gradle:gradle-tooling-api:7.4" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.gradle" artifactId="gradle-tooling-api" version="7.4" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.gradle/gradle-tooling-api/7.4/38aae423ababa1aa6b0f885874ede451d4b2d437/gradle-tooling-api-7.4.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

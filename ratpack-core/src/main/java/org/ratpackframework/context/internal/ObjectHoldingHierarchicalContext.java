@@ -16,7 +16,7 @@
 
 package org.ratpackframework.context.internal;
 
-import org.ratpackframework.context.Context;
+import org.ratpackframework.context.ServiceRegistry;
 
 /**
  * A simple context that
@@ -27,11 +27,11 @@ public class ObjectHoldingHierarchicalContext extends HierarchicalContextSupport
   private final Class<?> type;
 
   @SuppressWarnings("unchecked")
-  public ObjectHoldingHierarchicalContext(Context parent, Object value) {
+  public ObjectHoldingHierarchicalContext(ServiceRegistry parent, Object value) {
     this(parent, (Class<? super Object>) value.getClass(), value);
   }
 
-  public <T> ObjectHoldingHierarchicalContext(Context parent, Class<? super T> type, T value) {
+  public <T> ObjectHoldingHierarchicalContext(ServiceRegistry parent, Class<? super T> type, T value) {
     super(parent);
     this.value = value;
     this.type = type;

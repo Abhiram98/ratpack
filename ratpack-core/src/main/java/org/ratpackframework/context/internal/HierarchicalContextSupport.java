@@ -16,13 +16,13 @@
 
 package org.ratpackframework.context.internal;
 
-import org.ratpackframework.context.Context;
+import org.ratpackframework.context.ServiceRegistry;
 
 public abstract class HierarchicalContextSupport extends ContextSupport {
 
-  private final Context parent;
+  private final ServiceRegistry parent;
 
-  protected HierarchicalContextSupport(Context parent) {
+  protected HierarchicalContextSupport(ServiceRegistry parent) {
     this.parent = parent;
   }
 

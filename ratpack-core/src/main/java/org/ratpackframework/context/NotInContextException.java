@@ -19,7 +19,7 @@ package org.ratpackframework.context;
 /**
  * Thrown when a request is made for an object that a context cannot provide.
  *
- * @see Context#get(Class)
+ * @see ServiceRegistry#get(Class)
  */
 public class NotInContextException extends RuntimeException {
 
@@ -31,7 +31,7 @@ public class NotInContextException extends RuntimeException {
    * @param context The context that the object was requested of
    * @param type The requested type of the object
    */
-  public NotInContextException(Context context, Class<?> type) {
+  public NotInContextException(ServiceRegistry context, Class<?> type) {
     super(String.format("No object for type '%s' in context: %s", type.getName(), context.toString()));
   }
 

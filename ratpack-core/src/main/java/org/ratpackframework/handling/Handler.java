@@ -17,6 +17,7 @@
 package org.ratpackframework.handling;
 
 import org.ratpackframework.api.NonBlocking;
+import org.ratpackframework.context.ServiceRegistry;
 
 /**
  * A handler participates in the processing of a request/response pair (i.e. an {@link Exchange}).
@@ -127,7 +128,7 @@ import org.ratpackframework.api.NonBlocking;
  *
  * @see Handlers
  * @see Chain
- * @see org.ratpackframework.context.Context
+ * @see ServiceRegistry
  */
 public interface Handler {
 
