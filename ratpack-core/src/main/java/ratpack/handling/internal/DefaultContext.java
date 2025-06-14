@@ -19,7 +19,7 @@ package ratpack.handling.internal;
 import com.google.common.util.concurrent.ListeningExecutorService;
 import io.netty.handler.codec.http.HttpHeaders;
 import io.netty.handler.codec.http.HttpResponseStatus;
-import ratpack.block.Blocking;
+import ratpack.block.Background;
 import ratpack.block.internal.DefaultBlocking;
 import ratpack.error.ClientErrorHandler;
 import ratpack.error.ServerErrorHandler;
@@ -184,12 +184,12 @@ public class DefaultContext implements Context {
   }
 
   @Override
-  public Blocking getBlocking() {
+  public Background getBlocking() {
     return new DefaultBlocking(mainExecutorService, blockingExecutorService, this);
   }
 
   @Override
-  public <T> Blocking.SuccessOrError<T> blocking(Callable<T> blockingOperation) {
+  public <T> Background.SuccessOrError<T> blocking(Callable<T> blockingOperation) {
     return getBlocking().exec(blockingOperation);
   }
 

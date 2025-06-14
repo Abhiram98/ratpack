@@ -20,7 +20,7 @@ import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
 import ratpack.api.NonBlocking;
 import ratpack.api.Nullable;
-import ratpack.block.Blocking;
+import ratpack.block.Background;
 import ratpack.groovy.block.GroovyBlocking;
 import ratpack.groovy.block.internal.DefaultGroovyBlocking;
 import ratpack.groovy.handling.GroovyByContentHandler;
@@ -182,12 +182,12 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public Blocking getBlocking() {
+  public Background getBlocking() {
     return delegate.getBlocking();
   }
 
   @Override
-  public <T> Blocking.SuccessOrError<T> blocking(Callable<T> blockingOperation) {
+  public <T> Background.SuccessOrError<T> blocking(Callable<T> blockingOperation) {
     // Only need this because Groovy picks this method over the closure overload
     if (Closure.class.isInstance(blockingOperation)) {
       return blocking((Closure<T>) blockingOperation);

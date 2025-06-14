@@ -20,7 +20,7 @@ import com.google.common.util.concurrent.ListeningExecutorService;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.util.CharsetUtil;
-import ratpack.block.Blocking;
+import ratpack.block.Background;
 import ratpack.file.internal.FileHttpTransmitter;
 import ratpack.handling.Context;
 import ratpack.handling.Handler;
@@ -69,7 +69,7 @@ public class DefaultInvocation implements Invocation {
 
     FileHttpTransmitter fileHttpTransmitter = new FileHttpTransmitter() {
       @Override
-      public void transmit(Blocking blocking, BasicFileAttributes basicFileAttributes, File file) {
+      public void transmit(Background blocking, BasicFileAttributes basicFileAttributes, File file) {
         sentFile = file;
         latch.countDown();
       }

@@ -18,7 +18,7 @@ package ratpack.groovy.block.internal;
 
 import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
-import ratpack.block.Blocking;
+import ratpack.block.Background;
 import ratpack.groovy.block.GroovyBlocking;
 import ratpack.groovy.handling.GroovyContext;
 import ratpack.groovy.internal.Util;
@@ -29,9 +29,9 @@ import java.util.concurrent.Callable;
 public class DefaultGroovyBlocking implements GroovyBlocking {
 
   private final GroovyContext context;
-  private final ratpack.block.Blocking delegate;
+  private final Background delegate;
 
-  public DefaultGroovyBlocking(GroovyContext context, Blocking delegate) {
+  public DefaultGroovyBlocking(GroovyContext context, Background delegate) {
     this.context = context;
     this.delegate = delegate;
   }

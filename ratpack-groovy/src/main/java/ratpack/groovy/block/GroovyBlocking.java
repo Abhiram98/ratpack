@@ -19,18 +19,18 @@ package ratpack.groovy.block;
 import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
 import ratpack.api.NonBlocking;
-import ratpack.block.Blocking;
+import ratpack.block.Background;
 import ratpack.groovy.handling.GroovyContext;
 
 /**
- * A Groovy specific subclass of {@link Blocking} that makes using closures more convenient.
+ * A Groovy specific subclass of {@link Background} that makes using closures more convenient.
  */
-public interface GroovyBlocking extends Blocking {
+public interface GroovyBlocking extends Background {
 
   <T> GroovySuccessOrError<T> block(Closure<T> closure);
 
   /**
-   * A Groovy specific subclass of {@link ratpack.block.Blocking.Success} that makes using closures more convenient.
+   * A Groovy specific subclass of {@link Background.Success} that makes using closures more convenient.
    *
    * @param <T> The type of object produced by the blocking operation
    */
@@ -41,7 +41,7 @@ public interface GroovyBlocking extends Blocking {
   }
 
   /**
-   * A Groovy specific subclass of {@link ratpack.block.Blocking.SuccessOrError} that makes using closures more convenient.
+   * A Groovy specific subclass of {@link Background.SuccessOrError} that makes using closures more convenient.
    *
    * @param <T> The type of object produced by the blocking operation
    */
