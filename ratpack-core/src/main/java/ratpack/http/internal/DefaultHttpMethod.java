@@ -20,54 +20,54 @@ import ratpack.http.HttpMethod;
 
 public class DefaultHttpMethod implements HttpMethod {
 
-  private final String name;
+  private final String nettyMethod;
 
   public DefaultHttpMethod(String name) {
-    this.name = name;
+    this.nettyMethod = name;
   }
 
   public String getName() {
-    return name;
+    return nettyMethod;
   }
 
   public boolean isPost() {
-    return name.equals("POST");
+    return nettyMethod.equals("POST");
   }
 
   public boolean isGet() {
-    return name.equals("GET") || name.equals("HEAD");
+    return nettyMethod.equals("GET") || nettyMethod.equals("HEAD");
   }
 
   public boolean isHead() {
-    return name.equals("HEAD");
+    return nettyMethod.equals("HEAD");
   }
 
   public boolean isPut() {
-    return name.equals("PUT");
+    return nettyMethod.equals("PUT");
   }
 
   public boolean isPatch() {
-    return name.equals("PATCH");
+    return nettyMethod.equals("PATCH");
   }  
 
   public boolean isDelete() {
-    return name.equals("DELETE");
+    return nettyMethod.equals("DELETE");
   }
 
   public boolean isOptions() {
-    return name.equals("OPTIONS");
+    return nettyMethod.equals("OPTIONS");
   }
 
   public boolean name(String name) {
     if (name.equalsIgnoreCase("GET")) {
       return isGet();
     } else {
-      return this.name.equalsIgnoreCase(name);
+      return this.nettyMethod.equalsIgnoreCase(name);
     }
   }
 
   @Override
   public String toString() {
-    return name.toUpperCase();
+    return nettyMethod.toUpperCase();
   }
 }
