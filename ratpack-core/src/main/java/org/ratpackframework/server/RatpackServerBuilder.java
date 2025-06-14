@@ -39,7 +39,7 @@ public class RatpackServerBuilder {
   public static final int DEFAULT_PORT = 5050;
 
   private final Handler handler;
-  private final RatpackServerSettings settings;
+  private final LaunchConfig settings;
 
   private int workerThreads = Runtime.getRuntime().availableProcessors() * 2;
 
@@ -53,7 +53,7 @@ public class RatpackServerBuilder {
    * @param settings The server settings.
    * @param handler The handler for all requests.
    */
-  public RatpackServerBuilder(RatpackServerSettings settings, Handler handler) {
+  public RatpackServerBuilder(LaunchConfig settings, Handler handler) {
     this.handler = handler;
     this.settings = settings;
   }

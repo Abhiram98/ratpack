@@ -23,7 +23,7 @@ import org.ratpackframework.guice.internal.InjectorBackedChildRegistry;
 import org.ratpackframework.guice.internal.JustInTimeInjectorRegistry;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.registry.Registry;
-import org.ratpackframework.server.RatpackServerSettings;
+import org.ratpackframework.server.LaunchConfig;
 import org.ratpackframework.util.Action;
 import org.ratpackframework.util.Transformer;
 import org.ratpackframework.util.internal.ConstantTransformer;
@@ -75,7 +75,7 @@ public abstract class Guice {
    * <p>
    * If there is no contextual {@link com.google.inject.Injector} for the exchange, a {@link org.ratpackframework.registry.NotInRegistryException} will be thrown.
    * This means that it only makes sense to use an injected handler like this if the application is Guice backed.
-   * Such as when using a {@link #handler(RatpackServerSettings, Action, Handler)} handler as the root.
+   * Such as when using a {@link #handler(LaunchConfig, Action, Handler)} handler as the root.
    *
    * @param handlerType The type of handler to create via dependency injection
    * @return A handler that delegates to a created-on-demand dependency injected instance of the given type
@@ -149,11 +149,11 @@ public abstract class Guice {
    * @param handler The handler of the application
    * @return A handler that makes the injector and its content available to the given handler
    */
-  public static Handler handler(RatpackServerSettings serverSettings, Action<? super ModuleRegistry> moduleConfigurer, Handler handler) {
+  public static Handler handler(LaunchConfig serverSettings, Action<? super ModuleRegistry> moduleConfigurer, Handler handler) {
     return handler(serverSettings, moduleConfigurer, new ConstantTransformer<Handler>(handler));
   }
 
-  public static Handler handler(RatpackServerSettings serverSettings, Action<? super ModuleRegistry> moduleConfigurer, Transformer<? super Injector, ? extends Handler> injectorTransformer) {
+  public static Handler handler(LaunchConfig serverSettings, Action<? super ModuleRegistry> moduleConfigurer, Transformer<? super Injector, ? extends Handler> injectorTransformer) {
     return new DefaultGuiceBackedHandlerFactory(serverSettings).create(moduleConfigurer, injectorTransformer);
   }
 

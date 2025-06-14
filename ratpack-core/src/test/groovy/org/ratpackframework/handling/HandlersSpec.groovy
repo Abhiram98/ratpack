@@ -17,6 +17,7 @@
 package org.ratpackframework.handling
 
 import org.ratpackframework.groovy.handling.ClosureHandlers
+import org.ratpackframework.server.LaunchConfig
 import org.ratpackframework.test.DefaultRatpackSpec
 
 class HandlersSpec extends DefaultRatpackSpec {
@@ -69,7 +70,7 @@ class HandlersSpec extends DefaultRatpackSpec {
           get(org.ratpackframework.error.ServerErrorHandler)
           get(org.ratpackframework.error.ClientErrorHandler)
           get(org.ratpackframework.file.MimeTypes)
-          get(org.ratpackframework.server.RatpackServerSettings)
+          get(LaunchConfig)
           get(org.ratpackframework.file.FileSystemBinding)
           response.send "ok"
         }

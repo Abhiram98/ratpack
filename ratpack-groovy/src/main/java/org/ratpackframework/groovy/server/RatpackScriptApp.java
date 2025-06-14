@@ -22,7 +22,7 @@ import org.ratpackframework.server.RatpackServerBuilder;
 import org.ratpackframework.groovy.server.internal.GroovyKitAppFactory;
 import org.ratpackframework.groovy.internal.ScriptBackedApp;
 import org.ratpackframework.handling.Handler;
-import org.ratpackframework.server.RatpackServerSettings;
+import org.ratpackframework.server.LaunchConfig;
 
 import java.io.File;
 import java.net.InetAddress;
@@ -157,7 +157,7 @@ public abstract class RatpackScriptApp {
    * @return A not yet started Ratpack server
    */
   public static RatpackServer ratpack(File script, File baseDir, int port, InetAddress address, boolean compileStatic, boolean reloadable) {
-    RatpackServerSettings settings = new DefaultRatpackServerSettings(baseDir, reloadable);
+    LaunchConfig settings = new DefaultRatpackServerSettings(baseDir, reloadable);
     Handler scriptBackedApp = new ScriptBackedApp(script, new GroovyKitAppFactory(settings), compileStatic, reloadable);
 
     RatpackServerBuilder builder = new RatpackServerBuilder(settings, scriptBackedApp);

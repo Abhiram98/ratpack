@@ -17,18 +17,18 @@
 package org.ratpackframework.guice.internal;
 
 import com.google.inject.AbstractModule;
-import org.ratpackframework.server.RatpackServerSettings;
+import org.ratpackframework.server.LaunchConfig;
 
 public class DefaultRatpackModule extends AbstractModule {
 
-  private final RatpackServerSettings serverSettings;
+  private final LaunchConfig serverSettings;
 
-  public DefaultRatpackModule(RatpackServerSettings serverSettings) {
+  public DefaultRatpackModule(LaunchConfig serverSettings) {
     this.serverSettings = serverSettings;
   }
 
   @Override
   protected void configure() {
-    bind(RatpackServerSettings.class).toInstance(serverSettings);
+    bind(LaunchConfig.class).toInstance(serverSettings);
   }
 }

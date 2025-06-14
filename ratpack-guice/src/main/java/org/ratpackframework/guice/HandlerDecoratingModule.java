@@ -19,6 +19,7 @@ package org.ratpackframework.guice;
 import com.google.inject.Injector;
 import com.google.inject.Module;
 import org.ratpackframework.handling.Handler;
+import org.ratpackframework.server.LaunchConfig;
 
 /**
  * A Guice module that contributes to the default handler setup.
@@ -72,7 +73,7 @@ import org.ratpackframework.handling.Handler;
  * }
  * </pre>
  *
- * @see org.ratpackframework.guice.Guice#handler(org.ratpackframework.server.RatpackServerSettings, org.ratpackframework.util.Action, org.ratpackframework.handling.Handler)
+ * @see org.ratpackframework.guice.Guice#handler(LaunchConfig, org.ratpackframework.util.Action, org.ratpackframework.handling.Handler)
  */
 public interface HandlerDecoratingModule extends Module {
 

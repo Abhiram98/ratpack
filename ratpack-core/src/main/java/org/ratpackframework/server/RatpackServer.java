@@ -26,7 +26,7 @@ public interface RatpackServer {
    *
    * @return the (read only) settings of this server
    */
-  RatpackServerSettings getSettings();
+  LaunchConfig getSettings();
 
   /**
    * The actual port that the application is bound to.

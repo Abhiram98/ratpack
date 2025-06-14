@@ -16,20 +16,20 @@
 
 package org.ratpackframework.server.internal;
 
+import org.ratpackframework.server.LaunchConfig;
 import org.ratpackframework.server.RatpackServer;
-import org.ratpackframework.server.RatpackServerSettings;
 
 public class ServiceBackedServer implements RatpackServer {
 
   private final RatpackService ratpackService;
-  private final RatpackServerSettings settings;
+  private final LaunchConfig settings;
 
-  public ServiceBackedServer(RatpackService ratpackService, RatpackServerSettings settings) {
+  public ServiceBackedServer(RatpackService ratpackService, LaunchConfig settings) {
     this.ratpackService = ratpackService;
     this.settings = settings;
   }
 
-  public RatpackServerSettings getSettings() {
+  public LaunchConfig getSettings() {
     return settings;
   }
 

@@ -19,9 +19,9 @@ package org.ratpackframework.server;
 import java.io.File;
 
 /**
- * A default implementation of {@link RatpackServerSettings}.
+ * A default implementation of {@link LaunchConfig}.
  */
-public class DefaultRatpackServerSettings implements RatpackServerSettings {
+public class DefaultRatpackServerSettings implements LaunchConfig {
 
   private final File baseDir;
   private final boolean reloadable;

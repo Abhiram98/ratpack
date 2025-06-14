@@ -23,7 +23,7 @@ import com.google.inject.util.Modules;
 import org.ratpackframework.guice.HandlerDecoratingModule;
 import org.ratpackframework.guice.ModuleRegistry;
 import org.ratpackframework.handling.Handler;
-import org.ratpackframework.server.RatpackServerSettings;
+import org.ratpackframework.server.LaunchConfig;
 import org.ratpackframework.util.Action;
 import org.ratpackframework.util.Transformer;
 
@@ -33,9 +33,9 @@ import java.util.List;
 
 public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFactory {
 
-  private final RatpackServerSettings serverSettings;
+  private final LaunchConfig serverSettings;
 
-  public DefaultGuiceBackedHandlerFactory(RatpackServerSettings serverSettings) {
+  public DefaultGuiceBackedHandlerFactory(LaunchConfig serverSettings) {
     this.serverSettings = serverSettings;
   }
 

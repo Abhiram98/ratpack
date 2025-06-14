@@ -22,7 +22,7 @@ import org.ratpackframework.handling.ByMethodResponder;
 import org.ratpackframework.handling.Context;
 import org.ratpackframework.registry.Registry;
 import org.ratpackframework.registry.internal.ObjectHoldingChildRegistry;
-import org.ratpackframework.server.RatpackServerSettings;
+import org.ratpackframework.server.LaunchConfig;
 import org.ratpackframework.error.ClientErrorHandler;
 import org.ratpackframework.error.ServerErrorHandler;
 import org.ratpackframework.file.FileSystemBinding;
@@ -40,13 +40,13 @@ public class DefaultContext implements Context {
   private final Request request;
   private final Response response;
 
-  private final RatpackServerSettings serverSettings;
+  private final LaunchConfig serverSettings;
   private final ChannelHandlerContext channelHandlerContext;
 
   private final Handler next;
   private final Registry registry;
 
-  public DefaultContext(Request request, Response response, RatpackServerSettings serverSettings, ChannelHandlerContext channelHandlerContext, Registry registry, Handler next) {
+  public DefaultContext(Request request, Response response, LaunchConfig serverSettings, ChannelHandlerContext channelHandlerContext, Registry registry, Handler next) {
     this.request = request;
     this.response = response;
     this.serverSettings = serverSettings;
