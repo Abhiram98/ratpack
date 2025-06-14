@@ -28,12 +28,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
 
-  private final Execution execution;
+  private final Execution executionFactory;
   private final Action<? super Fulfiller<T>> action;
   private final Action<? super Throwable> errorHandler;
 
   public DefaultSuccessPromise(Execution execution, Action<? super Fulfiller<T>> action, Action<? super Throwable> errorHandler) {
-    this.execution = execution;
+    this.executionFactory = execution;
     this.action = action;
     this.errorHandler = errorHandler;
   }
@@ -41,7 +41,7 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
   @Override
   public void then(final Action<? super T> then) {
     try {
-      execution.continueVia(new Runnable() {
+      executionFactory.continueVia(new Runnable() {
 
         private final AtomicBoolean fulfilled = new AtomicBoolean();
 
@@ -56,7 +56,7 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
                   return;
                 }
 
-                execution.join(new Action<ratpack.exec.Execution>() {
+                executionFactory.join(new Action<ratpack.exec.Execution>() {
                   @Override
                   public void execute(ratpack.exec.Execution execution) throws Exception {
                     errorHandler.execute(throwable);
@@ -71,7 +71,7 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
                   return;
                 }
 
-                execution.join(new Action<ratpack.exec.Execution>() {
+                executionFactory.join(new Action<ratpack.exec.Execution>() {
                   @Override
                   public void execute(ratpack.exec.Execution execution) throws Exception {
                     then.execute(value);
@@ -83,7 +83,7 @@ public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
             if (!fulfilled.compareAndSet(false, true)) {
               new OverlappingExecutionException("exception thrown after promise was fulfilled", e).printStackTrace();
             } else {
-              execution.join(new Action<ratpack.exec.Execution>() {
+              executionFactory.join(new Action<ratpack.exec.Execution>() {
                 @Override
                 public void execute(ratpack.exec.Execution execution) throws Exception {
                   throw ExceptionUtils.toException(e);
