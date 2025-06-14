@@ -237,13 +237,13 @@ public abstract class UnitTest {
   }
 
   private static RequestFixture buildFixture(Action<? super RequestFixture> action) {
-    RequestFixture fixture = requestFixture();
+    RequestFixture requestFixture = requestFixture();
     try {
-      action.execute(fixture);
+      action.execute(requestFixture);
     } catch (Exception e) {
       throw uncheck(e);
     }
-    return fixture;
+    return requestFixture;
   }
 
 }
