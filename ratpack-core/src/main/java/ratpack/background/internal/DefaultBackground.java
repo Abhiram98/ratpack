@@ -56,7 +56,7 @@ public class DefaultBackground implements Background {
     }
 
     @Override
-    public Success<T> onError(final Action<? super Throwable> errorHandler) {
+    public Background.SuccessPromise<T> onError(final Action<? super Throwable> errorHandler) {
       return new DefaultSuccess<>(context, backgroundAction, new Action<Throwable>() {
         @Override
         public void execute(Throwable t) {
@@ -82,7 +82,7 @@ public class DefaultBackground implements Background {
     }
   }
 
-  private class DefaultSuccess<T> implements Success<T> {
+  private class DefaultSuccess<T> implements SuccessPromise<T> {
 
     private final Context context;
     private final Callable<T> backgroundAction;
