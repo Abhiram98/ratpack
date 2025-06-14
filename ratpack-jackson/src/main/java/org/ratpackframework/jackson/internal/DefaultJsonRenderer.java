@@ -31,13 +31,13 @@ import java.io.OutputStream;
 
 public class DefaultJsonRenderer extends ByTypeRenderer<Json<?>> implements JsonRenderer {
 
-  private final ObjectMapper objectMapper;
+  private final ObjectMapper defaultObjectMapper;
 
   @Inject
   public DefaultJsonRenderer(ObjectMapper objectMapper) {
     super(new TypeLiteral<Json<?>>() {
     });
-    this.objectMapper = objectMapper;
+    this.defaultObjectMapper = objectMapper;
   }
 
   @Override
@@ -49,7 +49,7 @@ public class DefaultJsonRenderer extends ByTypeRenderer<Json<?>> implements Json
         OutputStream outputStream = new ByteBufWriteThroughOutputStream(body);
 
         try {
-          objectMapper.writeValue(outputStream, object.getObject());
+          defaultObjectMapper.writeValue(outputStream, object.getObject());
         } catch (IOException e) {
           context.error(e);
         }
