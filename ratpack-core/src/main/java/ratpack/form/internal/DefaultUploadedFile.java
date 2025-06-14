@@ -24,19 +24,19 @@ import ratpack.util.internal.BufferUtil;
 
 public class DefaultUploadedFile implements UploadedFile {
 
-  private final MediaType mediaType;
+  private final MediaType typedData;
   private final ByteBuf byteBuf;
   private final String fileName;
 
   public DefaultUploadedFile(MediaType mediaType, ByteBuf byteBuf, String fileName) {
-    this.mediaType = mediaType;
+    this.typedData = mediaType;
     this.byteBuf = byteBuf;
     this.fileName = fileName;
   }
 
   @Override
   public MediaType getContentType() {
-    return mediaType;
+    return typedData;
   }
 
   @Override
@@ -56,10 +56,10 @@ public class DefaultUploadedFile implements UploadedFile {
 
   @Override
   public String getText() {
-    if (mediaType == null) {
+    if (typedData == null) {
       return BufferUtil.getText(byteBuf, CharsetUtil.UTF_8);
     } else {
-      return BufferUtil.getText(byteBuf, mediaType);
+      return BufferUtil.getText(byteBuf, typedData);
     }
   }
 }
