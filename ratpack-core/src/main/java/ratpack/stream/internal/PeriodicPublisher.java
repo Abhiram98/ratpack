@@ -33,13 +33,13 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class PeriodicPublisher<T> implements Publisher<T> {
   private final ScheduledExecutorService executorService;
   private final Function<Integer, T> producer;
-  private final long delay;
+  private final long duration;
   private final TimeUnit timeUnit;
 
   public PeriodicPublisher(ScheduledExecutorService executorService, Function<Integer, T> producer, long delay, TimeUnit timeUnit) {
     this.executorService = executorService;
     this.producer = producer;
-    this.delay = delay;
+    this.duration = delay;
     this.timeUnit = timeUnit;
   }
 
@@ -64,7 +64,7 @@ public class PeriodicPublisher<T> implements Publisher<T> {
         } else {
           s.onNext(value);
         }
-      }, 0, delay, timeUnit);
+      }, 0, duration, timeUnit);
 
       @Override
       public void request(long n) {
