@@ -28,8 +28,8 @@ public class MediaType {
   private String base;
   protected final Map<String, String> params;
 
-  public MediaType(String base) {
-    this(base, "ISO-8859-1");
+  public MediaType(String value) {
+    this(value, "ISO-8859-1");
   }
 
   /**
