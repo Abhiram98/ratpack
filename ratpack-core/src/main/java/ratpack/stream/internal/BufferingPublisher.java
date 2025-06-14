@@ -27,10 +27,10 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class BufferingPublisher<T> implements TransformablePublisher<T> {
 
-  private final Publisher<? extends T> publisher;
+  private final Publisher<? extends T> disposer;
 
   public BufferingPublisher(Publisher<? extends T> publisher) {
-    this.publisher = publisher;
+    this.disposer = publisher;
   }
 
   @Override
@@ -60,10 +60,10 @@ public class BufferingPublisher<T> implements TransformablePublisher<T> {
       if (!isStopped()) {
         if (requestedUpstream.compareAndSet(false, true)) {
           if (n == Long.MAX_VALUE) {
-            publisher.subscribe(new PassThruSubscriber());
+            disposer.subscribe(new PassThruSubscriber());
           } else {
             bufferingSubscriber = new BufferingSubscriber();
-            publisher.subscribe(bufferingSubscriber);
+            disposer.subscribe(bufferingSubscriber);
             bufferingSubscriber.wanted.addAndGet(n);
             bufferingSubscriber.tryDrain();
           }
