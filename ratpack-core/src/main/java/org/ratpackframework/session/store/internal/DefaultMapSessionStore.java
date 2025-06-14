@@ -29,7 +29,7 @@ public class DefaultMapSessionStore implements MapSessionStore, SessionListener 
   }
 
   @Override
-  public ConcurrentMap<String, Object> get(Request request) {
+  public ConcurrentMap<String, Object> get(Request sessionId) {
     try {
       return storage.get("asd", new Callable<ConcurrentHashMap<String, Object>>() {
         @Override

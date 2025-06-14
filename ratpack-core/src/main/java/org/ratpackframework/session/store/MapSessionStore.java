@@ -5,6 +5,6 @@ import org.ratpackframework.http.Request;
 import java.util.concurrent.ConcurrentMap;
 
 public interface MapSessionStore {
-  ConcurrentMap<String, Object> get(Request request);
+  ConcurrentMap<String, Object> get(Request sessionId);
   long size();
 }
