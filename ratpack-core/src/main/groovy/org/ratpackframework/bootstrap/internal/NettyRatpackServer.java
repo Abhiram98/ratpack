@@ -18,7 +18,7 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
 
   private final Logger logger = Logger.getLogger(getClass().getName());
 
-  private final InetSocketAddress address;
+  private final InetSocketAddress requestedAddress;
   private final ChannelFactory channelFactory;
   private final ChannelGroup channelGroup;
   private final Handler<RatpackServer> init;
@@ -30,7 +30,7 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
       ChannelFactory channelFactory, ChannelGroup channelGroup, ChannelPipelineFactory channelPipelineFactory,
       Handler<RatpackServer> init
   ) {
-    this.address = address;
+    this.requestedAddress = address;
     this.channelFactory = channelFactory;
     this.channelGroup = channelGroup;
     this.channelPipelineFactory = channelPipelineFactory;
@@ -43,7 +43,7 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
     bootstrap.setPipelineFactory(channelPipelineFactory);
     bootstrap.setOption("child.tcpNoDelay", true);
     bootstrap.setOption("child.keepAlive", true);
-    Channel channel = bootstrap.bind(address);
+    Channel channel = bootstrap.bind(requestedAddress);
     channelGroup.add(channel);
 
     init.handle(this);
@@ -61,12 +61,12 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
 
   @Override
   public int getBindPort() {
-    return address.getPort();
+    return requestedAddress.getPort();
   }
 
   @Override
   public String getBindHost() {
-    return address.getHostName();
+    return requestedAddress.getHostName();
   }
 
 }
