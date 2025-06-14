@@ -116,10 +116,10 @@ public interface ConfigurationDataSpec {
   /**
    * Adds a configuration source for a JSON file.
    *
-   * @param pathOrUrl the source of the JSON data; may be either a file path or URL
+   * @param path the source of the JSON data; may be either a file path or URL
    * @return this
    */
-  ConfigurationDataSpec json(String pathOrUrl);
+  ConfigurationDataSpec json(String path);
 
   /**
    * Adds a configuration source for a JSON file.
