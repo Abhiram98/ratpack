@@ -31,7 +31,7 @@ import ratpack.session.Session;
  * Filters requests to apply authentication and authorization as required.
  */
 public class Pac4jAuthenticationHandler extends Pac4jProfileHandler {
-  private final String name;
+  private final String clientType;
   private final Authorizer authorizer;
 
   /**
@@ -41,7 +41,7 @@ public class Pac4jAuthenticationHandler extends Pac4jProfileHandler {
    * @param authorizer The authorizer to user for authorization
    */
   public Pac4jAuthenticationHandler(String name, Authorizer authorizer) {
-    this.name = name;
+    this.clientType = name;
     this.authorizer = authorizer;
   }
 
@@ -65,7 +65,7 @@ public class Pac4jAuthenticationHandler extends Pac4jProfileHandler {
   private void initiateAuthentication(Context ctx) {
     Request request = ctx.getRequest();
     Clients clients = request.get(Clients.class);
-    Client<?, ?> client = clients.findClient(name);
+    Client<?, ?> client = clients.findClient(clientType);
 
     ctx.get(Session.class).getData().then(session -> {
       RatpackWebContext webContext = new RatpackWebContext(ctx, session);
