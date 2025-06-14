@@ -20,7 +20,7 @@ import org.ratpackframework.routing.ResponseFactory;
 import org.ratpackframework.routing.RoutedRequest;
 import org.ratpackframework.routing.internal.ScriptBackedRouter;
 import org.ratpackframework.session.internal.DefaultSessionIdGenerator;
-import org.ratpackframework.session.internal.SessionManager;
+import org.ratpackframework.session.internal.SessionConfig;
 import org.ratpackframework.templating.TemplateRenderer;
 import org.vertx.java.core.Handler;
 import org.vertx.java.core.Vertx;
@@ -41,7 +41,7 @@ public class RatpackAppFactory {
 
     File routesFile = new File(config.getBaseDir(), config.getRoutes());
 
-    SessionManager sessionManager = new SessionManager(
+    SessionConfig sessionManager = new SessionConfig(
         new DefaultSessionIdGenerator(), config.getMaxActiveSessions(), config.getSessionTimeoutMins(),
         config.getSessionCookieExpiresMins(), config.getHost(), "/"
     );

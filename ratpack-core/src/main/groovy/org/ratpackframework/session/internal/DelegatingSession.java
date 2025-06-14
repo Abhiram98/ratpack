@@ -26,9 +26,9 @@ import java.util.Set;
 public class DelegatingSession implements Session {
 
   private final StoredSession storedSession;
-  private final SessionManager sessionManager;
+  private final SessionConfig sessionManager;
 
-  public DelegatingSession(StoredSession storedSession, SessionManager sessionManager) {
+  public DelegatingSession(StoredSession storedSession, SessionConfig sessionManager) {
     this.storedSession = storedSession;
     this.sessionManager = sessionManager;
   }

@@ -28,7 +28,7 @@ public class RequestSessionManager {
   private static final String COOKIE_NAME = "JSESSIONID";
 
   private final HttpServerRequest request;
-  private final SessionManager sessionManager;
+  private final SessionConfig sessionManager;
   private final String domain;
   private final String path;
   private final int expiresMin;
@@ -36,7 +36,7 @@ public class RequestSessionManager {
   private String cookieSessionId;
   private Session session;
 
-  public RequestSessionManager(SessionManager sessionManager, HttpServerRequest request, String domain, String path, int expiresMin) {
+  public RequestSessionManager(SessionConfig sessionManager, HttpServerRequest request, String domain, String path, int expiresMin) {
     this.sessionManager = sessionManager;
     this.request = request;
     this.domain = domain;

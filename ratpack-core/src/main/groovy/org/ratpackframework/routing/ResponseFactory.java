@@ -20,9 +20,8 @@ import org.ratpackframework.Request;
 import org.ratpackframework.Response;
 import org.ratpackframework.internal.DefaultRequest;
 import org.ratpackframework.internal.DefaultResponse;
-import org.ratpackframework.routing.RoutedRequest;
 import org.ratpackframework.session.internal.RequestSessionManager;
-import org.ratpackframework.session.internal.SessionManager;
+import org.ratpackframework.session.internal.SessionConfig;
 import org.ratpackframework.templating.TemplateRenderer;
 
 import java.util.Map;
@@ -30,9 +29,9 @@ import java.util.Map;
 public class ResponseFactory {
 
   private final TemplateRenderer templateRenderer;
-  private final SessionManager sessionManager;
+  private final SessionConfig sessionManager;
 
-  public ResponseFactory(TemplateRenderer templateRenderer, SessionManager sessionManager) {
+  public ResponseFactory(TemplateRenderer templateRenderer, SessionConfig sessionManager) {
     this.templateRenderer = templateRenderer;
     this.sessionManager = sessionManager;
   }
