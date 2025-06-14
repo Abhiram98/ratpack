@@ -16,7 +16,7 @@
 
 package ratpack.override;
 
-public final class ForceDevelopmentOverride implements Override {
+public final class ForceDevelopmentOverride implements Imposition {
 
   private final boolean development;
 

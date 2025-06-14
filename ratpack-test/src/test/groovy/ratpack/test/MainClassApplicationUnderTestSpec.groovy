@@ -16,7 +16,7 @@
 
 package ratpack.test
 
-import ratpack.override.Override
+import ratpack.override.Imposition
 import ratpack.override.ServerConfigOverrides
 import ratpack.server.RatpackServer
 import ratpack.server.ServerConfig
@@ -40,7 +40,7 @@ class MainClassApplicationUnderTestSpec extends Specification {
     when:
     def aut = new MainClassApplicationUnderTest(Main) {
       @java.lang.Override
-      protected void addOverrides(List<Override> overrides) {
+      protected void addOverrides(List<Imposition> overrides) {
         overrides.add(ServerConfigOverrides.of { it.props(foo: "overridden") })
       }
     }

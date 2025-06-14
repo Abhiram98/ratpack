@@ -19,7 +19,7 @@ package ratpack.override;
 import ratpack.func.Function;
 import ratpack.registry.Registry;
 
-public final class UserRegistryOverrides implements Override {
+public final class UserRegistryOverrides implements Imposition {
 
   private final Function<? super Registry, ? extends Registry> registryFunc;
 

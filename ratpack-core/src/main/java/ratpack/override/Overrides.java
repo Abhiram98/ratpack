@@ -157,7 +157,7 @@ public final class Overrides {
    *
    * @return an overrides instance backed by the given registry
    */
-  public static Overrides of(Override... overrides) {
+  public static Overrides of(Imposition... overrides) {
     return of(Arrays.asList(overrides));
   }
 
@@ -168,11 +168,11 @@ public final class Overrides {
    *
    * @return an overrides instance backed by the given registry
    */
-  public static Overrides of(Iterable<? extends Override> overrides) {
+  public static Overrides of(Iterable<? extends Imposition> overrides) {
     return new Overrides(Exceptions.uncheck(() -> Registry.of(r -> overrides.forEach(r::add))));
   }
 
-  public <T extends Override> Optional<T> get(Class<T> type) {
+  public <T extends Imposition> Optional<T> get(Class<T> type) {
     return overrides.maybeGet(type);
   }
 }

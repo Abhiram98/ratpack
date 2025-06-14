@@ -16,7 +16,7 @@
 
 package ratpack.override;
 
-public final class ForcePortOverride implements Override {
+public final class ForcePortOverride implements Imposition {
 
   private final int port;
 

@@ -36,7 +36,7 @@ import java.util.function.Consumer;
  * @see Overrides
  * @since 1.2
  */
-public final class ServerConfigOverrides implements Override {
+public final class ServerConfigOverrides implements Imposition {
 
   private final Consumer<? super ServerConfigBuilder> action;
 

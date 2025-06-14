@@ -18,7 +18,7 @@ package ratpack.test;
 
 import com.google.common.collect.Lists;
 import ratpack.override.*;
-import ratpack.override.Override;
+import ratpack.override.Imposition;
 import ratpack.registry.Registry;
 import ratpack.server.RatpackServer;
 import ratpack.server.internal.ServerCapturer;
@@ -40,13 +40,13 @@ public class MainClassApplicationUnderTest extends ServerBackedApplicationUnderT
     return Registry.empty();
   }
 
-  protected void addOverrides(List<Override> overrides) {
+  protected void addOverrides(List<Imposition> overrides) {
 
   }
 
   @java.lang.Override
   protected RatpackServer createServer() throws Exception {
-    List<Override> overrides = Lists.newArrayList(
+    List<Imposition> overrides = Lists.newArrayList(
       ForcePortOverride.ephemeral(),
       ForceDevelopmentOverride.of(true),
       UserRegistryOverrides.of(this::createOverrides)
