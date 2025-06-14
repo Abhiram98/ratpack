@@ -19,7 +19,7 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
 
   private final InetSocketAddress requestedAddress;
   private InetSocketAddress boundAddress;
-  private final ChannelFactory channelFactory;
+  private final ChannelFactory channelInitializer;
   private final ChannelGroup channelGroup;
   private final Action<RatpackServer> init;
   private final ChannelPipelineFactory channelPipelineFactory;
@@ -30,7 +30,7 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
       Action<RatpackServer> init
   ) {
     this.requestedAddress = requestedAddress;
-    this.channelFactory = channelFactory;
+    this.channelInitializer = channelFactory;
     this.channelGroup = channelGroup;
     this.channelPipelineFactory = channelPipelineFactory;
     this.init = init;
@@ -38,7 +38,7 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
 
   @Override
   protected void startUp() {
-    ServerBootstrap bootstrap = new ServerBootstrap(channelFactory);
+    ServerBootstrap bootstrap = new ServerBootstrap(channelInitializer);
     bootstrap.setPipelineFactory(channelPipelineFactory);
     bootstrap.setOption("child.tcpNoDelay", true);
     bootstrap.setOption("child.keepAlive", true);
@@ -56,7 +56,7 @@ public class NettyRatpackServer extends AbstractIdleService implements RatpackSe
   @Override
   protected void shutDown() {
     channelGroup.close().awaitUninterruptibly();
-    channelFactory.releaseExternalResources();
+    channelInitializer.releaseExternalResources();
   }
 
   @Override
