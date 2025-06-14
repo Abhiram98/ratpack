@@ -27,27 +27,27 @@ import java.util.List;
 public class FileSystemBindingHandler implements Handler {
 
   private final File file;
-  private final List<Handler> delegate;
+  private final List<Handler> handler;
   private final boolean absolute;
   private final FileSystemBinding absoluteBinding;
 
   public FileSystemBindingHandler(File file, ImmutableList<Handler> delegate) {
     this.file = file;
-    this.delegate = delegate;
+    this.handler = delegate;
     this.absolute = file.isAbsolute();
     this.absoluteBinding = new DefaultFileSystemBinding(file.getAbsoluteFile());
   }
 
   public void handle(Context context) {
     if (absolute) {
-      context.insert(delegate, FileSystemBinding.class, absoluteBinding);
+      context.insert(handler, FileSystemBinding.class, absoluteBinding);
     } else {
       FileSystemBinding parentBinding = context.maybeGet(FileSystemBinding.class);
       if (parentBinding == null) {
-        context.insert(delegate, FileSystemBinding.class, absoluteBinding);
+        context.insert(handler, FileSystemBinding.class, absoluteBinding);
       } else {
         FileSystemBinding binding = parentBinding.binding(file.getPath());
-        context.insert(delegate, FileSystemBinding.class, binding);
+        context.insert(handler, FileSystemBinding.class, binding);
       }
     }
   }
