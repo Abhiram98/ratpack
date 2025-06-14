@@ -24,14 +24,14 @@ import java.util.List;
 
 public class RenderingTemplate implements Handler<Writable> {
 
-  private final TemplateId templateId;
+  private final TemplateId templatePath;
   private Writable writable;
   private String content;
 
   private final List<RenderingTemplate> children = new LinkedList<RenderingTemplate>();
 
   public RenderingTemplate(TemplateId templateId) {
-    this.templateId = templateId;
+    this.templatePath = templateId;
   }
 
   public List<RenderingTemplate> getChildren() {
@@ -39,7 +39,7 @@ public class RenderingTemplate implements Handler<Writable> {
   }
 
   public TemplateId getId() {
-    return templateId;
+    return templatePath;
   }
 
   @Override
@@ -81,7 +81,7 @@ public class RenderingTemplate implements Handler<Writable> {
 
     RenderingTemplate that = (RenderingTemplate) o;
 
-    if (!templateId.equals(that.templateId)) {
+    if (!templatePath.equals(that.templatePath)) {
       return false;
     }
 
@@ -90,6 +90,6 @@ public class RenderingTemplate implements Handler<Writable> {
 
   @Override
   public int hashCode() {
-    return templateId.hashCode();
+    return templatePath.hashCode();
   }
 }
