@@ -22,7 +22,7 @@ import ratpack.exec.Operation;
 import ratpack.exec.Promise;
 import ratpack.session.internal.SessionId;
 
-public interface SessionStoreAdapter {
+public interface SessionStore {
 
   Operation store(SessionId sessionId, ByteBufAllocator bufferAllocator, ByteBuf sessionData);
 
