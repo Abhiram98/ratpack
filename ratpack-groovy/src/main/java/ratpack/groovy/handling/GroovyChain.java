@@ -278,7 +278,7 @@ public interface GroovyChain extends Chain {
    * {@inheritDoc}
    */
   @Override
-  GroovyChain register(Object service, Action<? super Chain> action) throws Exception;
+  GroovyChain register(Object registryAction, Action<? super Chain> action) throws Exception;
 
   /**
    * Creates a {@code List} of {@code Handler} from the given {@code Closure} and adds a {@code Handler} to this {@code GroovyChain}

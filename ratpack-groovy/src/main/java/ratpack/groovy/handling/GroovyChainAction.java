@@ -288,8 +288,8 @@ public abstract class GroovyChainAction implements Action<Chain>, GroovyChain {
   }
 
   @Override
-  public GroovyChain register(Object service, Action<? super Chain> action) throws Exception {
-    return getChain().register(service, action);
+  public GroovyChain register(Object registryAction, Action<? super Chain> action) throws Exception {
+    return getChain().register(registryAction, action);
   }
 
   @Override
