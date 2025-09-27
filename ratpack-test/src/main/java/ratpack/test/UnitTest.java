@@ -18,7 +18,7 @@ package ratpack.test;
 
 import ratpack.handling.Handler;
 import ratpack.test.handling.Invocation;
-import ratpack.test.handling.InvocationBuilder;
+import ratpack.test.handling.RequestFixture;
 import ratpack.test.handling.InvocationTimeoutException;
 import ratpack.test.handling.internal.DefaultInvocationBuilder;
 import ratpack.func.Action;
@@ -63,10 +63,10 @@ public class UnitTest {
    * @param handler The handler to invoke
    * @param action The configuration of the context for the handler
    * @return A result object indicating what happened
-   * @throws InvocationTimeoutException if the handler takes more than {@link ratpack.test.handling.InvocationBuilder#timeout(int)} seconds to send a response or call {@code next()} on the context
+   * @throws InvocationTimeoutException if the handler takes more than {@link RequestFixture#timeout(int)} seconds to send a response or call {@code next()} on the context
    */
-  public static Invocation invoke(Handler handler, Action<? super InvocationBuilder> action) throws InvocationTimeoutException {
-    InvocationBuilder builder = invocationBuilder();
+  public static Invocation invoke(Handler handler, Action<? super RequestFixture> action) throws InvocationTimeoutException {
+    RequestFixture builder = invocationBuilder();
     try {
       action.execute(builder);
     } catch (Exception e) {
@@ -81,7 +81,7 @@ public class UnitTest {
    * @see #invoke(ratpack.handling.Handler, ratpack.func.Action)
    * @return An invocation builder.
    */
-  public static InvocationBuilder invocationBuilder() {
+  public static RequestFixture invocationBuilder() {
     return new DefaultInvocationBuilder();
   }
 }

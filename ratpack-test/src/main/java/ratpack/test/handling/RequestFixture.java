@@ -29,36 +29,36 @@ import java.util.Map;
  *
  * @see ratpack.test.UnitTest#invoke(ratpack.handling.Handler, ratpack.func.Action)
  */
-public interface InvocationBuilder {
+public interface RequestFixture {
 
   Invocation invoke(Handler handler) throws InvocationTimeoutException;
 
-  InvocationBuilder header(String name, String value);
+  RequestFixture header(String name, String value);
 
-  InvocationBuilder body(byte[] bytes, String contentType);
+  RequestFixture body(byte[] bytes, String contentType);
 
-  InvocationBuilder body(String text, String contentType);
+  RequestFixture body(String text, String contentType);
 
-  InvocationBuilder responseHeader(String name, String value);
+  RequestFixture responseHeader(String name, String value);
 
-  InvocationBuilder method(String method);
+  RequestFixture method(String method);
 
-  InvocationBuilder uri(String uri);
+  RequestFixture uri(String uri);
 
-  InvocationBuilder timeout(int timeout);
+  RequestFixture timeout(int timeout);
 
   RegistrySpec getRegistry();
 
-  InvocationBuilder registry(Action<? super RegistrySpec> action) throws Exception;
+  RequestFixture registry(Action<? super RegistrySpec> action) throws Exception;
 
-  InvocationBuilder register(Object object);
+  RequestFixture register(Object object);
 
-  InvocationBuilder pathBinding(Map<String, String> pathTokens);
+  RequestFixture pathBinding(Map<String, String> pathTokens);
 
-  InvocationBuilder pathBinding(String boundTo, String pastBinding, Map<String, String> pathTokens);
+  RequestFixture pathBinding(String boundTo, String pastBinding, Map<String, String> pathTokens);
 
-  InvocationBuilder launchConfig(Path baseDir, Action<? super LaunchConfigBuilder> action) throws Exception;
+  RequestFixture launchConfig(Path baseDir, Action<? super LaunchConfigBuilder> action) throws Exception;
 
-  InvocationBuilder launchConfig(Action<? super LaunchConfigBuilder> action) throws Exception;
+  RequestFixture launchConfig(Action<? super LaunchConfigBuilder> action) throws Exception;
 
 }
