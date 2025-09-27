@@ -277,7 +277,7 @@ public class ClientSideSessionsModule extends ConfigurableModule<ClientSideSessi
     private String cipherAlgorithm = "AES/CBC/PKCS5Padding";
     private String path = "/";
     private String domain;
-    private int maxCookieSize = 1932;
+    private int maxSessionCookieSize = 1932;
     private Duration maxInactivityInterval = Duration.ofSeconds(120);
     private SessionService sessionService;
     private ValueSerializer valueSerializer;
@@ -377,7 +377,7 @@ public class ClientSideSessionsModule extends ConfigurableModule<ClientSideSessi
      * @return the maximum size of the cookie session.
      */
     public int getMaxCookieSize() {
-      return maxCookieSize;
+      return maxSessionCookieSize;
     }
 
     /**
@@ -389,9 +389,9 @@ public class ClientSideSessionsModule extends ConfigurableModule<ClientSideSessi
      */
     public void setMaxCookieSize(int maxCookieSize) {
       if (maxCookieSize < 1024 || maxCookieSize > 4096) {
-        this.maxCookieSize = 2048;
+        this.maxSessionCookieSize = 2048;
       } else {
-        this.maxCookieSize = maxCookieSize;
+        this.maxSessionCookieSize = maxCookieSize;
       }
     }
 
