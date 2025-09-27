@@ -18,14 +18,14 @@ package ratpack.groovy.handling.internal;
 
 import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
-import ratpack.groovy.handling.GroovyByContentHandler;
+import ratpack.groovy.handling.GroovyByContentSpec;
 import ratpack.groovy.handling.GroovyContext;
 import ratpack.handling.ByContentHandler;
 import ratpack.handling.Context;
 
 import static ratpack.groovy.internal.ClosureUtil.delegateFirstRunnable;
 
-public class DefaultGroovyByContentHandler implements GroovyByContentHandler {
+public class DefaultGroovyByContentHandler implements GroovyByContentSpec {
 
   private final GroovyContext context;
   private final ByContentHandler delegate;
@@ -36,31 +36,31 @@ public class DefaultGroovyByContentHandler implements GroovyByContentHandler {
   }
 
   @Override
-  public GroovyByContentHandler type(String mimeType, @DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByContentSpec type(String mimeType, @DelegatesTo(GroovyContext.class) Closure<?> closure) {
     type(mimeType, delegateFirstRunnable(context, context, closure));
     return this;
   }
 
   @Override
-  public GroovyByContentHandler plainText(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByContentSpec plainText(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     plainText(delegateFirstRunnable(context, context, closure));
     return this;
   }
 
   @Override
-  public GroovyByContentHandler html(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByContentSpec html(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     html(delegateFirstRunnable(context, context, closure));
     return this;
   }
 
   @Override
-  public GroovyByContentHandler json(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByContentSpec json(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     json(delegateFirstRunnable(context, context, closure));
     return this;
   }
 
   @Override
-  public GroovyByContentHandler xml(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+  public GroovyByContentSpec xml(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
     xml(delegateFirstRunnable(context, context, closure));
     return this;
   }

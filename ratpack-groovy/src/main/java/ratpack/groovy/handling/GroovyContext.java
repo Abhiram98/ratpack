@@ -44,7 +44,7 @@ public interface GroovyContext extends Context {
    *
    * @param closure defines the action to take for the different content types
    */
-  void byContent(@DelegatesTo(GroovyByContentHandler.class) Closure<?> closure);
+  void byContent(@DelegatesTo(GroovyByContentSpec.class) Closure<?> closure);
 
   /**
    * Adds a request close handler.

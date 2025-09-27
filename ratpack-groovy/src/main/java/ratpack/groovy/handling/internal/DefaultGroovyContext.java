@@ -27,7 +27,7 @@ import ratpack.exec.Execution;
 import ratpack.exec.Fulfiller;
 import ratpack.exec.Promise;
 import ratpack.func.Action;
-import ratpack.groovy.handling.GroovyByContentHandler;
+import ratpack.groovy.handling.GroovyByContentSpec;
 import ratpack.groovy.handling.GroovyByMethodHandler;
 import ratpack.groovy.handling.GroovyContext;
 import ratpack.groovy.internal.ClosureUtil;
@@ -96,7 +96,7 @@ public class DefaultGroovyContext implements GroovyContext {
   @Override
   public void byContent(@DelegatesTo(ByMethodHandler.class) Closure<?> closure) {
     ByContentHandler handler = getByContent();
-    GroovyByContentHandler groovyHandler = new DefaultGroovyByContentHandler(this, handler);
+    GroovyByContentSpec groovyHandler = new DefaultGroovyByContentHandler(this, handler);
     ClosureUtil.configureDelegateFirst(groovyHandler, closure);
     try {
       groovyHandler.handle(this);
