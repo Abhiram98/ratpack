@@ -19,7 +19,7 @@ package org.ratpackframework.groovy.templating.internal;
 import com.google.common.collect.ImmutableList;
 import org.ratpackframework.file.FileSystemBinding;
 import org.ratpackframework.groovy.templating.TemplateRenderer;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.handling.internal.ClientErrorHandler;
 import org.ratpackframework.registry.Registry;
@@ -40,7 +40,7 @@ public class TemplateRendererBindingHandler implements Handler {
     this.delegate = ImmutableList.of(delegate, new ClientErrorHandler(NOT_FOUND.code()));
   }
 
-  public void handle(final Exchange exchange) {
+  public void handle(final Context exchange) {
     Registry registry = new LazyHierarchicalRegistry(exchange, TemplateRenderer.class, new Factory<TemplateRenderer>() {
       public TemplateRenderer create() {
         GroovyTemplateRenderingEngine engine = exchange.get(GroovyTemplateRenderingEngine.class);

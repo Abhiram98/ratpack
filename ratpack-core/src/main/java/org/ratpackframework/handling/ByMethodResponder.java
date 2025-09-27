@@ -21,7 +21,7 @@ import org.ratpackframework.util.Buildable;
 /**
  * A buildable strategy for processing an exchange based on HTTP method.
  * <p>
- * A by-method-responder is exposed by {@link org.ratpackframework.handling.Exchange#getMethods()}.
+ * A by-method-responder is exposed by {@link Context#getMethods()}.
  * It is used to respond differently based on the HTTP method.
  * If there is no action registered with the responder before {@link #build()} is called, a {@code 405} will be issued to
  * the contextual {@link org.ratpackframework.error.ClientErrorHandler} (which by default will send back a HTTP 405 to the client).

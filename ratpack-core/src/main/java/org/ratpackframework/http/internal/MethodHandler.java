@@ -16,7 +16,7 @@
 
 package org.ratpackframework.http.internal;
 
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.Handler;
 
 public class MethodHandler implements Handler {
@@ -32,7 +32,7 @@ public class MethodHandler implements Handler {
     this.method = method.toUpperCase();
   }
 
-  public void handle(Exchange exchange) {
+  public void handle(Context exchange) {
     if (exchange.getRequest().getMethod().name(method)) {
       exchange.next();
     } else {

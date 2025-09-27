@@ -16,7 +16,7 @@
 
 package org.ratpackframework.error.internal;
 
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.handling.internal.HandlerException;
 
@@ -28,7 +28,7 @@ public class ErrorCatchingHandler implements Handler {
     this.handler = handler;
   }
 
-  public void handle(Exchange exchange) {
+  public void handle(Context exchange) {
     try {
       handler.handle(exchange);
     } catch (Exception exception) {

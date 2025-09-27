@@ -19,7 +19,7 @@ package org.ratpackframework.groovy.templating.internal;
 import io.netty.handler.codec.http.HttpResponseStatus;
 import org.ratpackframework.error.ClientErrorHandler;
 import org.ratpackframework.groovy.templating.TemplateRenderer;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -27,7 +27,7 @@ import java.util.Map;
 
 public class TemplateRenderingClientErrorHandler implements ClientErrorHandler {
 
-  public void error(Exchange exchange, int statusCode) {
+  public void error(Context exchange, int statusCode) {
     TemplateRenderer renderer = exchange.get(TemplateRenderer.class);
     Map<String, Object> model = new HashMap<String, Object>();
 

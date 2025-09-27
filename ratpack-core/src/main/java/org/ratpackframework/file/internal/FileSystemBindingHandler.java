@@ -18,7 +18,7 @@ package org.ratpackframework.file.internal;
 
 import com.google.common.collect.ImmutableList;
 import org.ratpackframework.file.FileSystemBinding;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.Handler;
 
 import java.io.File;
@@ -38,7 +38,7 @@ public class FileSystemBindingHandler implements Handler {
     this.absoluteBinding = new DefaultFileSystemBinding(file.getAbsoluteFile());
   }
 
-  public void handle(Exchange exchange) {
+  public void handle(Context exchange) {
     if (absolute) {
       exchange.insert(FileSystemBinding.class, absoluteBinding, delegate);
     } else {

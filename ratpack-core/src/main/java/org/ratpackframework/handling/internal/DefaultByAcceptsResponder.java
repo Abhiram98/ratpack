@@ -17,7 +17,7 @@
 package org.ratpackframework.handling.internal;
 
 import io.netty.handler.codec.http.HttpHeaders;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.ByAcceptsResponder;
 import org.ratpackframework.http.internal.MimeParse;
 
@@ -27,9 +27,9 @@ public class DefaultByAcceptsResponder implements ByAcceptsResponder {
 
   private final Map<String, Runnable> map = new LinkedHashMap<String, Runnable>(3);
   private String first;
-  private final Exchange exchange;
+  private final Context exchange;
 
-  public DefaultByAcceptsResponder(Exchange exchange) {
+  public DefaultByAcceptsResponder(Context exchange) {
     this.exchange = exchange;
   }
 

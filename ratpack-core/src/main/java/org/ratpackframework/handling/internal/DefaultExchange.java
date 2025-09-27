@@ -19,13 +19,13 @@ package org.ratpackframework.handling.internal;
 import io.netty.channel.ChannelHandlerContext;
 import org.ratpackframework.handling.ByAcceptsResponder;
 import org.ratpackframework.handling.ByMethodResponder;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.registry.Registry;
 import org.ratpackframework.server.RatpackServerSettings;
 import org.ratpackframework.registry.internal.ObjectHoldingHierarchicalRegistry;
 import org.ratpackframework.error.ClientErrorHandler;
 import org.ratpackframework.error.ServerErrorHandler;
 import org.ratpackframework.file.FileSystemBinding;
-import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
 import org.ratpackframework.http.Request;
 import org.ratpackframework.http.Response;
@@ -35,7 +35,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-public class DefaultExchange implements Exchange {
+public class DefaultExchange implements Context {
 
   private final Request request;
   private final Response response;
@@ -132,7 +132,7 @@ public class DefaultExchange implements Exchange {
     return new DefaultByAcceptsResponder(this);
   }
 
-  protected void doNext(final Exchange parentExchange, final Registry registry, final List<Handler> handlers, final int index, final Handler exhausted) {
+  protected void doNext(final Context parentExchange, final Registry registry, final List<Handler> handlers, final int index, final Handler exhausted) {
     assert registry != null;
     if (index == handlers.size()) {
       try {
@@ -148,7 +148,7 @@ public class DefaultExchange implements Exchange {
     } else {
       Handler handler = handlers.get(index);
       Handler nextHandler = new Handler() {
-        public void handle(Exchange exchange) {
+        public void handle(Context exchange) {
           ((DefaultExchange) exchange).doNext(parentExchange, registry, handlers, index + 1, exhausted);
         }
       };

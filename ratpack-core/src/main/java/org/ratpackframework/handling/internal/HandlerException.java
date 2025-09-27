@@ -16,20 +16,20 @@
 
 package org.ratpackframework.handling.internal;
 
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 
 public class HandlerException extends RuntimeException {
 
   private static final long serialVersionUID = 0;
 
-  private final Exchange exchange;
+  private final Context exchange;
 
-  public HandlerException(Exchange exchange, Exception exception) {
+  public HandlerException(Context exchange, Exception exception) {
     super(exception);
     this.exchange = exchange;
   }
 
-  public Exchange getExchange() {
+  public Context getExchange() {
     return exchange;
   }
 

@@ -17,7 +17,7 @@
 package org.ratpackframework.handling.internal;
 
 import com.google.common.collect.ImmutableList;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.handling.Handler;
 
 public class ServiceInsertingHandler implements Handler {
@@ -40,7 +40,7 @@ public class ServiceInsertingHandler implements Handler {
   }
 
   @SuppressWarnings("unchecked")
-  public void handle(Exchange exchange) {
+  public void handle(Context exchange) {
     if (type == null) {
       exchange.insert(object, handlers);
     } else {

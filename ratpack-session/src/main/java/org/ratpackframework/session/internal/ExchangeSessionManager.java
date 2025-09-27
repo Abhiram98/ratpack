@@ -18,7 +18,7 @@ package org.ratpackframework.session.internal;
 
 import io.netty.handler.codec.http.Cookie;
 import io.netty.handler.codec.http.DefaultCookie;
-import org.ratpackframework.handling.Exchange;
+import org.ratpackframework.handling.Context;
 import org.ratpackframework.session.Session;
 import org.ratpackframework.session.SessionManager;
 
@@ -26,13 +26,13 @@ public class ExchangeSessionManager {
 
   private static final String COOKIE_NAME = "JSESSIONID";
 
-  private final Exchange exchange;
+  private final Context exchange;
   private final SessionManager sessionManager;
 
   private String cookieSessionId;
   private String assignedCookieId;
 
-  public ExchangeSessionManager(Exchange exchange, SessionManager sessionManager) {
+  public ExchangeSessionManager(Context exchange, SessionManager sessionManager) {
     this.exchange = exchange;
     this.sessionManager = sessionManager;
   }
