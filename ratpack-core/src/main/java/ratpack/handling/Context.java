@@ -359,12 +359,12 @@ public interface Context extends Registry {
    * Sends a redirect response location URL and status code (which should be in the 3xx range).
    *
    * @param code The status code of the redirect
-   * @param location the redirect location URL
+   * @param to the redirect location URL
    * @throws NotInRegistryException if there is no {@link Redirector} in the current service but one is provided by default
    * @since 1.2
    */
-  default void redirect(int code, URI location) throws NotInRegistryException {
-    redirect(code, location.toASCIIString());
+  default void redirect(int code, URI to) throws NotInRegistryException {
+    redirect(code, to.toASCIIString());
   }
 
   /**
