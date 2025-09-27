@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public class CachingPromise<T> implements Promise<T> {
 
   private final Action<? super Fulfiller<T>> action;
-  private final Factory<ExecutionBacking> executionProvider;
+  private final Factory<ExecutionBacking> executionSupplier;
   private final Action<? super Throwable> errorHandler;
 
   private final AtomicBoolean fired = new AtomicBoolean();
@@ -40,13 +40,13 @@ public class CachingPromise<T> implements Promise<T> {
 
   public CachingPromise(Action<? super Fulfiller<T>> action, Factory<ExecutionBacking> executionProvider, Action<? super Throwable> errorHandler) {
     this.action = action;
-    this.executionProvider = executionProvider;
+    this.executionSupplier = executionProvider;
     this.errorHandler = errorHandler;
   }
 
   @Override
   public SuccessPromise<T> onError(Action<? super Throwable> errorHandler) {
-    return new DefaultSuccessPromise<>(executionProvider, new Fulfillment(), errorHandler);
+    return new DefaultSuccessPromise<>(executionSupplier, new Fulfillment(), errorHandler);
   }
 
   @Override
@@ -74,7 +74,7 @@ public class CachingPromise<T> implements Promise<T> {
   }
 
   private DefaultSuccessPromise<T> newPromise() {
-    return new DefaultSuccessPromise<>(executionProvider, new Fulfillment(), errorHandler);
+    return new DefaultSuccessPromise<>(executionSupplier, new Fulfillment(), errorHandler);
   }
 
   @Override
