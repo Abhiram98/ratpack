@@ -30,15 +30,15 @@ import ratpack.launch.LaunchConfig;
 
 public class DefaultRatpackModule extends AbstractModule {
 
-  private final LaunchConfig launchConfig;
+  private final LaunchConfig rootRegistry;
 
   public DefaultRatpackModule(LaunchConfig launchConfig) {
-    this.launchConfig = launchConfig;
+    this.rootRegistry = launchConfig;
   }
 
   @Override
   protected void configure() {
-    bind(LaunchConfig.class).toInstance(launchConfig);
+    bind(LaunchConfig.class).toInstance(rootRegistry);
   }
 
   @Provides
