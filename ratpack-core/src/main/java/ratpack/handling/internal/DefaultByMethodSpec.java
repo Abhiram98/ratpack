@@ -32,11 +32,11 @@ public class DefaultByMethodSpec implements ByMethodSpec {
   public static final String METHOD_OPTIONS = "OPTIONS";
   public static final String METHOD_DELETE = "DELETE";
 
-  private final Map<String, Block> blocks;
+  private final Map<String, Block> handlers;
   private final Context context;
 
   public DefaultByMethodSpec(Map<String, Block> blocks, Context context) {
-    this.blocks = blocks;
+    this.handlers = blocks;
     this.context = context;
   }
 
@@ -132,7 +132,7 @@ public class DefaultByMethodSpec implements ByMethodSpec {
 
   @Override
   public ByMethodSpec named(String methodName, Block block) {
-    blocks.put(methodName, block);
+    handlers.put(methodName, block);
     return this;
   }
 
