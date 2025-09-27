@@ -94,8 +94,7 @@ public interface GroovyBindingsSpec extends BindingsSpec {
   /**
    * {@inheritDoc}
    */
-  @Override
-  <T> GroovyBindingsSpec provider(Class<T> publicType, Class<? extends Provider<? extends T>> providerType);
+  <T> GroovyBindingsSpec providerType(Class<T> publicType, Class<? extends Provider<? extends T>> providerType);
 
   /**
    * {@inheritDoc}
