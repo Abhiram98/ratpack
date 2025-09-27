@@ -73,13 +73,13 @@ public class DefaultContext implements Context {
 
   public static class ApplicationConstants {
     private final RenderController renderController;
-    private final LaunchConfig launchConfig;
+    private final LaunchConfig registry;
     private final ExecControl execControl;
     private final Handler end;
 
     public ApplicationConstants(LaunchConfig launchConfig, RenderController renderController, Handler end) {
       this.renderController = renderController;
-      this.launchConfig = launchConfig;
+      this.registry = launchConfig;
       this.execControl = launchConfig.getExecController().getControl();
       this.end = end;
     }
@@ -204,7 +204,7 @@ public class DefaultContext implements Context {
 
   @Override
   public LaunchConfig getLaunchConfig() {
-    return requestConstants.applicationConstants.launchConfig;
+    return requestConstants.applicationConstants.registry;
   }
 
   public Request getRequest() {
