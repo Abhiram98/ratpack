@@ -23,7 +23,7 @@ public interface Exchange {
 
   void nextWithContext(Object context, Handler... handlers);
 
-  void nextWithContext(Object context, Iterable<Handler> handlers);
+  void nextWithContext(Object object, Iterable<Handler> handlers);
 
   Map<String, String> getPathTokens();
 
