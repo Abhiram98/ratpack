@@ -27,7 +27,7 @@ public interface RegistryBuilder extends RegistrySpec {
   <O> RegistryBuilder add(O object);
 
   @Override
-  <O> RegistryBuilder add(Class<O> type, Factory<? extends O> object);
+  <O> RegistryBuilder add(Class<O> type, Factory<? extends O> factory);
 
   Registry build();
 

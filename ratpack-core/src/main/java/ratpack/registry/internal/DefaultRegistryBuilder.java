@@ -41,9 +41,9 @@ public class DefaultRegistryBuilder implements RegistryBuilder {
   }
 
   @Override
-  public <O> RegistryBuilder add(Class<O> type, Factory<? extends O> object) {
+  public <O> RegistryBuilder add(Class<O> type, Factory<? extends O> factory) {
     //noinspection unchecked
-    builder.add(new LazyRegistryEntry<>(type, object));
+    builder.add(new LazyRegistryEntry<>(type, factory));
     return this;
   }
 
