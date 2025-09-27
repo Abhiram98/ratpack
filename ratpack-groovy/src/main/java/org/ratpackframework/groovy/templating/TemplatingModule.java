@@ -34,7 +34,7 @@ public class TemplatingModule extends AbstractModule implements HandlerDecoratin
 
   private String templatesPath = "templates";
   private int cacheSize = 100;
-  private boolean checkTimestamp = true;
+  private boolean reloadable = true;
   private boolean staticallyCompile;
 
   public String getTemplatesPath() {
@@ -54,11 +54,11 @@ public class TemplatingModule extends AbstractModule implements HandlerDecoratin
   }
 
   public boolean isCheckTimestamp() {
-    return checkTimestamp;
+    return reloadable;
   }
 
   public void setCheckTimestamp(boolean checkTimestamp) {
-    this.checkTimestamp = checkTimestamp;
+    this.reloadable = checkTimestamp;
   }
 
   public boolean isStaticallyCompile() {
@@ -72,7 +72,7 @@ public class TemplatingModule extends AbstractModule implements HandlerDecoratin
   @Override
   protected void configure() {
     bind(GroovyTemplateRenderingEngine.class).in(Singleton.class);
-    bind(TemplatingConfig.class).toInstance(new DefaultTemplatingConfig(templatesPath, cacheSize, checkTimestamp, staticallyCompile));
+    bind(TemplatingConfig.class).toInstance(new DefaultTemplatingConfig(templatesPath, cacheSize, reloadable, staticallyCompile));
 
     bind(ClientErrorHandler.class).to(TemplateRenderingClientErrorHandler.class).in(Singleton.class);
     bind(ServerErrorHandler.class).to(TemplateRenderingServerErrorHandler.class).in(Singleton.class);
