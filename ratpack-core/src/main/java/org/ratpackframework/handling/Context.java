@@ -148,7 +148,7 @@ public interface Context extends Registry<Object> {
    * <p>
    * Enables responder DSLs.
    *
-   * @see ByContentResponder
+   * @see ByContentHandler
    * @see ByMethodResponder
    * @param responder The responder to invoke
    */
@@ -167,7 +167,7 @@ public interface Context extends Registry<Object> {
    *
    * @return A buildable responder useful for performing content negotiation.
    */
-  ByContentResponder getByContent();
+  ByContentHandler getByContent();
 
 
   // Shorthands for common service lookups

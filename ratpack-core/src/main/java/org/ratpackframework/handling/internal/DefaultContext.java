@@ -194,7 +194,7 @@ public class DefaultContext implements Context {
     return new DefaultByMethodResponder();
   }
 
-  public ByContentResponder getByContent() {
+  public ByContentHandler getByContent() {
     return new DefaultByContentResponder();
   }
 
