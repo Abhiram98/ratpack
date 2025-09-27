@@ -164,7 +164,7 @@ public abstract class Groovy {
     }
 
     public static Action<? super RatpackServerSpec> app(boolean staticCompile) {
-      return app(staticCompile, DEFAULT_APP_PATH, DEFAULT_APP_PATH.substring(0, 1).toUpperCase() + DEFAULT_APP_PATH.substring(1));
+      return appWithArgs(staticCompile, DEFAULT_APP_PATH, DEFAULT_APP_PATH.substring(0, 1).toUpperCase() + DEFAULT_APP_PATH.substring(1));
     }
 
     public static Action<? super RatpackServerSpec> app(Path script) {
@@ -175,7 +175,7 @@ public abstract class Groovy {
       return b -> doApp(b, compileStatic, script.getParent(), script);
     }
 
-    public static Action<? super RatpackServerSpec> app(boolean staticCompile, String... scriptPaths) {
+    public static Action<? super RatpackServerSpec> appWithArgs(boolean staticCompile, String... scriptPaths) {
       return b -> {
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
 
