@@ -45,7 +45,7 @@ public class DefaultLaunchConfig implements LaunchConfigInternal {
   private final int port;
   private final InetAddress address;
   private final boolean reloadable;
-  private final int mainThreads;
+  private final int threads;
   private final ListeningExecutorService backgroundExecutorService;
   private final Background background;
   private final ByteBufAllocator byteBufAllocator;
@@ -64,7 +64,7 @@ public class DefaultLaunchConfig implements LaunchConfigInternal {
     this.port = port;
     this.address = address;
     this.reloadable = reloadable;
-    this.mainThreads = mainThreads;
+    this.threads = mainThreads;
     this.backgroundExecutorService = MoreExecutors.listeningDecorator(backgroundExecutorService);
     this.byteBufAllocator = byteBufAllocator;
     this.publicAddress = publicAddress;
@@ -104,7 +104,7 @@ public class DefaultLaunchConfig implements LaunchConfigInternal {
 
   @Override
   public int getMainThreads() {
-    return mainThreads;
+    return threads;
   }
 
   @Override
