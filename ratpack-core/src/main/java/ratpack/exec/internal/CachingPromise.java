@@ -32,7 +32,7 @@ import java.util.function.Supplier;
 
 public class CachingPromise<T> implements Promise<T> {
 
-  private final Action<? super Fulfiller<T>> action;
+  private final Action<? super Fulfiller<T>> fulfillment;
   private final Supplier<ExecutionBacking> executionSupplier;
   private final Action<? super Throwable> errorHandler;
 
@@ -43,7 +43,7 @@ public class CachingPromise<T> implements Promise<T> {
   private final AtomicReference<Result<T>> result = new AtomicReference<>();
 
   public CachingPromise(Action<? super Fulfiller<T>> action, Supplier<ExecutionBacking> executionSupplier, Action<? super Throwable> errorHandler) {
-    this.action = action;
+    this.fulfillment = action;
     this.executionSupplier = executionSupplier;
     this.errorHandler = errorHandler;
   }
@@ -116,7 +116,7 @@ public class CachingPromise<T> implements Promise<T> {
     public void execute(Fulfiller<T> fulfiller) throws Exception {
       if (fired.compareAndSet(false, true)) {
         try {
-          action.execute(new Fulfiller<T>() {
+          fulfillment.execute(new Fulfiller<T>() {
             @Override
             public void error(Throwable throwable) {
               result.set(DefaultResult.<T>failure(throwable));
