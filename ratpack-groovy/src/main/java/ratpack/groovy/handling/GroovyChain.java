@@ -710,8 +710,8 @@ public interface GroovyChain extends Chain {
   }
 
   @Override
-  default GroovyChain when(Predicate<? super Context> test, Action<? super Chain> ifAction, Action<? super Chain> elseAction) throws Exception {
-    return from(Chain.super.when(test, ifAction, elseAction));
+  default GroovyChain whenOrElse(Predicate<? super Context> test, Action<? super Chain> ifAction, Action<? super Chain> elseAction) throws Exception {
+    return from(Chain.super.whenOrElse(test, ifAction, elseAction));
   }
 
   @Override
@@ -766,7 +766,7 @@ public interface GroovyChain extends Chain {
     Action<? super Chain> ifChain,
     Action<? super Chain> elseChain
   ) throws Exception {
-    return when(
+    return whenOrElse(
       ctx -> {
         final GroovyContext groovyContext = GroovyContext.from(ctx);
         return DefaultGroovyMethods.asBoolean(
