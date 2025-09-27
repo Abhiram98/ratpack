@@ -17,13 +17,13 @@
 package ratpack.handling.internal;
 
 public class InternalServerExceptionWrapper {
-  private final Exception exception;
+  private final Exception throwable;
 
   public InternalServerExceptionWrapper(Exception exception) {
-    this.exception = exception;
+    this.throwable = exception;
   }
 
   public Exception getException() {
-    return exception;
+    return throwable;
   }
 }
