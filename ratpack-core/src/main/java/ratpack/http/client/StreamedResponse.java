@@ -62,7 +62,7 @@ public interface StreamedResponse {
    * @param response the server response to stream to
    * @see #send(ratpack.http.Response, ratpack.func.Action)
    */
-  void send(Response response);
+  void forwardTo(Response response);
 
   /**
    * Stream this received response out to the given server response.

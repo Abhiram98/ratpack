@@ -118,7 +118,7 @@ class ContentStreamingRequestAction extends RequestActionSupport<StreamedRespons
     }
 
     @Override
-    public void send(Response response) {
+    public void forwardTo(Response response) {
       send(response, Action.noop());
     }
 

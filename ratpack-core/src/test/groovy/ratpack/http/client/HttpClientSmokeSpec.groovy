@@ -336,7 +336,7 @@ class HttpClientSmokeSpec extends HttpClientSpec {
       get { HttpClient httpClient ->
         httpClient.requestStream(otherAppUrl("foo")) {
         } then { StreamedResponse responseStream ->
-          responseStream.send(response)
+          responseStream.forwardTo(response)
         }
       }
     }
@@ -414,7 +414,7 @@ BAR
       get { HttpClient httpClient ->
         httpClient.requestStream(otherAppUrl("foo2")) {
         } then { StreamedResponse responseStream ->
-          responseStream.send(response)
+          responseStream.forwardTo(response)
         }
       }
     }

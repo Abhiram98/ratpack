@@ -40,7 +40,7 @@ class HttpProxySpec extends HttpClientSpec {
       get { HttpClient httpClient ->
         httpClient.requestStream(otherAppUrl("foo")) {
         } then { StreamedResponse responseStream ->
-          responseStream.send(response)
+          responseStream.forwardTo(response)
         }
       }
     }
@@ -74,7 +74,7 @@ bar
       get { HttpClient httpClient ->
         httpClient.requestStream(otherAppUrl("foo")) {
         } then { StreamedResponse responseStream ->
-          responseStream.send(response)
+          responseStream.forwardTo(response)
         }
       }
     }
@@ -151,7 +151,7 @@ bar
       get { HttpClient httpClient ->
         httpClient.requestStream(otherAppUrl("foo")) {
         } then { StreamedResponse responseStream ->
-          responseStream.send(response)
+          responseStream.forwardTo(response)
         }
       }
     }
@@ -183,7 +183,7 @@ Client error 404
       get { HttpClient httpClient ->
         httpClient.requestStream(otherAppUrl("foo")) {
         } then { StreamedResponse responseStream ->
-          responseStream.send(response)
+          responseStream.forwardTo(response)
         }
       }
     }
