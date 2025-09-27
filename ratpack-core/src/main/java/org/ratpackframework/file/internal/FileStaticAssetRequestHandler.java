@@ -17,7 +17,7 @@
 package org.ratpackframework.file.internal;
 
 import io.netty.handler.codec.http.HttpHeaders;
-import org.ratpackframework.file.FileSystemContext;
+import org.ratpackframework.file.FileSystemBinding;
 import org.ratpackframework.file.MimeTypes;
 import org.ratpackframework.http.Request;
 import org.ratpackframework.http.Response;
@@ -42,7 +42,7 @@ public class FileStaticAssetRequestHandler implements Handler {
       return;
     }
 
-    FileSystemContext fileSystemContext = exchange.get(FileSystemContext.class);
+    FileSystemBinding fileSystemContext = exchange.get(FileSystemBinding.class);
     File targetFile = fileSystemContext.getFile();
 
     if (targetFile.isHidden() || !targetFile.exists()) {

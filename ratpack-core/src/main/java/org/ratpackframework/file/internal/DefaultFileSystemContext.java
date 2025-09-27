@@ -16,13 +16,13 @@
 
 package org.ratpackframework.file.internal;
 
-import org.ratpackframework.file.FileSystemContext;
+import org.ratpackframework.file.FileSystemBinding;
 
 import java.io.File;
 
 import static org.ratpackframework.util.internal.CollectionUtils.join;
 
-public class DefaultFileSystemContext implements FileSystemContext {
+public class DefaultFileSystemContext implements FileSystemBinding {
 
   private final File file;
 
@@ -38,11 +38,11 @@ public class DefaultFileSystemContext implements FileSystemContext {
     return new File(file, join(File.separator, (Object[]) path));
   }
 
-  public FileSystemContext context(String... path) {
+  public FileSystemBinding context(String... path) {
     return new DefaultFileSystemContext(file(path));
   }
 
-  public FileSystemContext context(File file) {
+  public FileSystemBinding context(File file) {
     return new DefaultFileSystemContext(file);
   }
 }

@@ -16,7 +16,7 @@
 
 package org.ratpackframework.file.internal;
 
-import org.ratpackframework.file.FileSystemContext;
+import org.ratpackframework.file.FileSystemBinding;
 import org.ratpackframework.routing.Exchange;
 import org.ratpackframework.routing.Handler;
 
@@ -37,7 +37,7 @@ public class DirectoryStaticAssetRequestHandler implements Handler {
   }
 
   public void handle(Exchange exchange) {
-    FileSystemContext fileSystemContext = exchange.get(FileSystemContext.class);
+    FileSystemBinding fileSystemContext = exchange.get(FileSystemBinding.class);
     File targetFile = fileSystemContext.getFile();
     if (targetFile.isDirectory()) {
       for (String indexFileName : indexFiles) {
