@@ -64,7 +64,7 @@ public class LaunchConfigBuilder {
 
   private int port = LaunchConfig.DEFAULT_PORT;
   private InetAddress address;
-  private boolean reloadable;
+  private boolean development;
   private int threads = LaunchConfig.DEFAULT_THREADS;
   private URI publicAddress;
   private ImmutableList.Builder<String> indexFiles = ImmutableList.builder();
@@ -154,7 +154,7 @@ public class LaunchConfigBuilder {
    * @see LaunchConfig#isReloadable()
    */
   public LaunchConfigBuilder reloadable(boolean reloadable) {
-    this.reloadable = reloadable;
+    this.development = reloadable;
     return this;
   }
 
@@ -395,7 +395,7 @@ public class LaunchConfigBuilder {
       baseDir,
       port,
       address,
-      reloadable,
+            development,
       threads,
       byteBufAllocator,
       publicAddress,
