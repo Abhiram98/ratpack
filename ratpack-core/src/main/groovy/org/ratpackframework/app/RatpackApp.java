@@ -24,7 +24,7 @@ public class RatpackApp {
   private final Vertx vertx;
   private final HttpServer httpServer;
   private final String host;
-  private final int port;
+  private final int bindPort;
   private final Handler<RoutedRequest> router;
   private final TemplateRenderer templateCompiler;
   private final File staticFiles;
@@ -38,7 +38,7 @@ public class RatpackApp {
     this.vertx = vertx;
     this.httpServer = vertx.createHttpServer();
     this.host = host;
-    this.port = port;
+    this.bindPort = port;
     this.router = router;
     this.templateCompiler = templateCompiler;
     this.staticFiles = staticFiles;
@@ -69,9 +69,9 @@ public class RatpackApp {
       onStart.handle(this);
     }
 
-    httpServer.listen(port, host);
+    httpServer.listen(bindPort, host);
     if (logger.isInfoEnabled()) {
-      logger.info(String.format("Ratpack started for http://%s:%s", host, port));
+      logger.info(String.format("Ratpack started for http://%s:%s", host, bindPort));
     }
   }
 
@@ -106,7 +106,7 @@ public class RatpackApp {
   }
 
   public int getPort() {
-    return port;
+    return bindPort;
   }
 
   public boolean isRunning() {
