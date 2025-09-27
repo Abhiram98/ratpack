@@ -18,13 +18,13 @@ package org.ratpackframework.session.internal;
 
 import org.ratpackframework.config.DeploymentConfig;
 import org.ratpackframework.config.SessionCookieConfig;
-import org.ratpackframework.session.SessionConfig;
+import org.ratpackframework.session.SessionManager;
 import org.ratpackframework.session.SessionIdGenerator;
 import org.ratpackframework.session.SessionListener;
 
 import javax.inject.Inject;
 
-public class DefaultSessionConfig implements SessionConfig {
+public class DefaultSessionConfig implements SessionManager {
 
   private final SessionIdGenerator idGenerator;
   private final String cookieDomain;

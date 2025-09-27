@@ -20,19 +20,19 @@ import org.jboss.netty.handler.codec.http.Cookie;
 import org.jboss.netty.handler.codec.http.DefaultCookie;
 import org.ratpackframework.handler.HttpExchange;
 import org.ratpackframework.session.Session;
-import org.ratpackframework.session.SessionConfig;
+import org.ratpackframework.session.SessionManager;
 
 public class RequestSessionManager {
 
   private static final String COOKIE_NAME = "JSESSIONID";
 
   private final HttpExchange exchange;
-  private final SessionConfig sessionConfig;
+  private final SessionManager sessionConfig;
 
   private String cookieSessionId;
   private String assignedCookieId;
 
-  public RequestSessionManager(HttpExchange exchange, SessionConfig sessionConfig) {
+  public RequestSessionManager(HttpExchange exchange, SessionManager sessionConfig) {
     this.exchange = exchange;
     this.sessionConfig = sessionConfig;
   }

@@ -16,7 +16,7 @@
 
 package org.ratpackframework.session;
 
-public interface SessionConfig {
+public interface SessionManager {
 
   String getCookieDomain();
 
