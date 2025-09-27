@@ -188,7 +188,7 @@ public interface GroovyChain extends Chain {
    * {@inheritDoc}
    */
   @Override
-  default GroovyChain handler(Class<? extends Handler> handler) {
+  default GroovyChain all(Class<? extends Handler> handler) {
     return handler(getRegistry().get(handler));
   }
 

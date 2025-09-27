@@ -285,7 +285,7 @@ public interface Chain {
    */
   Chain handler(Handler handler);
 
-  default Chain handler(Class<? extends Handler> handler) {
+  default Chain all(Class<? extends Handler> handler) {
     return handler(getRegistry().get(handler));
   }
 
