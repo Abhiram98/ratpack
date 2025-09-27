@@ -22,11 +22,11 @@ import com.google.inject.Key;
 import org.ratpackframework.context.Context;
 import org.ratpackframework.context.internal.HierarchicalContextSupport;
 
-public class InjectorBackedHierarchicalContext extends HierarchicalContextSupport {
+public class InjectorBackedHierarchicalServiceRegistry extends HierarchicalContextSupport {
 
   private final Injector injector;
 
-  public InjectorBackedHierarchicalContext(Context parent, Injector injector) {
+  public InjectorBackedHierarchicalServiceRegistry(Context parent, Injector injector) {
     super(parent);
     this.injector = injector;
   }
