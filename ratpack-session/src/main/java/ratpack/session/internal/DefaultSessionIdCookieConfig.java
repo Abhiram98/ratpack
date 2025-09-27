@@ -20,13 +20,13 @@ import ratpack.session.SessionIdCookieConfig;
 
 public class DefaultSessionIdCookieConfig implements SessionIdCookieConfig {
 
-  private int expiresMins;
+  private int expiresDuration;
   private String domain;
   private String path;
 
   @Override
   public int getExpiresMins() {
-    return expiresMins;
+    return expiresDuration;
   }
 
   @Override
@@ -41,7 +41,7 @@ public class DefaultSessionIdCookieConfig implements SessionIdCookieConfig {
 
   @Override
   public void setExpiresMins(int expiresMins) {
-    this.expiresMins = expiresMins;
+    this.expiresDuration = expiresMins;
   }
 
   @Override
@@ -56,7 +56,7 @@ public class DefaultSessionIdCookieConfig implements SessionIdCookieConfig {
 
   @Override
   public SessionIdCookieConfig expiresMins(int expiresMins) {
-    this.expiresMins = expiresMins;
+    this.expiresDuration = expiresMins;
     return this;
   }
 
