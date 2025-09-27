@@ -21,20 +21,20 @@ import org.ratpackframework.context.Context;
 import org.ratpackframework.handling.Exchange;
 import org.ratpackframework.handling.Handler;
 
-public class ContextInsertingHandler implements Handler {
+public class ServiceInsertingHandler implements Handler {
 
   private final Class<?> type;
   private final Object object;
   private final ImmutableList<Handler> handlers;
 
   @SuppressWarnings("unchecked")
-  public <T> ContextInsertingHandler(T object, ImmutableList<Handler> handlers) {
+  public <T> ServiceInsertingHandler(T object, ImmutableList<Handler> handlers) {
     this.type = null;
     this.object = object;
     this.handlers = handlers;
   }
 
-  public <T> ContextInsertingHandler(Class<? super T> type, T object, ImmutableList<Handler> handlers) {
+  public <T> ServiceInsertingHandler(Class<? super T> type, T object, ImmutableList<Handler> handlers) {
     this.type = type;
     this.object = object;
     this.handlers = handlers;
