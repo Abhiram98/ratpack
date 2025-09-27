@@ -270,7 +270,7 @@ public class ClientSideSessionsModule extends ConfigurableModule<ClientSideSessi
      */
     public static final TypeToken<Config> COOKIE_SESSION_CONFIG_TYPE_TOKEN = TypeToken.of(Config.class);
 
-    private String sessionName = "ratpack_session";
+    private String sessionCookieName = "ratpack_session";
     private String secretToken = Long.toString(System.currentTimeMillis() / 10000);
     private String macAlgorithm = "HmacSHA1";
     private String secretKey;
@@ -283,11 +283,11 @@ public class ClientSideSessionsModule extends ConfigurableModule<ClientSideSessi
     private ValueSerializer valueSerializer;
 
     public String getSessionName() {
-      return sessionName;
+      return sessionCookieName;
     }
 
     public void setSessionName(String sessionName) {
-      this.sessionName = sessionName;
+      this.sessionCookieName = sessionName;
     }
 
     public String getSecretToken() {
