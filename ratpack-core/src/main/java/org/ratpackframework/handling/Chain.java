@@ -16,7 +16,7 @@
 
 package org.ratpackframework.handling;
 
-public interface ChainBuilder {
+public interface Chain {
 
   void add(Handler handler);
 
