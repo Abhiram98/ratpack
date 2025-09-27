@@ -83,7 +83,7 @@ public class DefaultExchange implements Exchange {
     doNext(context, CollectionUtils.toList(handlers), next);
   }
 
-  public void nextWithContext(Context context, Handler... handlers) {
+  public void insert(Context context, Handler... handlers) {
     doNext(context, CollectionUtils.toList(handlers), next);
   }
 

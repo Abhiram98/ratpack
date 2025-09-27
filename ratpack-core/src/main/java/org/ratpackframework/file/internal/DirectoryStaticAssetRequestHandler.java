@@ -45,7 +45,7 @@ public class DirectoryStaticAssetRequestHandler implements Handler {
         File file = new File(targetFile, indexFileName);
         if (file.isFile()) {
           Context newContext = exchange.getContext().plus(FileSystemBinding.class, fileSystemBinding.binding(file));
-          exchange.nextWithContext(newContext, delegate);
+          exchange.insert(newContext, delegate);
           return;
         }
       }

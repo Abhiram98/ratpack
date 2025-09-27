@@ -41,7 +41,7 @@ public interface Exchange {
 
   void next(Iterable<Handler> handlers);
 
-  void nextWithContext(Context context, Handler... handlers);
+  void insert(Context context, Handler... handlers);
 
   void nextWithContext(Context context, Iterable<Handler> handlers);
 
