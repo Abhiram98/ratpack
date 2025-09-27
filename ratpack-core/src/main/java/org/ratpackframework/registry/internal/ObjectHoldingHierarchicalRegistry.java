@@ -21,7 +21,7 @@ import org.ratpackframework.registry.Registry;
 /**
  * A simple service that
  */
-public class ObjectHoldingHierarchicalRegistry extends HierarchicalRegistrySupport {
+public class ObjectHoldingHierarchicalRegistry extends ChildRegistrySupport {
 
   private final Object value;
   private final Class<?> type;

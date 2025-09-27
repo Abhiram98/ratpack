@@ -20,9 +20,9 @@ import com.google.inject.Binding;
 import com.google.inject.Injector;
 import com.google.inject.Key;
 import org.ratpackframework.registry.Registry;
-import org.ratpackframework.registry.internal.HierarchicalRegistrySupport;
+import org.ratpackframework.registry.internal.ChildRegistrySupport;
 
-public class InjectorBackedHierarchicalRegistry extends HierarchicalRegistrySupport {
+public class InjectorBackedHierarchicalRegistry extends ChildRegistrySupport {
 
   final Injector injector;
 

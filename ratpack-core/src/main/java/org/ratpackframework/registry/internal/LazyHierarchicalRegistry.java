@@ -22,7 +22,7 @@ import org.ratpackframework.util.internal.Factory;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
-public class LazyHierarchicalRegistry extends HierarchicalRegistrySupport {
+public class LazyHierarchicalRegistry extends ChildRegistrySupport {
 
   private final Class<?> type;
   private final Factory<?> factory;
