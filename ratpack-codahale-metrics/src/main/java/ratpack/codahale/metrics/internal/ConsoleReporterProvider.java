@@ -29,18 +29,18 @@ import java.util.concurrent.TimeUnit;
  */
 public class ConsoleReporterProvider implements Provider<ConsoleReporter> {
   private final MetricRegistry metricRegistry;
-  private final LaunchConfig launchConfig;
+  private final LaunchConfig serverConfig;
 
   @Inject
   public ConsoleReporterProvider(MetricRegistry metricRegistry, LaunchConfig launchConfig) {
     this.metricRegistry = metricRegistry;
-    this.launchConfig = launchConfig;
+    this.serverConfig = launchConfig;
   }
 
   @Override
   public ConsoleReporter get() {
     ConsoleReporter reporter = ConsoleReporter.forRegistry(metricRegistry).build();
-    String interval = launchConfig.getOther("metrics.scheduledreporter.interval", "30");
+    String interval = serverConfig.getOther("metrics.scheduledreporter.interval", "30");
     reporter.start(Long.parseLong(interval), TimeUnit.SECONDS);
     return reporter;
   }
