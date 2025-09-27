@@ -157,7 +157,7 @@ class ExecutionSpec extends Specification {
     def innerLatch = new CountDownLatch(3)
 
     exec { e1 ->
-      e1.subscribe(new Publisher<String>() {
+      e1.stream(new Publisher<String>() {
         @Override
         void subscribe(Subscriber subscriber) {
           publisherEvents << "publisher-subscribe"
