@@ -18,11 +18,12 @@ package org.ratpackframework.groovy.handling;
 
 import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
+import org.ratpackframework.handling.ChainBuilder;
 import org.ratpackframework.handling.Exchange;
 
 import java.util.List;
 
-public interface Routing extends org.ratpackframework.handling.Routing {
+public interface Routing extends ChainBuilder {
 
   void route(@DelegatesTo(value = Exchange.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handler);
 
