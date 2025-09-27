@@ -64,7 +64,7 @@ public interface RegistrySpec {
    * @param <O> the public type of the registry entry
    * @return this
    */
-  <O> RegistrySpec add(Class<O> type, Factory<? extends O> factory);
+  <O> RegistrySpec addLazy(Class<O> type, Factory<? extends O> factory);
 
   /**
    * Adds a lazily created entry to the registry.

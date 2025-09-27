@@ -52,7 +52,7 @@ public interface RegistryBuilder extends RegistrySpec {
    * {@inheritDoc}
    */
   @Override
-  <O> RegistryBuilder add(Class<O> type, Factory<? extends O> factory);
+  <O> RegistryBuilder addLazy(Class<O> type, Factory<? extends O> factory);
 
   /**
    * {@inheritDoc}

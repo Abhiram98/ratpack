@@ -55,7 +55,7 @@ public class DefaultRegistryBuilder implements RegistryBuilder {
   }
 
   @Override
-  public <O> RegistryBuilder add(Class<O> type, Factory<? extends O> factory) {
+  public <O> RegistryBuilder addLazy(Class<O> type, Factory<? extends O> factory) {
     return add(TypeToken.of(type), factory);
   }
 
