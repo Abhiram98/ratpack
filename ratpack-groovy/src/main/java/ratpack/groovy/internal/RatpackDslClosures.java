@@ -22,10 +22,10 @@ public class RatpackDslClosures {
 
   private final Closure<?> handlers;
   private final Closure<?> bindings;
-  private final Closure<?> config;
+  private final Closure<?> serverConfig;
 
   public RatpackDslClosures(Closure<?> config, Closure<?> handlers, Closure<?> bindings) {
-    this.config = config;
+    this.serverConfig = config;
     this.handlers = handlers;
     this.bindings = bindings;
   }
@@ -39,7 +39,7 @@ public class RatpackDslClosures {
   }
 
   public Closure<?> getConfig() {
-    return config;
+    return serverConfig;
   }
 
 }
