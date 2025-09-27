@@ -30,7 +30,7 @@ public class SessionCookieConfig {
   private Duration expires;
   private String domain;
   private String path = "/";
-  private String name = "JSESSIONID";
+  private String idName = "JSESSIONID";
   private boolean httpOnly = true;
   private boolean secure;
 
@@ -74,7 +74,7 @@ public class SessionCookieConfig {
    * @return the name of the cookie for session id
    */
   public String getName() {
-    return name;
+    return idName;
   }
 
   /**
@@ -134,7 +134,7 @@ public class SessionCookieConfig {
    * @param name the name of the cookie for session id
    */
   public void setName(String name) {
-    this.name = name;
+    this.idName = name;
   }
 
   /**
@@ -199,7 +199,7 @@ public class SessionCookieConfig {
    * @return the config
    */
   public SessionCookieConfig name(String name) {
-    this.name = name;
+    this.idName = name;
     return this;
   }
 
