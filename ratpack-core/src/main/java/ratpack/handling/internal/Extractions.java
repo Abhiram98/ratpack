@@ -20,9 +20,9 @@ import ratpack.registry.Registry;
 
 import java.util.List;
 
-public abstract class ServiceExtractor {
+public abstract class Extractions {
 
-  private ServiceExtractor() {
+  private Extractions() {
   }
 
   public static Object[] extract(List<Class<?>> serviceTypes, Registry registry) {
