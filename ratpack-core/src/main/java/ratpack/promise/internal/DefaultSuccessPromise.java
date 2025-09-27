@@ -17,7 +17,7 @@
 package ratpack.promise.internal;
 
 import ratpack.exec.ExecContext;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.func.Action;
 import ratpack.exec.ExecInterceptor;
 import ratpack.promise.Fulfiller;
@@ -28,12 +28,12 @@ import java.util.List;
 public class DefaultSuccessPromise<T> implements SuccessPromise<T> {
 
   private final ExecContext context;
-  private final Foreground foreground;
+  private final ExecController foreground;
   private final List<ExecInterceptor> interceptors;
   private final Action<? super Fulfiller<T>> action;
   private final Action<? super Throwable> operationErrorHandler;
 
-  public DefaultSuccessPromise(ExecContext context, Foreground foreground, List<ExecInterceptor> interceptors, Action<? super Fulfiller<T>> action, Action<? super Throwable> operationErrorHandler) {
+  public DefaultSuccessPromise(ExecContext context, ExecController foreground, List<ExecInterceptor> interceptors, Action<? super Fulfiller<T>> action, Action<? super Throwable> operationErrorHandler) {
     this.context = context;
     this.foreground = foreground;
     this.interceptors = interceptors;

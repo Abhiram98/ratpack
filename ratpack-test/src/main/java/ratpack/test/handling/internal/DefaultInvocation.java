@@ -29,7 +29,7 @@ import ratpack.error.ServerErrorHandler;
 import ratpack.event.internal.DefaultEventController;
 import ratpack.event.internal.EventController;
 import ratpack.exec.ExecContext;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.exec.internal.Background;
 import ratpack.exec.internal.DefaultBackground;
 import ratpack.exec.internal.DefaultForeground;
@@ -165,7 +165,7 @@ public class DefaultInvocation implements Invocation {
     EventLoopGroup eventLoopGroup = new NioEventLoopGroup(4, new DefaultThreadFactory("ratpack-group"));
     Response response = new DefaultResponse(status, responseHeaders, fileHttpTransmitter, UnpooledByteBufAllocator.DEFAULT, committer);
 
-    final Foreground foreground = new DefaultForeground(eventLoopGroup);
+    final ExecController foreground = new DefaultForeground(eventLoopGroup);
     final Background background = new DefaultBackground(foreground, backgroundExecutorService);
 
     LaunchConfig launchConfig = new MockLaunchConfig() {
@@ -175,7 +175,7 @@ public class DefaultInvocation implements Invocation {
       }
 
       @Override
-      public Foreground getForeground() {
+      public ExecController getForeground() {
         return foreground;
       }
     };

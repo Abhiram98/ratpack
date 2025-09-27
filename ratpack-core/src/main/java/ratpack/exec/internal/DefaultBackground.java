@@ -21,7 +21,7 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.ListeningExecutorService;
 import ratpack.exec.ExecContext;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.func.Action;
 import ratpack.exec.ExecInterceptor;
 import ratpack.promise.Fulfiller;
@@ -32,10 +32,10 @@ import java.util.concurrent.Callable;
 
 public class DefaultBackground implements Background {
 
-  private final Foreground foreground;
+  private final ExecController foreground;
   private final ListeningExecutorService backgroundExecutor;
 
-  public DefaultBackground(Foreground foreground, ListeningExecutorService backgroundExecutor) {
+  public DefaultBackground(ExecController foreground, ListeningExecutorService backgroundExecutor) {
     this.foreground = foreground;
     this.backgroundExecutor = backgroundExecutor;
   }

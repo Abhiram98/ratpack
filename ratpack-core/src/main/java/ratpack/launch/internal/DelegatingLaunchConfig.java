@@ -18,7 +18,7 @@ package ratpack.launch.internal;
 
 import io.netty.buffer.ByteBufAllocator;
 import ratpack.api.Nullable;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.exec.internal.Background;
 import ratpack.file.FileSystemBinding;
 import ratpack.launch.HandlerFactory;
@@ -75,7 +75,7 @@ public class DelegatingLaunchConfig implements LaunchConfig {
   }
 
   @Override
-  public Foreground getForeground() {
+  public ExecController getForeground() {
     return launchConfig.getForeground();
   }
 

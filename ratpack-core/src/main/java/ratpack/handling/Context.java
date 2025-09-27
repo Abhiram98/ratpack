@@ -20,7 +20,7 @@ import ratpack.api.NonBlocking;
 import ratpack.api.Nullable;
 import ratpack.exec.ExecContext;
 import ratpack.exec.ExecInterceptor;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.func.Action;
 import ratpack.handling.direct.DirectChannelAccess;
 import ratpack.http.Request;
@@ -627,7 +627,7 @@ public interface Context extends ExecContext, Registry {
    * {@inheritDoc}
    */
   @Override
-  Foreground getForeground();
+  ExecController getForeground();
 
   /**
    * {@inheritDoc}

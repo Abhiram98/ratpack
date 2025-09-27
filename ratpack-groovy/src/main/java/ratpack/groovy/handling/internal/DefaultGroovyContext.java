@@ -20,8 +20,8 @@ import groovy.lang.Closure;
 import groovy.lang.DelegatesTo;
 import ratpack.api.NonBlocking;
 import ratpack.api.Nullable;
+import ratpack.exec.ExecController;
 import ratpack.exec.ExecInterceptor;
-import ratpack.exec.Foreground;
 import ratpack.func.Action;
 import ratpack.groovy.handling.GroovyByContentHandler;
 import ratpack.groovy.handling.GroovyByMethodHandler;
@@ -206,7 +206,7 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public Foreground getForeground() {
+  public ExecController getForeground() {
     return delegate.getForeground();
   }
 

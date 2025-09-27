@@ -25,7 +25,7 @@ import java.util.List;
 /**
  * The foreground represents the request processing, and computation handling, aspect of an application.
  */
-public interface Foreground {
+public interface ExecController {
 
   /**
    * Provides the current context on the current thread.

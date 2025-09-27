@@ -89,9 +89,9 @@ public interface ExecContext {
    * The application foreground.
    *
    * @return the application foreground
-   * @see ratpack.exec.Foreground
+   * @see ExecController
    */
-  Foreground getForeground();
+  ExecController getForeground();
 
   <T> SuccessOrErrorPromise<T> background(Callable<T> backgroundOperation);
 

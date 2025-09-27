@@ -29,7 +29,7 @@ import ratpack.error.internal.ErrorCatchingHandler;
 import ratpack.event.internal.DefaultEventController;
 import ratpack.exec.ExecContext;
 import ratpack.exec.ExecInterceptor;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.exec.internal.Background;
 import ratpack.file.FileRenderer;
 import ratpack.file.FileSystemBinding;
@@ -80,7 +80,7 @@ public class NettyHandlerAdapter extends SimpleChannelInboundHandler<FullHttpReq
   private final ConcurrentHashMap<Channel, Action<Object>> channelSubscriptions = new ConcurrentHashMap<>(0);
 
   private final DefaultContext.ApplicationConstants applicationConstants;
-  private final Foreground foreground;
+  private final ExecController foreground;
 
   private Registry registry;
 

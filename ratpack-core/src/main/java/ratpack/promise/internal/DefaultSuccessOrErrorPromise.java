@@ -17,7 +17,7 @@
 package ratpack.promise.internal;
 
 import ratpack.exec.ExecContext;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.func.Action;
 import ratpack.exec.ExecInterceptor;
 import ratpack.promise.Fulfiller;
@@ -30,11 +30,11 @@ import static ratpack.util.ExceptionUtils.toException;
 
 public class DefaultSuccessOrErrorPromise<T> implements SuccessOrErrorPromise<T> {
   private final ExecContext context;
-  private final Foreground foreground;
+  private final ExecController foreground;
   private final List<ExecInterceptor> interceptors;
   private final Action<? super Fulfiller<T>> action;
 
-  public DefaultSuccessOrErrorPromise(ExecContext context, Foreground foreground, List<ExecInterceptor> interceptors, Action<? super Fulfiller<T>> action) {
+  public DefaultSuccessOrErrorPromise(ExecContext context, ExecController foreground, List<ExecInterceptor> interceptors, Action<? super Fulfiller<T>> action) {
     this.context = context;
     this.foreground = foreground;
     this.interceptors = interceptors;

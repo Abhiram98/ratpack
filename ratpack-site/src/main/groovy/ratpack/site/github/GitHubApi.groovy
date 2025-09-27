@@ -23,7 +23,7 @@ import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
 import com.google.common.cache.LoadingCache
 import groovy.transform.CompileStatic
-import ratpack.exec.Foreground
+import ratpack.exec.ExecController
 
 import java.util.concurrent.TimeUnit
 
@@ -36,7 +36,7 @@ class GitHubApi {
 
   private final LoadingCache<String, rx.Observable<ArrayNode>> cache
 
-  GitHubApi(String api, String authToken, int cacheMins, ObjectReader objectReader, Foreground foreground) {
+  GitHubApi(String api, String authToken, int cacheMins, ObjectReader objectReader, ExecController foreground) {
     this.api = api
     this.authToken = authToken
 

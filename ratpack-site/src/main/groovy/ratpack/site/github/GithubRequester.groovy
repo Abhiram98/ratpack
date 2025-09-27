@@ -18,11 +18,10 @@ package ratpack.site.github
 
 import com.fasterxml.jackson.databind.ObjectReader
 import com.fasterxml.jackson.databind.node.ArrayNode
-import ratpack.exec.Foreground
+import ratpack.exec.ExecController
 import ratpack.http.client.HttpClient
 import ratpack.http.client.ReceivedResponse
 import ratpack.http.client.RequestSpec
-import rx.Observable
 import rx.Subscriber
 
 import static ratpack.rx.RxRatpack.observe
@@ -30,9 +29,9 @@ import static ratpack.rx.RxRatpack.observe
 class GithubRequester {
 
   private final ObjectReader objectReader
-  private final Foreground foreground
+  private final ExecController foreground
 
-  GithubRequester(ObjectReader objectReader, Foreground foreground) {
+  GithubRequester(ObjectReader objectReader, ExecController foreground) {
     this.objectReader = objectReader
     this.foreground = foreground
   }

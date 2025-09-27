@@ -18,7 +18,7 @@ package ratpack.exec.internal;
 
 import ratpack.exec.ExecContext;
 import ratpack.exec.ExecInterceptor;
-import ratpack.exec.Foreground;
+import ratpack.exec.ExecController;
 import ratpack.func.Action;
 import ratpack.http.client.HttpClient;
 import ratpack.http.client.HttpClients;
@@ -31,10 +31,10 @@ import java.util.concurrent.Callable;
 
 public abstract class AbstractExecContext implements ExecContext {
 
-  private final Foreground foreground;
+  private final ExecController foreground;
   private final Background background;
 
-  protected AbstractExecContext(Foreground foreground, Background background) {
+  protected AbstractExecContext(ExecController foreground, Background background) {
     this.foreground = foreground;
     this.background = background;
   }
@@ -45,7 +45,7 @@ public abstract class AbstractExecContext implements ExecContext {
   }
 
   @Override
-  public Foreground getForeground() {
+  public ExecController getForeground() {
     return foreground;
   }
 
