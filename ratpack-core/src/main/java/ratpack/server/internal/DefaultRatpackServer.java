@@ -145,14 +145,14 @@ public class DefaultRatpackServer implements RatpackServer {
   }
 
   private static class DefinitionBuild {
-    private final Overrides overrides;
+    private final Overrides impositions;
     private final RatpackServerDefinition definition;
     private final Throwable error;
     private final ServerConfig serverConfig;
     private final Function<? super Registry, ? extends Registry> userRegistryFactory;
 
     public DefinitionBuild(Overrides overrides, RatpackServerDefinition definition, Throwable error) {
-      this.overrides = overrides;
+      this.impositions = overrides;
       this.definition = definition;
       this.error = error;
       this.serverConfig = definition.getServerConfig();
@@ -168,7 +168,7 @@ public class DefaultRatpackServer implements RatpackServer {
     }
 
     public Overrides getOverrides() {
-      return overrides;
+      return impositions;
     }
 
     public ServerConfig getServerConfig() {
