@@ -74,12 +74,12 @@ public class CachingRegistry implements Registry {
   }
 
   @Override
-  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
-    if (PredicateCacheability.isCacheable(predicate)) {
-      Iterable<? extends T> objects = getFromPredicateCache(type, predicate);
+  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
+    if (PredicateCacheability.isCacheable(function)) {
+      Iterable<? extends T> objects = getFromPredicateCache(type, function);
       return Optional.ofNullable(Iterables.getFirst(objects, null));
     } else {
-      return delegate.first(type, predicate);
+      return delegate.first(type, function);
     }
   }
 

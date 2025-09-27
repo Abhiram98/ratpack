@@ -54,10 +54,10 @@ public class HierarchicalRegistry implements Registry {
 
   @Nullable
   @Override
-  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
-    Optional<T> first = child.first(type, predicate);
+  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
+    Optional<T> first = child.first(type, function);
     if (!first.isPresent()) {
-      first = parent.first(type, predicate);
+      first = parent.first(type, function);
     }
     return first;
   }

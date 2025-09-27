@@ -89,8 +89,8 @@ public class CachingBackedRegistry implements Registry {
   }
 
   @Override
-  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
-    Iterator<? extends T> matching = all(type, predicate).iterator();
+  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
+    Iterator<? extends T> matching = all(type, function).iterator();
     if (!matching.hasNext()) {
       return Optional.empty();
     } else {

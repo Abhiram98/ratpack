@@ -136,8 +136,8 @@ public class PathHandler implements Handler {
     }
 
     @Override
-    public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
-      return Types.cast(pathBindingOptional.filter(p -> TYPE.isAssignableFrom(type) && predicate.apply(Types.<T>cast(p))));
+    public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
+      return Types.cast(pathBindingOptional.filter(p -> TYPE.isAssignableFrom(type) && function.apply(Types.<T>cast(p))));
     }
 
     @Override

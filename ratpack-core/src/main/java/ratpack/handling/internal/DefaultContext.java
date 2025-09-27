@@ -450,8 +450,8 @@ public class DefaultContext implements Context {
   }
 
   @Override
-  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
-    return getRegistry().first(type, predicate);
+  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
+    return getRegistry().first(type, function);
   }
 
   @Override

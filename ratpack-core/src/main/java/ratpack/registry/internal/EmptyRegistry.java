@@ -42,7 +42,7 @@ public final class EmptyRegistry implements Registry {
   }
 
   @Override
-  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
+  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
     return Optional.empty();
   }
 

@@ -289,8 +289,8 @@ public class DefaultGroovyContext implements GroovyContext {
   }
 
   @Override
-  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
-    return delegate.first(type, predicate);
+  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
+    return delegate.first(type, function);
   }
 
   @Override

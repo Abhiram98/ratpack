@@ -237,8 +237,8 @@ public class DefaultRequest implements Request {
   }
 
   @Override
-  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
-    return registry.first(type, predicate);
+  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
+    return registry.first(type, function);
   }
 
   @Override

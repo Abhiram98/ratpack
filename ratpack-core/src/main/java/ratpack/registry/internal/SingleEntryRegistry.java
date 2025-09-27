@@ -50,8 +50,8 @@ public class SingleEntryRegistry implements Registry {
   }
 
   @Override
-  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> predicate) {
-    return maybeGet(type).filter(predicate::apply);
+  public <T> Optional<T> first(TypeToken<T> type, Predicate<? super T> function) {
+    return maybeGet(type).filter(function::apply);
   }
 
   @Override

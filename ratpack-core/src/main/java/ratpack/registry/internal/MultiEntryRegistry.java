@@ -97,11 +97,11 @@ public class MultiEntryRegistry implements Registry {
 
   @Nullable
   @Override
-  public <O> Optional<O> first(TypeToken<O> type, Predicate<? super O> predicate) {
+  public <O> Optional<O> first(TypeToken<O> type, Predicate<? super O> function) {
     for (RegistryEntry<?> entry : entries) {
       if (type.isAssignableFrom(entry.getType())) {
         @SuppressWarnings("unchecked") O cast = (O) entry.get();
-        if (predicate.apply(cast)) {
+        if (function.apply(cast)) {
           return Optional.of(cast);
         }
       }
