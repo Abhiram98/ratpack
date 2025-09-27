@@ -24,7 +24,7 @@ import org.ratpackframework.http.internal.MethodHandler;
 import org.ratpackframework.path.PathBinder;
 import org.ratpackframework.path.internal.PathHandler;
 import org.ratpackframework.path.internal.TokenPathBinder;
-import org.ratpackframework.handling.internal.RoutingHandler;
+import org.ratpackframework.handling.internal.ChainBuildingHandler;
 import org.ratpackframework.util.Action;
 
 import java.io.File;
@@ -46,7 +46,7 @@ public abstract class Handlers {
   }
 
   public static Handler routes(Action<? super ChainBuilder> action) {
-    return new RoutingHandler(action);
+    return new ChainBuildingHandler(action);
   }
 
   public static Handler fsContext(String path, Handler handler) {
