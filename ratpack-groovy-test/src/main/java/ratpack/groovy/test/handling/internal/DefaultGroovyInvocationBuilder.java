@@ -25,7 +25,7 @@ import ratpack.handling.Handler;
 import ratpack.launch.LaunchConfigBuilder;
 import ratpack.registry.RegistryBuilder;
 import ratpack.registry.RegistrySpec;
-import ratpack.test.handling.Invocation;
+import ratpack.test.handling.HandlingResult;
 import ratpack.test.handling.InvocationBuilder;
 import ratpack.test.handling.InvocationTimeoutException;
 
@@ -47,7 +47,7 @@ public class DefaultGroovyInvocationBuilder implements GroovyInvocationBuilder {
   }
 
   @Override
-  public Invocation invoke(Handler handler) throws InvocationTimeoutException {
+  public HandlingResult invoke(Handler handler) throws InvocationTimeoutException {
     return delegate.invoke(handler);
   }
 

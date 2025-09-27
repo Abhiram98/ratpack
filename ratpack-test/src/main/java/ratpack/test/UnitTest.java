@@ -17,7 +17,7 @@
 package ratpack.test;
 
 import ratpack.handling.Handler;
-import ratpack.test.handling.Invocation;
+import ratpack.test.handling.HandlingResult;
 import ratpack.test.handling.InvocationBuilder;
 import ratpack.test.handling.InvocationTimeoutException;
 import ratpack.test.handling.internal.DefaultInvocationBuilder;
@@ -65,7 +65,7 @@ public class UnitTest {
    * @return A result object indicating what happened
    * @throws InvocationTimeoutException if the handler takes more than {@link ratpack.test.handling.InvocationBuilder#timeout(int)} seconds to send a response or call {@code next()} on the context
    */
-  public static Invocation invoke(Handler handler, Action<? super InvocationBuilder> action) throws InvocationTimeoutException {
+  public static HandlingResult invoke(Handler handler, Action<? super InvocationBuilder> action) throws InvocationTimeoutException {
     InvocationBuilder builder = invocationBuilder();
     try {
       action.execute(builder);

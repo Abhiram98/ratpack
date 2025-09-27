@@ -26,7 +26,7 @@ import java.nio.file.Path;
 /**
  * Represents the result of invoking a handler.
  */
-public interface Invocation {
+public interface HandlingResult {
 
   @Nullable
   Exception getException();
