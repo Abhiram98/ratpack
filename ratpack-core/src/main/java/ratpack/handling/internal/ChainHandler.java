@@ -22,14 +22,14 @@ import ratpack.handling.Handler;
 
 public class ChainHandler implements Handler {
 
-  private final ImmutableList<Handler> chain;
+  private final ImmutableList<Handler> handlers;
 
   public ChainHandler(ImmutableList<Handler> chain) {
-    this.chain = chain;
+    this.handlers = chain;
   }
 
   public void handle(Context context) {
-    context.insert(chain);
+    context.insert(handlers);
   }
 
 }
