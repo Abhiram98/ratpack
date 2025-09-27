@@ -25,14 +25,14 @@ public interface GroovyBlocking extends ratpack.block.Blocking {
 
   <T> SuccessOrError<T> block(Closure<T> closure);
 
-  interface Success<T> extends ratpack.block.Blocking.Success<T> {
+  interface GroovySuccess<T> extends ratpack.block.Blocking.Success<T> {
 
     @NonBlocking
     void then(@DelegatesTo(GroovyContext.class) Closure<?> closure);
   }
 
-  interface SuccessOrError<T> extends Success<T>, ratpack.block.Blocking.SuccessOrError<T> {
-    Success<T> onError(@DelegatesTo(GroovyContext.class) Closure<?> closure);
+  interface SuccessOrError<T> extends GroovySuccess<T>, ratpack.block.Blocking.SuccessOrError<T> {
+    GroovySuccess<T> onError(@DelegatesTo(GroovyContext.class) Closure<?> closure);
   }
 
 

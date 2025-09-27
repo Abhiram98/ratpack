@@ -45,7 +45,7 @@ public class DefaultGroovyBlocking implements ratpack.groovy.block.GroovyBlockin
     return new SuccessOrErrorImpl<>(successOrErrorDelegate);
   }
 
-  private class SuccessImpl<T> implements Success<T> {
+  private class SuccessImpl<T> implements GroovySuccess<T> {
 
     private final ratpack.block.Blocking.Success<T> successDelegate;
 
@@ -73,7 +73,7 @@ public class DefaultGroovyBlocking implements ratpack.groovy.block.GroovyBlockin
     }
 
     @Override
-    public Success<T> onError(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
+    public GroovySuccess<T> onError(@DelegatesTo(GroovyContext.class) Closure<?> closure) {
       return new SuccessImpl<>(successOrErrorDelegate.onError(Util.action(closure)));
     }
 
