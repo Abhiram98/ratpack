@@ -43,14 +43,14 @@ public class DefaultBackground implements Background {
 
   @Override
   public <T> SuccessOrError<T> exec(Callable<T> operation) {
-    return new DefaultSuccessOrError<>(operation, contextThreadLocal.get());
+    return new DefaultSuccessOrErrorPromise<>(operation, contextThreadLocal.get());
   }
 
-  private class DefaultSuccessOrError<T> implements SuccessOrError<T> {
+  private class DefaultSuccessOrErrorPromise<T> implements SuccessOrError<T> {
     private final Callable<T> backgroundAction;
     protected final Context context;
 
-    DefaultSuccessOrError(Callable<T> backgroundAction, Context context) {
+    DefaultSuccessOrErrorPromise(Callable<T> backgroundAction, Context context) {
       this.backgroundAction = backgroundAction;
       this.context = context;
     }
