@@ -403,12 +403,12 @@ public interface Chain {
    * <p>
    * See {@link Handlers#register(Object, Handler)} for more details on the handler created
    *
-   * @param service the object to add to the service for the handlers
+   * @param registry the object to add to the service for the handlers
    * @param handler the handlers to register the service with
    * @return this
    * @see Chain#register(Class, Object, Handler)
    */
-  Chain register(Object service, Handler handler);
+  Chain register(Object registry, Handler handler);
 
   /**
    * Adds a handler to this chain that inserts the given handler with the given service addition.

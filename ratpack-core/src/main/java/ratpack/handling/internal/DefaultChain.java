@@ -125,8 +125,8 @@ public class DefaultChain implements Chain {
     return handler(Handlers.assets(path, indexFiles.length == 0 ? launchConfig.getIndexFiles() : copyOf(indexFiles)));
   }
 
-  public Chain register(Object service, Handler handler) {
-    return handler(Handlers.register(service, handler));
+  public Chain register(Object registry, Handler handler) {
+    return handler(Handlers.register(registry, handler));
   }
 
   public Chain register(Object service, Action<? super Chain> action) throws Exception {

@@ -221,8 +221,8 @@ public class DefaultGroovyChain implements GroovyChain {
   }
 
   @Override
-  public GroovyChain register(Object service, Handler handler) {
-    delegate.register(service, handler);
+  public GroovyChain register(Object registry, Handler handler) {
+    delegate.register(registry, handler);
     return this;
   }
 
