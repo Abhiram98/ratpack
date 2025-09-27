@@ -114,7 +114,7 @@ public interface Chain extends org.ratpackframework.handling.Chain {
 
   Chain register(Object object, @DelegatesTo(value = Chain.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handlers);
 
-  Chain register(Object object, List<Handler> handlers);
+  Chain register(Object service, List<Handler> handlers);
 
   <T> Chain register(Class<? super T> type, T object, @DelegatesTo(value = Chain.class, strategy = Closure.DELEGATE_FIRST) Closure<?> handlers);
 

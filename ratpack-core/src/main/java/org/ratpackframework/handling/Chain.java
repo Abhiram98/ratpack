@@ -113,11 +113,11 @@ public interface Chain {
    * <p>See also {@link org.ratpackframework.handling.Handlers#register(Object, java.util.List)}
    *
    *
-   * @param object The object to add to the service
+   * @param service The object to add to the service
    * @param handlers The handlers to register the service with
    * @return A Handler
    */
-  Chain register(Object object, List<Handler> handlers);
+  Chain register(Object service, List<Handler> handlers);
 
   /**
    * Adds a register handler to the chain being constructed.

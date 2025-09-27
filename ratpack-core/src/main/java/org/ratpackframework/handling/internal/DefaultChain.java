@@ -78,8 +78,8 @@ public class DefaultChain implements Chain {
     return handler(Handlers.assets(path, indexFiles));
   }
 
-  public Chain register(Object object, List<Handler> handlers) {
-    return handler(Handlers.register(object, handlers));
+  public Chain register(Object service, List<Handler> handlers) {
+    return handler(Handlers.register(service, handlers));
   }
 
   public <T> Chain register(Class<? super T> type, T object, List<Handler> handlers) {

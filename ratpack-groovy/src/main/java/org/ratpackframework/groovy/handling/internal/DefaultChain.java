@@ -110,8 +110,8 @@ public class DefaultChain extends org.ratpackframework.handling.internal.Default
     return register(object, toHandlerList(handlers));
   }
 
-  public Chain register(Object object, List<Handler> handlers) {
-    return (Chain) super.register(object, handlers);
+  public Chain register(Object service, List<Handler> handlers) {
+    return (Chain) super.register(service, handlers);
   }
 
   public <T> Chain register(Class<? super T> type, T object, Closure<?> handlers) {
