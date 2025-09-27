@@ -932,7 +932,7 @@ public interface Chain {
     return when(test, getRegistry().get(action));
   }
 
-  default Chain whenOrElse(Predicate<? super Context> test, Action<? super Chain> ifAction, Action<? super Chain> elseAction) throws Exception {
+  default Chain when(Predicate<? super Context> test, Action<? super Chain> ifAction, Action<? super Chain> elseAction) throws Exception {
     return all(Handlers.whenOrElse(test, chain(ifAction), chain(elseAction)));
   }
 
