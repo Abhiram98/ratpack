@@ -24,7 +24,7 @@ import ratpack.func.Action;
 import ratpack.func.Factory;
 import ratpack.func.Transformer;
 import ratpack.groovy.Groovy;
-import ratpack.groovy.guice.GroovyModuleRegistry;
+import ratpack.groovy.guice.GroovyBindingsSpec;
 import ratpack.groovy.guice.internal.DefaultGroovyModuleRegistry;
 import ratpack.groovy.handling.GroovyChain;
 import ratpack.groovy.internal.ClosureUtil;
@@ -216,7 +216,7 @@ public class ClosureBackedEmbeddedApplication extends LaunchConfigEmbeddedApplic
    *
    * @param closure The definition of the application handlers
    */
-  public void modules(@DelegatesTo(value = GroovyModuleRegistry.class, strategy = Closure.DELEGATE_FIRST) Closure<?> closure) {
+  public void modules(@DelegatesTo(value = GroovyBindingsSpec.class, strategy = Closure.DELEGATE_FIRST) Closure<?> closure) {
     this.modulesClosure = closure;
   }
 

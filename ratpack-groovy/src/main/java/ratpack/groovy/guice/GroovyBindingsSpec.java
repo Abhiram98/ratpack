@@ -23,7 +23,7 @@ import ratpack.guice.ModuleRegistry;
 /**
  * Groovy specific extensions to {@link ratpack.guice.ModuleRegistry}.
  */
-public interface GroovyModuleRegistry extends ModuleRegistry {
+public interface GroovyBindingsSpec extends ModuleRegistry {
 
   /**
    * Adds a closure based application initializer.
