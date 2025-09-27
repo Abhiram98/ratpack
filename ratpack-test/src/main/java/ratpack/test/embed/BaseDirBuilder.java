@@ -45,13 +45,13 @@ public interface BaseDirBuilder extends Closeable {
   }
 
   default Path build(Action<? super BaseDirBuilder> contents) throws Exception {
-    contents.execute(this);
+    contents.connect(this);
     return build();
   }
 
   default void build(Action<? super BaseDirBuilder> contents, Action<? super Path> use) throws Exception {
     try {
-      use.execute(build(contents));
+      use.connect(build(contents));
     } finally {
       close();
     }

@@ -303,7 +303,7 @@ public interface Registry {
    */
   static Registry of(Action<? super RegistrySpec> action) throws Exception {
     RegistryBuilder builder = builder();
-    action.execute(builder);
+    action.connect(builder);
     return builder.build();
   }
 

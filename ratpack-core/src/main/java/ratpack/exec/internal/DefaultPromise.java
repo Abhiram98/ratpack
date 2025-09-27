@@ -39,7 +39,7 @@ public class DefaultPromise<T> implements Promise<T> {
       @Override
       public void success(T value) {
         try {
-          then.execute(value);
+          then.connect(value);
         } catch (Throwable e) {
           throwError(e);
         }

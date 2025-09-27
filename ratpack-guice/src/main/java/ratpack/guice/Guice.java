@@ -233,7 +233,7 @@ public abstract class Guice {
     bindings.module(new RatpackBaseRegistryModule(baseRegistry));
 
     try {
-      bindingsAction.execute(bindings);
+      bindingsAction.connect(bindings);
     } catch (Exception e) {
       throw uncheck(e);
     }

@@ -38,7 +38,7 @@ class PromiseCachingSpec extends Specification {
       events << "complete"
       latch.countDown()
     })
-      .start { action.execute(it) }
+      .start { action.connect(it) }
     latch.await()
   }
 

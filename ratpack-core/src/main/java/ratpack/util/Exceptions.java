@@ -125,7 +125,7 @@ public abstract class Exceptions {
    */
   public static <T> void uncheck(T input, Action<T> action) {
     try {
-      action.execute(input);
+      action.connect(input);
     } catch (Exception e) {
       throw uncheck(e);
     }

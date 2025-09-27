@@ -43,7 +43,7 @@ public class ChainConfigurers implements Action<Chain> {
   private List<RatpackServerCustomizer> customizers = Collections.emptyList();
 
   @Override
-  public void execute(Chain chain) throws Exception {
+  public void connect(Chain chain) throws Exception {
     List<Action<Chain>> delegates = new ArrayList<>(this.delegates);
     for (RatpackServerCustomizer customizer : customizers) {
       delegates.addAll(customizer.getHandlers());
@@ -55,7 +55,7 @@ public class ChainConfigurers implements Action<Chain> {
     AnnotationAwareOrderComparator.sort(delegates);
     for (Action<Chain> delegate : delegates) {
       if (!(delegate instanceof ChainConfigurers)) {
-        delegate.execute(chain);
+        delegate.connect(chain);
       }
     }
   }

@@ -120,7 +120,7 @@ class RequestSpecBacking {
 
     @Override
     public RequestSpec headers(Action<? super MutableHeaders> action) throws Exception {
-      action.execute(getHeaders());
+      action.connect(getHeaders());
       return this;
     }
 
@@ -166,7 +166,7 @@ class RequestSpecBacking {
       public Body stream(Action<? super OutputStream> action) throws Exception {
         ByteBuf byteBuf = byteBufAllocator.buffer();
         try (OutputStream outputStream = new ByteBufOutputStream(byteBuf)) {
-          action.execute(outputStream);
+          action.connect(outputStream);
         } catch (Throwable t) {
           byteBuf.release();
           throw t;
@@ -218,7 +218,7 @@ class RequestSpecBacking {
 
     @Override
     public RequestSpec body(Action<? super Body> action) throws Exception {
-      action.execute(getBody());
+      action.connect(getBody());
       return this;
     }
   }

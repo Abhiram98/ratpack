@@ -71,7 +71,7 @@ public interface EmbeddedApp extends CloseableApplicationUnderTest {
    * @see ratpack.server.RatpackServer#of(Action)
    */
   static EmbeddedApp of(Action<? super RatpackServerSpec> definition) throws Exception {
-    return fromServer(RatpackServer.of(d -> definition.execute(new EmbeddedRatpackServerSpec(d))));
+    return fromServer(RatpackServer.of(d -> definition.connect(new EmbeddedRatpackServerSpec(d))));
   }
 
   /**
@@ -108,7 +108,7 @@ public interface EmbeddedApp extends CloseableApplicationUnderTest {
    * @return a newly created embedded application
    */
   static EmbeddedApp fromServer(ServerConfig serverConfig, Action<? super RatpackServerSpec> definition) {
-    return fromServer(uncheck(() -> RatpackServer.of(b -> definition.execute(b.serverConfig(serverConfig)))));
+    return fromServer(uncheck(() -> RatpackServer.of(b -> definition.connect(b.serverConfig(serverConfig)))));
   }
 
   /**

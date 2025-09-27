@@ -143,7 +143,7 @@ public class DefaultExecController implements ExecControllerInternal {
 
       @Override
       public ExecBuilder onError(Action<? super Throwable> onError) {
-        return onError((e, t) -> onError.execute(t));
+        return onError((e, t) -> onError.connect(t));
       }
 
       @Override

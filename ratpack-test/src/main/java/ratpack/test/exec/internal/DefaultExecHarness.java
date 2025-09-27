@@ -85,7 +85,7 @@ public class DefaultExecHarness implements ExecHarness {
       .onComplete(e ->
           latch.countDown()
       )
-      .start(action::execute);
+      .start(action::connect);
 
     latch.await();
 

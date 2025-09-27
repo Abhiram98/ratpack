@@ -50,7 +50,7 @@ public class DefaultEventController<T> implements EventController<T> {
       fired = true;
       for (Action<? super T> handler : handlers) {
         try {
-          handler.execute(payload);
+          handler.connect(payload);
         } catch (Exception e) {
           LOGGER.warn("Ignoring exception thrown by event handler when receiving payload: " + payload, e);
         }

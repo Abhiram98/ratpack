@@ -62,7 +62,7 @@ class SpringRegistrySpec extends RegistryContractSpec {
       }
     }
 
-    action.execute(spec)
+    action.connect(spec)
     Spring.spring(appContext)
   }
 

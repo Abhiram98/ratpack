@@ -199,7 +199,7 @@ public abstract class ConfigurableModule<T> extends AbstractModule {
     T config = this.config == null ? createConfig(serverConfig) : this.config;
     defaultConfig(serverConfig, config);
     try {
-      configurer.execute(config);
+      configurer.connect(config);
     } catch (Exception e) {
       throw Exceptions.uncheck(e);
     }

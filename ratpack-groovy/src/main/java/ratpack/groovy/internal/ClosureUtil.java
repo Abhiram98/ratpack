@@ -98,7 +98,7 @@ public abstract class ClosureUtil {
     }
 
     @Override
-    public void execute(Object thing) throws Exception {
+    public void connect(Object thing) throws Exception {
       copy.call(thing);
     }
   }

@@ -38,7 +38,7 @@ public interface Action<T> {
    * @param t the thing to execute the action against
    * @throws Exception if anything goes wrong
    */
-  void execute(T t) throws Exception;
+  void connect(T t) throws Exception;
 
   /**
    * Returns an action that does precisely nothing.
@@ -76,9 +76,9 @@ public interface Action<T> {
   static <T> Action<T> join(final Action<? super T>... actions) {
     return new Action<T>() {
       @Override
-      public void execute(T thing) throws Exception {
+      public void connect(T thing) throws Exception {
         for (Action<? super T> action : actions) {
-          action.execute(thing);
+          action.connect(thing);
         }
       }
     };
@@ -160,10 +160,10 @@ public interface Action<T> {
    * @param o the argument to execute the given action with
    * @param <O> the type of the argument
    * @return the given argument (i.e. {@code o})
-   * @throws Exception any thrown by {@link #execute(Object)}
+   * @throws Exception any thrown by {@link #connect(Object)}
    */
   default <O extends T> O with(O o) throws Exception {
-    execute(o);
+    connect(o);
     return o;
   }
 
@@ -188,7 +188,7 @@ public interface Action<T> {
    */
   default <O extends T> O uncheckedWith(O o) {
     return Exceptions.uncheck(() -> {
-      execute(o);
+      connect(o);
       return o;
     });
   }
@@ -203,7 +203,7 @@ public interface Action<T> {
   default Consumer<T> toConsumer() {
     return t -> {
       try {
-        execute(t);
+        connect(t);
       } catch (Exception e) {
         throw Exceptions.uncheck(e);
       }

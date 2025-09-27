@@ -135,7 +135,7 @@ public interface BindingsSpec extends RegistrySpec {
   BindingsSpec binder(Action<? super Binder> action);
 
   default <T> BindingsSpec multiBinder(TypeToken<T> type, Action<? super Multibinder<T>> action) throws Exception {
-    return binder(b -> action.execute(Multibinder.newSetBinder(b, GuiceUtil.toTypeLiteral(type))));
+    return binder(b -> action.connect(Multibinder.newSetBinder(b, GuiceUtil.toTypeLiteral(type))));
   }
 
   default <T> BindingsSpec multiBinder(TypeLiteral<T> type, Action<? super Multibinder<T>> action) throws Exception {

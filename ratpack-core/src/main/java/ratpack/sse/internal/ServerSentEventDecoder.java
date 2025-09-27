@@ -96,7 +96,7 @@ public class ServerSentEventDecoder {
 
             break;
           case DispatchEvent:
-            eventAction.execute(new DefaultEvent<>().id(eventId).event(eventType).data(eventData));
+            eventAction.connect(new DefaultEvent<>().id(eventId).event(eventType).data(eventData));
 
             eventId = null;
             eventType = null;

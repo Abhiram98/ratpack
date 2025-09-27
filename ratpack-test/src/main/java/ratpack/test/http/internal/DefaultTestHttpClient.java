@@ -217,8 +217,8 @@ public class DefaultTestHttpClient implements TestHttpClient {
 
       response = client.request(uri, Duration.ofMinutes(60), requestSpec -> {
         final RequestSpec decorated = new CookieHandlingRequestSpec(requestSpec);
-        defaultRequestConfig.execute(decorated);
-        request.execute(decorated);
+        defaultRequestConfig.connect(decorated);
+        request.connect(decorated);
         requestSpec.method(method);
         int port = uri.getPort() > 0 ? uri.getPort() : 80;
         requestSpec.getHeaders().add(HttpHeaderConstants.HOST, HostAndPort.fromParts(uri.getHost(), port).toString());
@@ -321,7 +321,7 @@ public class DefaultTestHttpClient implements TestHttpClient {
         } else {
           return spec -> {
             final RequestSpec decorated = new CookieHandlingRequestSpec(spec);
-            userFunc.execute(decorated);
+            userFunc.connect(decorated);
           };
         }
       });

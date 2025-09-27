@@ -38,7 +38,7 @@ public final class RatpackServerDefinition {
 
   public static RatpackServerDefinition build(Action<? super RatpackServerSpec> config) throws Exception {
     SpecImpl spec = new SpecImpl();
-    config.execute(spec);
+    config.connect(spec);
     return new RatpackServerDefinition(spec.serverConfig, spec.registry, spec.handler);
   }
 

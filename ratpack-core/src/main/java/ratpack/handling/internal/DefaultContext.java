@@ -407,14 +407,14 @@ public class DefaultContext implements Context {
   public void byMethod(Action<? super ByMethodSpec> action) throws Exception {
     Map<String, Block> blocks = Maps.newLinkedHashMap();
     DefaultByMethodSpec spec = new DefaultByMethodSpec(blocks);
-    action.execute(spec);
+    action.connect(spec);
     new MultiMethodHandler(blocks).handle(this);
   }
 
   public void byContent(Action<? super ByContentSpec> action) throws Exception {
     Map<String, Block> blocks = Maps.newLinkedHashMap();
     DefaultByContentSpec spec = new DefaultByContentSpec(blocks);
-    action.execute(spec);
+    action.connect(spec);
     new ContentNegotiationHandler(blocks, spec.getNoMatchHandler()).handle(this);
   }
 

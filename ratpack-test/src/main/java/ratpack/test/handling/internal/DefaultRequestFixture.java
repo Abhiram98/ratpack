@@ -151,7 +151,7 @@ public class DefaultRequestFixture implements RequestFixture {
   @Override
   public RequestFixture serverConfig(Action<? super ServerConfigBuilder> action) throws Exception {
     serverConfigBuilder = ServerConfig.builder();
-    action.execute(serverConfigBuilder);
+    action.connect(serverConfigBuilder);
     return this;
   }
 
@@ -177,7 +177,7 @@ public class DefaultRequestFixture implements RequestFixture {
 
   @Override
   public RequestFixture registry(Action<? super RegistrySpec> action) throws Exception {
-    action.execute(registryBuilder);
+    action.connect(registryBuilder);
     return this;
   }
 

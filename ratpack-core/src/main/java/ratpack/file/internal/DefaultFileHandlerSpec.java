@@ -53,7 +53,7 @@ public class DefaultFileHandlerSpec implements FileHandlerSpec {
       throw new BaseDirRequiredException("no base dir set for application");
     }
     DefaultFileHandlerSpec spec = new DefaultFileHandlerSpec();
-    config.execute(spec);
+    config.connect(spec);
     Handler handler = new FileHandler(spec.indexFiles);
     if (spec.dir != null) {
       handler = Handlers.fileSystem(serverConfig, spec.dir, handler);

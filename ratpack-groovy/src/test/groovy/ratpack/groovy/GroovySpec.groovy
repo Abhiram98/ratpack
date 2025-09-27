@@ -29,7 +29,7 @@ class GroovySpec extends RatpackGroovyDslSpec {
     handlers {
       all chain(new Action<Chain>() {
         @Override
-        void execute(Chain thing) throws Exception {
+        void connect(Chain thing) throws Exception {
           Groovy.chain(thing) {
             get("foo") { render "bar" }
           }
@@ -55,7 +55,7 @@ class GroovySpec extends RatpackGroovyDslSpec {
 
   class MyHandlers implements Action<Chain> {
     @Override
-    void execute(Chain chain) throws Exception {
+    void connect(Chain chain) throws Exception {
       Groovy.chain(chain) {
         get { // if this line moves, the test below will start failing
           // no response

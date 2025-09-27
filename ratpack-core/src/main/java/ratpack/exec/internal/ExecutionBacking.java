@@ -74,15 +74,15 @@ public class ExecutionBacking {
     this.onComplete = onComplete;
     this.execution = new DefaultExecution(this, eventLoop, controller, closeables);
 
-    registry.execute(execution);
-    onStart.execute(execution);
+    registry.connect(execution);
+    onStart.connect(execution);
 
     this.registryInterceptors = ImmutableList.copyOf(execution.getAll(ExecInterceptor.class));
     this.globalInterceptors = globalInterceptors;
 
     Deque<Block> event = new ArrayDeque<>();
     //noinspection RedundantCast
-    event.add((UserCode) () -> action.execute(execution));
+    event.add((UserCode) () -> action.connect(execution));
     stream.add(event);
 
     Deque<Block> doneEvent = new ArrayDeque<>(1);
@@ -137,7 +137,7 @@ public class ExecutionBacking {
     return downstream -> require().streamSubscribe((streamHandle) -> {
       final AtomicBoolean fulfilled = new AtomicBoolean();
       try {
-        action.execute(new Fulfiller<T>() {
+        action.connect(new Fulfiller<T>() {
           @Override
           public void error(Throwable throwable) {
             if (!fulfilled.compareAndSet(false, true)) {
@@ -235,7 +235,7 @@ public class ExecutionBacking {
       stream = new ConcurrentLinkedQueue<>();
       stream.add(new ArrayDeque<>());
       StreamHandle handle = new StreamHandle(parent, stream);
-      consumer.execute(handle);
+      consumer.connect(handle);
     });
 
     drain();
@@ -329,7 +329,7 @@ public class ExecutionBacking {
 
   private void done() {
     try {
-      onComplete.execute(getExecution());
+      onComplete.connect(getExecution());
     } catch (Throwable e) {
       LOGGER.warn("exception raised during onComplete action", e);
     }

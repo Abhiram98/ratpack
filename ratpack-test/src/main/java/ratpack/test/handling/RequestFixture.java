@@ -81,7 +81,7 @@ public interface RequestFixture {
   @SuppressWarnings("overloads")
   static HandlingResult handle(Handler handler, Action<? super RequestFixture> action) throws Exception {
     RequestFixture requestFixture = requestFixture();
-    action.execute(requestFixture);
+    action.connect(requestFixture);
     return requestFixture.handle(handler);
   }
 
@@ -130,7 +130,7 @@ public interface RequestFixture {
   @SuppressWarnings("overloads")
   static HandlingResult handle(Action<? super Chain> chainAction, Action<? super RequestFixture> requestFixtureAction) throws Exception {
     RequestFixture requestFixture = requestFixture();
-    requestFixtureAction.execute(requestFixture);
+    requestFixtureAction.connect(requestFixture);
     return requestFixture.handleChain(chainAction);
   }
 

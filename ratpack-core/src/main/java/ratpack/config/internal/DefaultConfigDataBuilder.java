@@ -69,7 +69,7 @@ public class DefaultConfigDataBuilder implements ConfigDataBuilder {
   @Override
   public ConfigDataBuilder configureObjectMapper(Action<ObjectMapper> action) {
     try {
-      action.execute(objectMapper);
+      action.connect(objectMapper);
     } catch (Exception ex) {
       throw Exceptions.uncheck(ex);
     }

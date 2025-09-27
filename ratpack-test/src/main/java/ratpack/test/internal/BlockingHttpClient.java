@@ -46,7 +46,7 @@ public class BlockingHttpClient {
 
       execController.exec()
         .onError(throwable -> requestAction.setResult(Result.<ReceivedResponse>error(throwable)))
-        .start(requestAction::execute);
+        .start(requestAction::connect);
 
       try {
         if (!requestAction.latch.await(duration.toNanos(), TimeUnit.NANOSECONDS)) {
@@ -81,7 +81,7 @@ public class BlockingHttpClient {
     }
 
     @Override
-    public void execute(Execution execution) throws Exception {
+    public void connect(Execution execution) throws Exception {
       HttpClient.httpClient(execController, UnpooledByteBufAllocator.DEFAULT, Integer.MAX_VALUE)
         .request(uri, Action.join(s -> s.readTimeout(Duration.ofHours(1)), action))
         .then(response -> {

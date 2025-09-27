@@ -39,7 +39,7 @@ public class GatedPublisher<T> implements TransformablePublisher<T> {
   public void subscribe(final Subscriber<? super T> downstream) {
     final GatedSubscriber<? super T> gatedSubscriber = new GatedSubscriber<>(downstream);
     try {
-      releaseReceiver.execute((Runnable) gatedSubscriber::open);
+      releaseReceiver.connect((Runnable) gatedSubscriber::open);
     } catch (final Throwable e) {
       downstream.onSubscribe(new Subscription() {
         @Override

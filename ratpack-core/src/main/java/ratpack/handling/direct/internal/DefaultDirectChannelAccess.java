@@ -40,7 +40,7 @@ public class DefaultDirectChannelAccess implements DirectChannelAccess {
   @Override
   public void takeOwnership(Action<Object> messageReceiver) {
     try {
-      onTakeOwnership.execute(messageReceiver);
+      onTakeOwnership.connect(messageReceiver);
     } catch (Exception e) {
       throw uncheck(e);
     }

@@ -78,7 +78,7 @@ public class NettyHandlerAdapter extends SimpleChannelInboundHandler<FullHttpReq
     if (!(msg instanceof FullHttpRequest)) {
       Action<Object> subscriber = channelHandlerContext.attr(CHANNEL_SUBSCRIBER_ATTRIBUTE_KEY).get();
       if (subscriber != null) {
-        subscriber.execute(msg);
+        subscriber.connect(msg);
         return;
       }
     }

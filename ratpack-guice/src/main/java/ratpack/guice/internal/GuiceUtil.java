@@ -57,14 +57,14 @@ public abstract class GuiceUtil {
 
   public static <T> void eachOfType(Injector injector, TypeToken<T> type, final Action<? super T> action) {
     search(injector, type, from -> {
-      action.execute(from.get());
+      action.connect(from.get());
       return true;
     });
   }
 
   public static <T> void eachProviderOfType(Injector injector, TypeToken<T> type, final Action<? super Provider<? extends T>> action) {
     search(injector, type, from -> {
-      action.execute(from);
+      action.connect(from);
       return true;
     });
   }

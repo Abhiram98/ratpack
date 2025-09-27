@@ -179,7 +179,7 @@ public interface Promise<T> {
     return transform(up -> down ->
         up.connect(down.onError(throwable -> {
           try {
-            errorHandler.execute(throwable);
+            errorHandler.connect(throwable);
           } catch (Throwable e) {
             e.addSuppressed(throwable);
             down.error(e);
@@ -198,7 +198,7 @@ public interface Promise<T> {
    * @param resultHandler the consumer of the result
    */
   default void result(Action<? super Result<T>> resultHandler) {
-    onError(t -> resultHandler.execute(Result.<T>error(t))).then(v -> resultHandler.execute(Result.success(v)));
+    onError(t -> resultHandler.connect(Result.<T>error(t))).then(v -> resultHandler.connect(Result.success(v)));
   }
 
   /**
@@ -260,7 +260,7 @@ public interface Promise<T> {
   default Operation operation(Action<? super T> action) {
     return new DefaultOperation(
       map(t -> {
-        action.execute(t);
+        action.connect(t);
         return null;
       })
     );
@@ -590,7 +590,7 @@ public interface Promise<T> {
 
           if (apply) {
             try {
-              action.execute(value);
+              action.connect(value);
               down.complete();
             } catch (Throwable e) {
               down.error(e);
@@ -687,7 +687,7 @@ public interface Promise<T> {
     return transform(up -> down ->
         ExecutionBacking.require().streamSubscribe((streamHandle) -> {
           try {
-            releaser.execute((Runnable) () ->
+            releaser.connect((Runnable) () ->
                 streamHandle.complete(() -> up.connect(down))
             );
           } catch (Throwable t) {
@@ -776,7 +776,7 @@ public interface Promise<T> {
     return transform(up -> down ->
         up.connect(down.<T>onSuccess(value -> {
           try {
-            listener.execute(Result.success(value));
+            listener.connect(Result.success(value));
           } catch (Throwable t) {
             down.error(t);
             return;

@@ -49,7 +49,7 @@ public interface CloseableApplicationUnderTest extends ApplicationUnderTest, Aut
    */
   default void test(Action<? super TestHttpClient> action) throws Exception {
     try {
-      action.execute(getHttpClient());
+      action.connect(getHttpClient());
     } finally {
       close();
     }

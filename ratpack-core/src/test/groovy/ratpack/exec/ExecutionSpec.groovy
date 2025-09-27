@@ -48,7 +48,7 @@ class ExecutionSpec extends Specification {
       events << "complete"
       latch.countDown()
     } start {
-      action.execute(it)
+      action.connect(it)
     }
     latch.await()
   }

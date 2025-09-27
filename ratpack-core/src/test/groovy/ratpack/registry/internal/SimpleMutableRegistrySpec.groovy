@@ -29,7 +29,7 @@ class SimpleMutableRegistrySpec extends RegistryContractSpec {
   @Override
   Registry build(Action<? super RegistrySpec> spec) {
     def r = new SimpleMutableRegistry()
-    spec.execute(r)
+    spec.connect(r)
     r
   }
 

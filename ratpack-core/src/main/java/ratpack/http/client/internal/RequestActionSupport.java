@@ -76,7 +76,7 @@ abstract class RequestActionSupport<T> implements RequestAction<T> {
     this.requestSpecBacking = new RequestSpecBacking(headers, uri, byteBufAllocator, requestParams);
 
     try {
-      requestConfigurer.execute(requestSpecBacking.asSpec());
+      requestConfigurer.connect(requestSpecBacking.asSpec());
     } catch (Exception e) {
       throw uncheck(e);
     }
@@ -99,7 +99,7 @@ abstract class RequestActionSupport<T> implements RequestAction<T> {
     return responseBuffer;
   }
 
-  public void execute(final Fulfiller<? super T> fulfiller) throws Exception {
+  public void connect(final Fulfiller<? super T> fulfiller) throws Exception {
     final Bootstrap b = new Bootstrap();
     b.group(this.execution.getEventLoop())
       .channel(ChannelImplDetector.getSocketChannelImpl())
@@ -174,7 +174,7 @@ abstract class RequestActionSupport<T> implements RequestAction<T> {
                       locationUrl = new URI(uri.getScheme(), null, uri.getHost(), uri.getPort(), locationValue, null, null);
                     }
 
-                    buildRedirectRequestAction(redirectRequestConfig, locationUrl, redirectCounter + 1).execute(fulfiller);
+                    buildRedirectRequestAction(redirectRequestConfig, locationUrl, redirectCounter + 1).connect(fulfiller);
                     redirected = true;
                   }
                 }

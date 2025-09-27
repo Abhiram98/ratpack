@@ -45,7 +45,7 @@ public class BuiltWebSocketHandler<T> implements WebSocketHandler<T> {
   @Override
   public void onClose(WebSocketClose<T> close) {
     try {
-      this.close.execute(close);
+      this.close.connect(close);
     } catch (Exception e) {
       throw uncheck(e);
     }
@@ -54,7 +54,7 @@ public class BuiltWebSocketHandler<T> implements WebSocketHandler<T> {
   @Override
   public void onMessage(WebSocketMessage<T> frame) {
     try {
-      this.message.execute(frame);
+      this.message.connect(frame);
     } catch (Exception e) {
       throw uncheck(e);
     }

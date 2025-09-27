@@ -53,7 +53,7 @@ public class WiretapPublisher<T> implements TransformablePublisher<T> {
           @Override
           public void request(long n) {
             try {
-              listener.execute(new RequestEvent<>(subscriptionId, n));
+              listener.connect(new RequestEvent<>(subscriptionId, n));
             } catch (Throwable throwable) {
               subscription.cancel();
               onError(throwable);
@@ -65,7 +65,7 @@ public class WiretapPublisher<T> implements TransformablePublisher<T> {
           @Override
           public void cancel() {
             try {
-              listener.execute(new CancelEvent<>(subscriptionId));
+              listener.connect(new CancelEvent<>(subscriptionId));
             } catch (Throwable throwable) {
               try {
                 subscription.cancel();
@@ -83,7 +83,7 @@ public class WiretapPublisher<T> implements TransformablePublisher<T> {
       @Override
       public void onNext(T in) {
         try {
-          listener.execute(new DataEvent<>(subscriptionId, in));
+          listener.connect(new DataEvent<>(subscriptionId, in));
         } catch (Throwable throwable) {
           subscription.cancel();
           onError(throwable);
@@ -99,7 +99,7 @@ public class WiretapPublisher<T> implements TransformablePublisher<T> {
       public void onError(Throwable t) {
         if (done.compareAndSet(false, true)) {
           try {
-            listener.execute(new ErrorEvent<>(subscriptionId, t));
+            listener.connect(new ErrorEvent<>(subscriptionId, t));
           } catch (Throwable throwable) {
             t.addSuppressed(throwable);
             onError(t);
@@ -113,7 +113,7 @@ public class WiretapPublisher<T> implements TransformablePublisher<T> {
       public void onComplete() {
         if (done.compareAndSet(false, true)) {
           try {
-            listener.execute(new CompletionEvent<>(subscriptionId));
+            listener.connect(new CompletionEvent<>(subscriptionId));
           } catch (Throwable throwable) {
             outSubscriber.onError(throwable);
             return;

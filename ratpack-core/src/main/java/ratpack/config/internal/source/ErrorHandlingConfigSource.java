@@ -38,7 +38,7 @@ public class ErrorHandlingConfigSource implements ConfigSource {
     try {
       return delegate.loadConfigData(objectMapper);
     } catch (Throwable ex) {
-      errorHandler.execute(ex);
+      errorHandler.connect(ex);
       return objectMapper.createObjectNode(); // treat the source as if it had no data
     }
   }

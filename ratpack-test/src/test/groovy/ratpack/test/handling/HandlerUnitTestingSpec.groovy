@@ -228,14 +228,14 @@ class HandlerUnitTestingSpec extends Specification {
     handle {
       onClose(new Action<RequestOutcome>() {
         @Override
-        void execute(RequestOutcome requestOutcome) throws Exception {
+        void connect(RequestOutcome requestOutcome) throws Exception {
           latch.countDown()
         }
       })
 
       onClose(new Action<RequestOutcome>() {
         @Override
-        void execute(RequestOutcome requestOutcome) throws Exception {
+        void connect(RequestOutcome requestOutcome) throws Exception {
           latch.countDown()
         }
       })

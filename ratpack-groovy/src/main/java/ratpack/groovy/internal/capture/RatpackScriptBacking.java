@@ -41,7 +41,7 @@ public abstract class RatpackScriptBacking {
   }
 
   public static void execute(Closure<?> closure) throws Exception {
-    BACKING_HOLDER.get().execute(closure);
+    BACKING_HOLDER.get().connect(closure);
   }
 
 }

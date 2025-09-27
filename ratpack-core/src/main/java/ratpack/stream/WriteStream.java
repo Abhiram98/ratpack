@@ -74,7 +74,7 @@ public interface WriteStream<T> {
       @Override
       public void item(O item) {
         try {
-          itemMapper.execute(item);
+          itemMapper.connect(item);
         } catch (Exception e) {
           error(e);
         }

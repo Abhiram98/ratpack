@@ -127,7 +127,7 @@ class ContentStreamingRequestAction extends RequestActionSupport<StreamedRespons
       response.getHeaders().copy(this.headers);
       response.getHeaders().remove(HttpHeaderConstants.CONTENT_LENGTH); // responses will always be chunked
       try {
-        headerMutator.execute(response.getHeaders());
+        headerMutator.connect(response.getHeaders());
       } catch (Exception e) {
         throw uncheck(e);
       }

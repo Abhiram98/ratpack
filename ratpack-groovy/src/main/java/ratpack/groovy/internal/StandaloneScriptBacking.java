@@ -40,7 +40,7 @@ public class StandaloneScriptBacking implements Action<Closure<?>> {
     CAPTURE_ACTION.set(action);
   }
 
-  public void execute(final Closure<?> closure) throws Exception {
+  public void connect(final Closure<?> closure) throws Exception {
     GroovyVersionCheck.ensureRequiredVersionUsed(GroovySystem.getVersion());
 
     Optional.ofNullable(running.get()).ifPresent(s -> Exceptions.uncheck(s::stop));
@@ -53,7 +53,7 @@ public class StandaloneScriptBacking implements Action<Closure<?>> {
       ratpackServer = RatpackServer.of(Groovy.Script.app(scriptFile));
       Action<? super RatpackServer> action = CAPTURE_ACTION.getAndSet(null);
       if (action != null) {
-        action.execute(ratpackServer);
+        action.connect(ratpackServer);
       }
     }
 

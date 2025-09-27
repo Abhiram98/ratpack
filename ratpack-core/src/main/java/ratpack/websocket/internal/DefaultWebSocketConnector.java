@@ -71,7 +71,7 @@ public class DefaultWebSocketConnector<T> implements WebSocketConnector<T> {
   @Override
   public void connect(Action<? super WebSocketSpec<T>> specAction) throws Exception {
     Spec spec = new Spec(context.get(ServerConfig.class).getMaxContentLength());
-    specAction.execute(spec);
+    specAction.connect(spec);
     WebSocketEngine.connect(context, spec.path, spec.maxLength, new BuiltWebSocketHandler<>(open, spec.closeHandler, spec.messageHandler));
 
   }

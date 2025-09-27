@@ -32,7 +32,7 @@ class ExecHarnessSpec extends Specification {
   static class AsyncApi {
     public <T> void returnAsync(T thing, Action<? super T> callback) {
       Thread.start {
-        callback.execute(thing)
+        callback.connect(thing)
       }
     }
   }

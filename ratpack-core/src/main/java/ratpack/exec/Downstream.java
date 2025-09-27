@@ -64,7 +64,7 @@ public interface Downstream<T> {
       @Override
       public void success(O value) {
         try {
-          action.execute(value);
+          action.connect(value);
         } catch (Throwable e) {
           Downstream.this.error(e);
         }
@@ -101,7 +101,7 @@ public interface Downstream<T> {
       @Override
       public void error(Throwable throwable) {
         try {
-          action.execute(throwable);
+          action.connect(throwable);
         } catch (Exception e) {
           e.addSuppressed(throwable);
           Downstream.this.error(e);

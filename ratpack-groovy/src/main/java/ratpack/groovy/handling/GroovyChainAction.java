@@ -66,7 +66,7 @@ public abstract class GroovyChainAction implements GroovyChain, Action<Chain> {
    * @throws Exception any
    */
   @Override
-  public final void execute(Chain chain) throws Exception {
+  public final void connect(Chain chain) throws Exception {
     try {
       delegate.set(GroovyChain.from(chain));
       execute();

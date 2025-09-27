@@ -78,7 +78,7 @@ public class RatpackConfiguration implements CommandLineRunner {
       }
 
       for (RatpackServerCustomizer customizer : customizers) {
-        customizer.getServerConfig().execute(serverConfigBuilder);
+        customizer.getServerConfig().connect(serverConfigBuilder);
       }
 
       return serverConfigBuilder.build();
@@ -108,7 +108,7 @@ public class RatpackConfiguration implements CommandLineRunner {
       return baseRegistry -> Spring.spring(context).join(Guice.registry(bindingSpec -> {
         context.getBeansOfType(Module.class).values().forEach(bindingSpec::module);
         for (RatpackServerCustomizer customizer : customizers) {
-          customizer.getBindings().execute(bindingSpec);
+          customizer.getBindings().connect(bindingSpec);
         }
       }).apply(baseRegistry));
     }
