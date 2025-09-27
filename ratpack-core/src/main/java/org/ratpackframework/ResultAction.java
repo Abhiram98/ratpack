@@ -5,6 +5,6 @@ package org.ratpackframework;
  *
  * @param <T> The type of the successful result object.
  */
-public interface ResultHandler<T> extends Handler<Result<T>> {
+public interface ResultAction<T> extends Handler<Result<T>> {
 
 }

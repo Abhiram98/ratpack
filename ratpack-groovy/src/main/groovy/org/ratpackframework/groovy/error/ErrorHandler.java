@@ -25,7 +25,7 @@ import org.ratpackframework.error.ContextualException;
 import org.ratpackframework.error.ErroredHttpExchange;
 import org.ratpackframework.error.FallbackErrorHandler;
 import org.ratpackframework.http.HttpExchange;
-import org.ratpackframework.ResultHandler;
+import org.ratpackframework.ResultAction;
 import org.ratpackframework.templating.TemplateRenderer;
 
 import javax.inject.Inject;
@@ -58,7 +58,7 @@ public class ErrorHandler implements Handler<ErroredHttpExchange> {
     renderException(error, request, new FallbackErrorHandler(exchange, "rendering error template"));
   }
 
-  void renderException(Exception exception, HttpRequest request, ResultHandler<ChannelBuffer> handler) {
+  void renderException(Exception exception, HttpRequest request, ResultAction<ChannelBuffer> handler) {
     StackTrace stackTrace = decodeStackTrace(exception);
     Map<String, Object> model = new LinkedHashMap<String, Object>();
     model.put("title", exception.getClass().getName());
