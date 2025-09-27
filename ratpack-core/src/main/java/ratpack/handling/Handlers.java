@@ -321,6 +321,6 @@ public abstract class Handlers {
    * @return a handler
    */
   public static Handler route(Predicate<? super Context> test, Handler handler) {
-    return new RouteHandler(test, handler);
+    return new WhenHandler(test, handler);
   }
 }
