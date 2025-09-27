@@ -14,13 +14,13 @@ import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class TemplateCompiler {
+public class TemplateRenderer {
 
   private final String templateDirPath;
   private final Vertx vertx;
   private final String errorPageTemplate;
 
-  public TemplateCompiler(Vertx vertx, File dir) {
+  public TemplateRenderer(Vertx vertx, File dir) {
     this.vertx = vertx;
     this.templateDirPath = dir.getAbsolutePath();
     this.errorPageTemplate = getResourceText("exception.html");

@@ -4,7 +4,7 @@ import groovy.json.JsonBuilder;
 import org.ratpackframework.Response;
 import org.ratpackframework.responder.FinalizedResponse;
 import org.ratpackframework.templating.CompiledTemplate;
-import org.ratpackframework.templating.TemplateCompiler;
+import org.ratpackframework.templating.TemplateRenderer;
 import org.vertx.java.core.AsyncResult;
 import org.vertx.java.core.AsyncResultHandler;
 import org.vertx.java.core.Handler;
@@ -19,10 +19,10 @@ public class DefaultResponse implements Response {
   private final Map<String, Object> headers = new LinkedHashMap<String, Object>();
   private int status = 200;
 
-  private final TemplateCompiler templateCompiler;
+  private final TemplateRenderer templateCompiler;
   private final AsyncResultHandler<FinalizedResponse> finalHandler;
 
-  public DefaultResponse(TemplateCompiler templateCompiler, AsyncResultHandler<FinalizedResponse> finalHandler) {
+  public DefaultResponse(TemplateRenderer templateCompiler, AsyncResultHandler<FinalizedResponse> finalHandler) {
     this.templateCompiler = templateCompiler;
     this.finalHandler = finalHandler;
   }
