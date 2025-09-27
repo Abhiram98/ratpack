@@ -23,7 +23,7 @@ import io.netty.buffer.ByteBufAllocator;
 import ratpack.exec.ExecContext;
 import ratpack.exec.ExecControl;
 import ratpack.exec.ExecController;
-import ratpack.exec.NoBoundContextException;
+import ratpack.exec.ExecutionException;
 import ratpack.handling.Context;
 import ratpack.http.client.HttpClient;
 import ratpack.http.client.HttpClients;
@@ -66,7 +66,7 @@ public class DefaultRatpackModule extends AbstractModule {
   ExecContext context(ExecController execController) {
     try {
       return execController.getContext();
-    } catch (NoBoundContextException e) {
+    } catch (ExecutionException e) {
       throw new OutOfScopeException("Cannot provide an instance of " + Context.class.getName() + " as none is bound to the current thread (are you outside of a managed thread?)");
     }
   }

@@ -21,7 +21,7 @@ package ratpack.exec;
  *
  * @see ExecController#getContext()
  */
-public class NoBoundContextException extends RuntimeException {
+public class ExecutionException extends RuntimeException {
 
   private static final long serialVersionUID = 0;
 
@@ -30,7 +30,7 @@ public class NoBoundContextException extends RuntimeException {
    *
    * @param message the exception message
    */
-  public NoBoundContextException(String message) {
+  public ExecutionException(String message) {
     super(message);
   }
 

@@ -32,9 +32,9 @@ public interface ExecController {
    * This method is primarily provided for integration with dependency injection frameworks.
    *
    * @return the current context on the current thread
-   * @throws NoBoundContextException if this method is called from a thread that is not performing request processing
+   * @throws ExecutionException if this method is called from a thread that is not performing request processing
    */
-  ExecContext getContext() throws NoBoundContextException;
+  ExecContext getContext() throws ExecutionException;
 
   /**
    * A singleton that can be used from any managed thread to perform asynchronous or blocking operations.

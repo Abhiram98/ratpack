@@ -69,10 +69,10 @@ public class DefaultExecController implements ExecController {
   }
 
   @Override
-  public ExecContext getContext() throws NoBoundContextException {
+  public ExecContext getContext() throws ExecutionException {
     ExecContext.Supplier contextSupplier = contextSupplierThreadLocal.get();
     if (contextSupplier == null) {
-      throw new NoBoundContextException("No context is bound to the current thread (are you calling this from a blocking operation?)");
+      throw new ExecutionException("No context is bound to the current thread (are you calling this from a blocking operation?)");
     } else {
       return contextSupplier.get();
     }
