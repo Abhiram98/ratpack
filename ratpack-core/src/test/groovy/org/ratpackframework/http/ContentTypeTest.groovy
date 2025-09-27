@@ -33,7 +33,7 @@ class ContentTypeTest extends Specification {
 
   }
 
-  private ContentType ct(s) {
-    new ContentType(s)
+  private MediaType ct(s) {
+    new MediaType(s)
   }
 }

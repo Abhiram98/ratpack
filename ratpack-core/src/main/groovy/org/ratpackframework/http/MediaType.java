@@ -20,12 +20,12 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class ContentType {
+public class MediaType {
 
   private final String base;
   private final Map<String, String> params;
 
-  public ContentType(String headerValue) {
+  public MediaType(String headerValue) {
     if (headerValue == null) {
       base = null;
       params = Collections.emptyMap();
