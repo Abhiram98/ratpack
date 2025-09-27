@@ -27,15 +27,15 @@ import java.util.List;
 
 public class InjectorBindingHandler implements Handler {
 
-  private final List<Handler> delegate;
+  private final List<Handler> handler;
   private Registry registry;
 
   public InjectorBindingHandler(Injector injector, Handler delegate) {
     this.registry = Guice.registry(injector);
-    this.delegate = ImmutableList.of(delegate);
+    this.handler = ImmutableList.of(delegate);
   }
 
   public void handle(Context context) {
-    context.insert(delegate, registry);
+    context.insert(handler, registry);
   }
 }
