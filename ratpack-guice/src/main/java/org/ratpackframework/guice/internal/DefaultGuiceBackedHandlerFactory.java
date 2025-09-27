@@ -33,10 +33,10 @@ import java.util.List;
 
 public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFactory {
 
-  private final RatpackServerSettings serverSettings;
+  private final RatpackServerSettings launchConfig;
 
   public DefaultGuiceBackedHandlerFactory(RatpackServerSettings serverSettings) {
-    this.serverSettings = serverSettings;
+    this.launchConfig = serverSettings;
   }
 
   public Handler create(Action<? super ModuleRegistry> modulesAction, Transformer<? super Injector, ? extends Handler> injectorTransformer) {
@@ -83,7 +83,7 @@ public class DefaultGuiceBackedHandlerFactory implements GuiceBackedHandlerFacto
   }
 
   protected void registerDefaultModules(ModuleRegistry moduleRegistry) {
-    moduleRegistry.register(new DefaultRatpackModule(serverSettings));
+    moduleRegistry.register(new DefaultRatpackModule(launchConfig));
   }
 
 }
