@@ -80,7 +80,7 @@ class SessionSpec extends RatpackGroovyDslSpec {
         }
         get("invalidate") {
           get(Session).terminate()
-          response.send()
+          response.build()
         }
         get("size") {
           response.send get(SessionStore).size().toString()
