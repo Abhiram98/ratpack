@@ -30,7 +30,7 @@ class ReactorSpec extends RatpackGroovyDslSpec {
     bindings {
       def env = new Environment()
       bind env
-      bind Reactor, env.rootReactor
+      bindInstance Reactor, env.rootReactor
     }
 
     handlers {

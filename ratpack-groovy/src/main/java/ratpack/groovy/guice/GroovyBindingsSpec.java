@@ -82,8 +82,7 @@ public interface GroovyBindingsSpec extends BindingsSpec {
   /**
    * {@inheritDoc}
    */
-  @Override
-  <T> GroovyBindingsSpec bind(Class<? super T> publicType, T instance);
+  <T> GroovyBindingsSpec bindInstance(Class<? super T> publicType, T instance);
 
   /**
    * {@inheritDoc}

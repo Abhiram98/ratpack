@@ -115,7 +115,7 @@ class ExecInterceptionSpec extends RatpackGroovyDslSpec {
     given:
     bindings {
       bind new RecordingInterceptor("id") // just need any interceptor
-      bind ServerErrorHandler, new DefaultDevelopmentErrorHandler()
+      bindInstance ServerErrorHandler, new DefaultDevelopmentErrorHandler()
     }
 
     when:
