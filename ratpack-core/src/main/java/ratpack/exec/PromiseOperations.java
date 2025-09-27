@@ -23,7 +23,7 @@ import ratpack.func.Predicate;
 
 public interface PromiseOperations<T> {
 
-  <O> Promise<O> map(Function<? super T, ? extends O> function);
+  <O> Promise<O> map(Function<? super T, ? extends O> transformer);
 
   <O> Promise<O> flatMap(Function<? super T, ? extends Promise<O>> function);
 
