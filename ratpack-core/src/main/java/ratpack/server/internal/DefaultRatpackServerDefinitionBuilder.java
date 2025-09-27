@@ -28,7 +28,7 @@ import ratpack.server.ServerConfig;
 public final class DefaultRatpackServerDefinitionBuilder implements RatpackServer.Definition.Builder {
 
   private ServerConfig serverConfig = ServerConfig.noBaseDir().build();
-  private Registry userRegistry = Registries.empty();
+  private Registry userRegistryFactory = Registries.empty();
 
   @Override
   public RatpackServer.Definition.Builder registry(Action<? super RegistrySpec> action) throws Exception {
@@ -37,7 +37,7 @@ public final class DefaultRatpackServerDefinitionBuilder implements RatpackServe
 
   @Override
   public RatpackServer.Definition.Builder registry(Registry registry) {
-    this.userRegistry = registry;
+    this.userRegistryFactory = registry;
     return this;
   }
 
@@ -50,6 +50,6 @@ public final class DefaultRatpackServerDefinitionBuilder implements RatpackServe
 
   @Override
   public RatpackServer.Definition handler(Function<? super Registry, ? extends Handler> handlerFactory) {
-    return new DefaultServerDefinition(serverConfig, userRegistry, handlerFactory);
+    return new DefaultServerDefinition(serverConfig, userRegistryFactory, handlerFactory);
   }
 }
