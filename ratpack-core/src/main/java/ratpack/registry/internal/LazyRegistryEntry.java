@@ -25,14 +25,14 @@ import java.util.concurrent.locks.ReentrantLock;
 public class LazyRegistryEntry<T> implements RegistryEntry<T> {
 
   private final TypeToken<T> type;
-  private final Factory<? extends T> factory;
+  private final Factory<? extends T> supplier;
   private final Lock lock = new ReentrantLock();
 
   private T object;
 
   public LazyRegistryEntry(TypeToken<T> type, Factory<? extends T> factory) {
     this.type = type;
-    this.factory = factory;
+    this.supplier = factory;
   }
 
   @Override
@@ -47,7 +47,7 @@ public class LazyRegistryEntry<T> implements RegistryEntry<T> {
       try {
         //noinspection ConstantConditions
         if (object == null) {
-          object = factory.create();
+          object = supplier.create();
         }
       } finally {
         lock.unlock();
