@@ -78,7 +78,7 @@ public class DefaultChain implements Chain {
   }
 
   public void fsContext(String path, Closure<?> handlers) {
-    add(Handlers.fsContext(path, chainBuildingHandler(handlers)));
+    add(Handlers.fileSystem(path, chainBuildingHandler(handlers)));
   }
 
   private Handler chainBuildingHandler(Closure<?> handlers) {
