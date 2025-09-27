@@ -114,7 +114,7 @@ public class DefaultInvocation implements Invocation {
 
     FileHttpTransmitter fileHttpTransmitter = new FileHttpTransmitter() {
       @Override
-      public void transmit(Background background, BasicFileAttributes basicFileAttributes, Path file) {
+      public void transmit(Background execContext, BasicFileAttributes basicFileAttributes, Path file) {
         sentFile = file;
         latch.countDown();
       }
