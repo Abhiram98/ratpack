@@ -326,7 +326,7 @@ public class LaunchConfigBuilder {
   public LaunchConfig build(HandlerFactory handlerFactory) {
     ExecutorService blockingExecutorService = this.blockingExecutorService;
     if (blockingExecutorService == null) {
-      blockingExecutorService = Executors.newCachedThreadPool(new BlockingThreadFactory());
+      blockingExecutorService = Executors.newCachedThreadPool(new BackgroundThreadFactory());
     }
     return new DefaultLaunchConfig(
       baseDir,
@@ -346,7 +346,7 @@ public class LaunchConfigBuilder {
   }
 
   @SuppressWarnings("NullableProblems")
-  private static class BlockingThreadFactory implements ThreadFactory {
+  private static class BackgroundThreadFactory implements ThreadFactory {
 
     private final ThreadGroup threadGroup = new ThreadGroup("ratpack-blocking-worker-group");
     private int i;
