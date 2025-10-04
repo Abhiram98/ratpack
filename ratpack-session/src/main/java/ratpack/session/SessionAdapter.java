@@ -35,8 +35,8 @@ public interface SessionAdapter {
     return getSync().map(s -> s.require(key));
   }
 
-  default <T> Promise<Optional<? extends T>> get(Class<T> key) {
-    return getSync().map(s -> s.get(key));
+  default <T> Promise<Optional<? extends T>> get(Class<T> type) {
+    return getSync().map(s -> s.get(type));
   }
 
   default <T> Promise<T> require(Class<T> key) {
