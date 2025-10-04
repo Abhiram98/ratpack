@@ -76,7 +76,7 @@ public class CookieBasedSessionId implements SessionId {
 
   private String assignId() {
     String id = sessionIdGenerator.generateSessionId();
-    setCookie(id, cookieConfig.getExpiresDuration());
+    setCookie(id, cookieConfig.getExpires());
     return id;
   }
 

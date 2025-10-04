@@ -20,19 +20,19 @@ import java.time.Duration;
 
 public interface SessionIdCookieConfig {
 
-  Duration getExpiresDuration();
+  Duration getExpires();
 
   String getDomain();
 
   String getPath();
 
-  void setExpiresDuration(Duration expiresDuration);
+  void setExpires(Duration expiresDuration);
 
   void setDomain(String domain);
 
   void setPath(String path);
 
-  SessionIdCookieConfig expiresDuration(Duration expiresDuration);
+  SessionIdCookieConfig expires(Duration expires);
 
   SessionIdCookieConfig domain(String domain);
 

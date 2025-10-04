@@ -49,7 +49,7 @@ public class DefaultSessionManager implements SessionManager {
   }
 
   public Duration getCookieExpiry() {
-    return sessionIdCookieConfig.getExpiresDuration();
+    return sessionIdCookieConfig.getExpires();
   }
 
   public SessionIdGenerator getIdGenerator() {
