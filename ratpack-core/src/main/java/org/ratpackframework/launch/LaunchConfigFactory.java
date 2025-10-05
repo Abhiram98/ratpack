@@ -186,7 +186,7 @@ public abstract class LaunchConfigFactory {
       boolean reloadable = getPropertyAsBoolean(properties, Property.RELOADABLE, false);
       int mainThreads = getPropertyAsInt(properties, Property.MAIN_THREADS, 0);
       List<String> indexFiles = getPropertyAsList(properties, Property.INDEX_FILES);
-      InputStream sslKeystore = getPropertyAsStream(properties, Property.SSL_KEYSTORE_FILE, classLoader);
+      InputStream sslKeystore = asStream(properties, Property.SSL_KEYSTORE_FILE, classLoader);
       String sslKeystorePassword = properties.getProperty(Property.SSL_KEYSTORE_PASSWORD, "");
 
       Map<String, String> otherProperties = new HashMap<>();
@@ -226,7 +226,7 @@ public abstract class LaunchConfigFactory {
     }
   }
 
-  private static InputStream getPropertyAsStream(Properties properties, String key, ClassLoader classLoader) throws IOException {
+  private static InputStream asStream(Properties properties, String key, ClassLoader classLoader) throws IOException {
     InputStream stream = null;
     String path = properties.getProperty(key);
     if (path != null) {
