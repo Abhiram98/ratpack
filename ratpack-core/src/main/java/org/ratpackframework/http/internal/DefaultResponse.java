@@ -177,7 +177,7 @@ public class DefaultResponse implements Response {
     return response.headers().names();
   }
 
-  public void addHeader(String name, Object value) {
+  public void add(String name, Object value) {
     if (name.equalsIgnoreCase(HttpHeaders.Names.CONTENT_LENGTH)) {
       contentLengthSet = true;
     }

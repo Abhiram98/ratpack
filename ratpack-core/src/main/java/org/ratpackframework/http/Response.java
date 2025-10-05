@@ -229,7 +229,7 @@ public interface Response {
    * @param name The name of the header
    * @param value The value of the header
    */
-  void addHeader(String name, Object value);
+  void add(String name, Object value);
 
   /**
    * Sets the (only) value for the header with the specified name.
