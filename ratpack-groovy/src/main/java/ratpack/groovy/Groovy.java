@@ -36,7 +36,7 @@ import ratpack.groovy.internal.RatpackScriptBacking;
 import ratpack.groovy.markup.Markup;
 import ratpack.groovy.markup.internal.DefaultMarkup;
 import ratpack.groovy.markuptemplates.MarkupTemplate;
-import ratpack.groovy.templating.Template;
+import ratpack.groovy.templating.TextTemplate;
 import ratpack.handling.Chain;
 import ratpack.handling.Context;
 import ratpack.handling.Handler;
@@ -181,7 +181,7 @@ public abstract class Groovy {
    * @param id The id/name of the template
    * @return a template
    */
-  public static Template groovyTemplate(String id) {
+  public static TextTemplate groovyTemplate(String id) {
     return groovyTemplate(id, null);
   }
 
@@ -202,7 +202,7 @@ public abstract class Groovy {
    * @param type The content type of template
    * @return a template
    */
-  public static Template groovyTemplate(String id, String type) {
+  public static TextTemplate groovyTemplate(String id, String type) {
     return groovyTemplate(ImmutableMap.<String, Object>of(), id, type);
   }
 
@@ -224,7 +224,7 @@ public abstract class Groovy {
    * @param id The id/name of the template
    * @return a template
    */
-  public static Template groovyTemplate(Map<String, ?> model, String id) {
+  public static TextTemplate groovyTemplate(Map<String, ?> model, String id) {
     return groovyTemplate(model, id, null);
   }
 
@@ -273,8 +273,8 @@ public abstract class Groovy {
    * @param type The content type of template
    * @return a template
    */
-  public static Template groovyTemplate(Map<String, ?> model, String id, String type) {
-    return new Template(model, id, type);
+  public static TextTemplate groovyTemplate(Map<String, ?> model, String id, String type) {
+    return new TextTemplate(model, id, type);
   }
 
   /**

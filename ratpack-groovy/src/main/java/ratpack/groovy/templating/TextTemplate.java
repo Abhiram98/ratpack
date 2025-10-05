@@ -20,13 +20,13 @@ import com.google.common.collect.ImmutableMap;
 
 import java.util.Map;
 
-public class Template {
+public class TextTemplate {
 
   private final String id;
   private final ImmutableMap<String, ?> model;
   private final String type;
 
-  public Template(Map<String, ?> model, String id, String type) {
+  public TextTemplate(Map<String, ?> model, String id, String type) {
     this.id = id;
     this.type = type;
     this.model = ImmutableMap.copyOf(model);

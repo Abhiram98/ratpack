@@ -17,13 +17,13 @@
 package ratpack.groovy.templating.internal;
 
 import ratpack.file.MimeTypes;
-import ratpack.groovy.templating.Template;
+import ratpack.groovy.templating.TextTemplate;
 import ratpack.handling.Context;
 import ratpack.render.RendererSupport;
 
 import javax.inject.Inject;
 
-public class TemplateRenderer extends RendererSupport<Template> {
+public class TemplateRenderer extends RendererSupport<TextTemplate> {
 
   private final GroovyTemplateRenderingEngine engine;
 
@@ -32,7 +32,7 @@ public class TemplateRenderer extends RendererSupport<Template> {
     this.engine = engine;
   }
 
-  public void render(final Context context, final Template template) throws Exception {
+  public void render(final Context context, final TextTemplate template) throws Exception {
     engine.renderTemplate(template.getId(), template.getModel())
       .then(byteBuf -> {
         String type = template.getType();
