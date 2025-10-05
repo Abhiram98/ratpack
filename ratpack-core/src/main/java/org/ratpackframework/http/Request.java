@@ -150,7 +150,7 @@ public interface Request {
    * @return the header value or {@code null} if there is no such header
    */
   @Nullable
-  String getHeader(String name);
+  String get(String name);
 
   /**
    * Returns the header value as a date with the specified header name.

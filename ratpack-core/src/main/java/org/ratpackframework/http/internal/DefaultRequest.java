@@ -57,7 +57,7 @@ public class DefaultRequest implements Request {
 
   public MediaType getContentType() {
     if (mediaType == null) {
-      mediaType = DefaultMediaType.get(getHeader(HttpHeaders.Names.CONTENT_TYPE));
+      mediaType = DefaultMediaType.get(get(HttpHeaders.Names.CONTENT_TYPE));
     }
     return mediaType;
   }
@@ -190,7 +190,7 @@ public class DefaultRequest implements Request {
     }
   }
 
-  public String getHeader(String name) {
+  public String get(String name) {
     return nettyRequest.headers().get(name);
   }
 
